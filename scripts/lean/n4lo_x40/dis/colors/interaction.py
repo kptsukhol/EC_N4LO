@@ -24,11 +24,13 @@ CHECKSUM = {3:'7c1cf04a0a43eca8deb46b9ce509cbc02af1d00e0936543b82a04f9a7b736692'
 
 def geometry(p,n):
     """Order the quark lines by the cycle, keep the original signed gluon ports."""
-    loop, = p['loops']
+    cycles = p['loops']
+    multi = len(cycles)>1
+    loop = sum(cycles,[])
     assert loop[0]==p['currents'][0]
     links = {i:e for i,e in enumerate(p['edges'],1) if e[2]!='q'}
     ferm = {u:i for i,(u,v,t) in enumerate(p['edges'],1) if t=='q'}
-    if n==3:
+    if n==3 and not multi:
         # Insertion of an adjacent pair immediately after mu multiplies the
         # trace by CF. Strip just this distinguished pair and its two vertices.
         pair = [i for i,(a,b,t) in links.items() if {a,b}==set(loop[1:3]) and t=='A']
@@ -37,7 +39,11 @@ def geometry(p,n):
         del links[pair[0]]
         loop = loop[:1]+loop[3:]
     m=len(loop)
-    edges = [(u,v,'q') for u,v in zip(loop,loop[1:]+loop[:1])]
+    edges = [(u,v,'q') for cycle in (cycles if multi else [loop])
+             for u,v in zip(cycle,cycle[1:]+cycle[:1])]
+    if multi:
+        assert all(ferm[a]==i for i,(a,b,t) in enumerate(p['edges'],1) if t=='q')
+        assert all(tuple(p['edges'][ferm[a]-1])==(a,b,t) for a,b,t in edges)
     edges.extend(links.values())
     ids = [ferm[v] for v in loop]+list(links)
     index = {e:m+i for i,e in enumerate(links,1)}
@@ -64,29 +70,34 @@ def geometry(p,n):
 def open_lines(n,p,geom,omitted):
     loop,j,edges,ids,attach,vertices=geom
     m=len(loop)
-    # The quark edges come first, so the last quark edge is the free
-    # momentum circulating in the quark loop. Q enters at mu.
+    # Each last quark edge carries a free cycle momentum. Q enters at mu.
+    multi=len(p['loops'])>1
+    lengths=list(map(len,p['loops'])) if multi else [m]
+    ends=[sum(lengths[:i+1]) for i in range(len(lengths))]
     incidence = [[int(a==v)-int(b==v) for a,b,t in edges]+[int(v==loop[0])-int(v==loop[j])]
                  for v in loop+[int(x) for x in sorted(p['ports'],key=int)]]
     A,piv=eliminate(incidence,range(len(edges)))
     free=[i for i in range(len(edges)) if i not in piv]
-    assert len(free)==n+1 and free[0]==m-1
+    assert len(free)==n+1 and free[:len(ends)]==[i-1 for i in ends]
     vec={k:(0,)+tuple(int(k==i) for i in free) for k in free}
     for k,row in zip(piv,A):
         vec[k]=(row[-1],)+tuple(-row[i] for i in free)
     lines=[vec[i] for i in range(len(edges))]
     for row in incidence:
         assert all(sum(a*b for a,b in zip(row,col))==v for col,v in zip(zip(*lines),[row[-1]]+[0]*(n+1),strict=True))
-    for cut in range(j,len(edges)):
+    # Multitrace diagrams use both current orders with half quark weight.
+    for cut in range(0 if multi else j,len(edges)):
         target=str(n)+('q' if cut<m else 'g')
         y=lines[cut]
-        pivot=1 if cut<m else max(i for i,v in enumerate(y) if v)
+        pivot=next(i for i,end in enumerate(ends,1) if cut<end) if cut<m else max(i for i,v in enumerate(y) if v)
         assert pivot and abs(y[pivot])==1
         shifts=[x[pivot]*y[pivot] for x in lines]
         hard=[tuple(v-h*b for i,(v,b) in enumerate(zip(x,y)) if i!=pivot) for x,h in zip(lines,shifts)]
-        if cut>=m:
-            h=min((0,1,-1),key=lambda t:sum(b!=t for b in shifts[:m]))
-            shifts[:m]=[b-h for b in shifts[:m]]
+        for end,length in zip(ends,lengths):
+            if end-length<=cut<end:continue
+            ix=slice(end-length,end)
+            h=min((0,1,-1),key=lambda t:sum(b!=t for b in shifts[ix]))
+            shifts[ix]=[b-h for b in shifts[ix]]
         assert shifts[cut]==1 and not any(hard[cut])
         active=hard[:cut]+hard[cut+1:]
         if not all(map(any,active)) or not _connected(active):
@@ -100,6 +111,9 @@ def open_lines(n,p,geom,omitted):
         nums.insert(cut,0)
         assert max(map(abs,nums))<=12
         prefix=[n,m,j,len(edges),cut,len(p['ports'])]
+        if multi:
+            prefix[0]=-n
+            prefix.extend([len(lengths),*lengths])
         prefix.extend(t for pair in zip(nums,shifts) for t in pair)
         prefix.extend(attach)
         prefix.extend(vertices)

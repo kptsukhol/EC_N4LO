@@ -24,6 +24,7 @@ files.update(data/'reuse'/f for f in ('slope_repeated.json','all_chords.json','a
 files.add(Path(__file__).resolve().with_name("mit_reduce.sh"))
 files.add(root/'results/lean/n4lo_x40/dis/weighted/controls.json')
 files.add(root/'results/lean/n4lo_x40/dis/colors/interaction.json.gz')
+files.add(root/'results/lean/n4lo_x40/dis/colors/flavor.json.gz')
 for path in sorted(files):
     assert path.is_file(),path
     print(path.relative_to(root))

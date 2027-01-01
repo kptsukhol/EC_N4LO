@@ -5,13 +5,13 @@ import gzip
 import json
 import sys
 
-from source import jt, jobs, chart, graph, maps, projection, interaction
+from source import jt, jobs, chart, graph, maps, projection, interaction, sea
 from restore import compare, restore
 from slope_columns import verify
 
 
-def coverage(glue=False):
-    tables = list(interaction.inputs().values()) if glue else [jobs('4q'),jobs('4g')]
+def coverage(glue=None):
+    tables = list(glue.inputs().values()) if glue else [jobs('4q'),jobs('4g')]
     total = reused = 0
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -26,7 +26,7 @@ def coverage(glue=False):
             if folder != dest/'routes':
                 reused += count
     print('families',total,'cached',reused,'generated',total-reused)
-    assert total == (144 if glue else 99)
+    assert total == {None:99,interaction:144,sea:97}[glue]
 
 
 def check(folder, family, rows):
@@ -89,8 +89,10 @@ def replay(raw):
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('assertions required')
-    if len(sys.argv) == 1 or sys.argv[1:] == ['--interaction']:
-        coverage(len(sys.argv) == 2)
+    if len(sys.argv) == 1:
+        coverage()
+    elif len(sys.argv)==2:
+        coverage({'--interaction':interaction,'--flavor':sea}[sys.argv[1]])
     else:
         archive, output, *roots = map(Path,sys.argv[1:])
         raw = pack(roots) if roots else archive.read_bytes()

@@ -1,5 +1,45 @@
 # DIS calculation beyond pure powers of the fundamental Casimir
 
+The [flavor calculation](flavor.md) covers sea-quark loops and separate current traces.
+
+## Combined fourth-order sums
+
+The [exact table](../X40.json) contains only projections with complete
+coverage and separate pole cancellation in the two Wilson columns. Each
+[full record](full) holds the modular images, checked families, bare
+quark and gluon sums, and the final detector coefficients. For example,
+adding 129 interaction families to 94 exchange contributions gives
+\([C_F^2 C_A^2]\rho_4=3672.07067992080748\) and
+\([C_F^2 C_A^2]X_{40}=45071.0973370090922\).
+The directories FFAA, FAAA and QFA outside full/ contain only exchanges.
+
+To replay a saved interaction record without downloading the solver
+outputs, use the following loop. The FAAA projection depends on FFAA and
+QFA. The [flavor replay](flavor.md#replay) has its own dependencies.
+
+~~~bash
+set -euo pipefail
+s=scripts/lean/n4lo_x40/dis
+r=results/lean/n4lo_x40/dis
+w=$(mktemp -d)
+for c in QFA FFAA FAAA; do
+    d="$r/colors/full/$c"
+    test -f "$d/coefficient.json" || continue
+    mkdir -p "$w/$c"
+    python3 -B "$s/weighted/check.py" "$d/weighted.json.gz" "$w/$c/checked.json"
+    cmp "$w/$c/checked.json" "$d/checked.json"
+    python3 -B "$s/weighted/interaction_tasks.py" "$c" "$w" "$w/$c/raw.json"
+    cmp "$w/$c/raw.json" "$d/raw.json"
+    if [[ $c == QFA ]]; then
+        python3 -B "$s/colors/mixing/quartic.py" "$w/QFA/raw.json" | cmp - "$d/coefficient.json"
+    else
+        rows=("$w/FFAA/raw.json")
+        if [[ $c == FAAA ]]; then rows+=("$w/FAAA/raw.json"); fi
+        python3 -B "$s/colors/mixing/higher.py" --lower "$r/colors/lower/FAA.json" "${rows[@]}" | cmp - "$d/coefficient.json"
+    fi
+done
+~~~
+
 ## One adjoint Casimir
 
 For \(a=\alpha_s^{\overline{\rm MS}}(Q)/(4\pi)\) and \(z_k=\zeta(k)\), the

@@ -22,9 +22,12 @@ def reduce(root, key, top, color=None):
     os.environ.setdefault('CF4_SHIFT', '/tmp/cf4_compiled/jet')
     os.environ.setdefault('CF4_PREPARE', '/tmp/cf4_compiled/jet.py')
     soft, hard = resource.getrlimit(resource.RLIMIT_AS)
-    workers = int(os.environ.get('SLURM_CPUS_PER_TASK',1))
-    assert 1 <= workers <= 4
-    os.environ['LOWER3_BYTES'] = str(min(v for v in (soft,hard,3500000000 if workers==1 else 1800000000) if v != resource.RLIM_INFINITY))
+    cpus = int(os.environ.get('SLURM_CPUS_PER_TASK',1))
+    assert cpus >= 1
+    workers = min(cpus,4)
+    # MIT allocations have 2 GiB per CPU. Keep space for the parent process.
+    budget = cpus*1800000000 if 'SLURM_JOB_ID' in os.environ else 3500000000
+    budget = min(v for v in (soft,hard,budget) if v != resource.RLIM_INFINITY)
     signature = {str(f):jt.sha(f) for f in (four, three, Path(os.environ['CF4_SHIFT']),
                  Path(os.environ['CF4_PREPARE']), dest/'source.json', prefix.with_suffix('.route'),
                  folder/f'{gid}.cuts', folder/'registry.json', folder/'lower.route')}
@@ -51,7 +54,21 @@ def reduce(root, key, top, color=None):
         stats = jt.inspect(upper,p,d,n)
         assert stats['path'] == str(prefix) and stats['raw'] == stats['kept'] == source['rows']
         lower = dest/'lower'
-        jt.lower3(folder/'registry.json', folder/'lower.route', three, workers, lower, [upper])
+        def children(count):
+            os.environ['LOWER3_BYTES'] = str(budget//count)
+            jt.lower3(folder/'registry.json', folder/'lower.route', three, count, lower, [upper])
+        try:
+            children(workers)
+        except RuntimeError as exc:
+            # run3 reuses each verified .done, so only the memory-limited
+            # children run serially with the entire allocation.
+            ids = exc.args[0] if exc.args else None
+            if workers == 1 or not isinstance(ids,list) or not ids or not all(
+                    isinstance(i,int) and 'std::bad_alloc' in (lower/tag/f'{i}.log').read_text()
+                    for i in ids):
+                raise
+            print('serial memory retry', tag, ids, budget, flush=True)
+            children(1)
         normalized = lower/tag/'normalized.json'
         data = jt.read(normalized)
         inputs = normalized.parent/'inputs.json'

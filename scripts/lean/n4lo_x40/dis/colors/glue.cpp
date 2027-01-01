@@ -16,7 +16,7 @@
 using namespace std;
 using I = int64_t;
 using B = uint8_t;
-constexpr int P=15, MU=23, NU=24;
+constexpr int P=15, MU=23, NU=24, NEXT_TRACE=25;
 
 I add(I a,I b){ I r; assert(!__builtin_add_overflow(a,b,&r)); return r; }
 I mul(I a,I b){ I r; assert(!__builtin_mul_overflow(a,b,&r)); return r; }
@@ -38,7 +38,9 @@ struct Hash {
 // At most 10 gamma slots plus scalar factors before adding the quark slashes.
 // Entries 10 and 11 count scalar slots and independent closed metric loops.
 using Kernel = array<B,12>;
-using Word = array<B,48>;
+// 4 length/label bytes, <=15 denominator indices, <=14 momentum and
+// <=12 gamma-index entries, and one separator per additional trace.
+using Word = array<B,56>;
 unordered_map<Word,array<I,2>,Hash> output;
 
 void flush_words(){
@@ -83,7 +85,7 @@ struct Vertex {char type; int e[4];};
 struct Insert {
     B slash[10]{}, den[15]{}, tail[2]{};
     int size=0, extra=0;
-    I weight=4;
+    I weight=1;
 };
 
 // Delta contractions join Lorentz slots on the two propagators. Completing
@@ -111,6 +113,8 @@ struct Links {
 
 struct Graph {
     int order,m,j,L,cut,nv;
+    int cycles=1;
+    bool split[10]{};
     int id[15]{}, shift[15]{}, edge[10]{};
     Vertex vertex[6]{};
     I weights[27]{};
@@ -119,8 +123,23 @@ struct Graph {
 
     void read(){
         cin>>m>>j>>L>>cut>>nv;
-        assert(cin && (order==3||order==4) && 4<=m && m<=10 && j>0 && j<m);
+        assert(cin && order>=-4 && order<=4 && abs(order)>=2 && 4<=m && m<=10 && j>0 && j<m);
         assert(L>=m && L<=14 && cut>=0 && cut<L && 0<=nv && nv<=6);
+        // A negative order prefixes the edge table with the cycle count
+        // and lengths. Vertex and edge numbers remain global, including j.
+        if(order<0){
+            order=-order;
+            cin>>cycles;
+            assert(cin && cycles>=1 && cycles<=m/2);
+            int pos=0;
+            for(int t=0;t<cycles;t++){
+                int length;cin>>length;
+                assert(cin && length>=2 && length<=m-pos);
+                if(t)split[pos]=true;
+                pos+=length;
+            }
+            assert(pos==m);
+        }
         ++cut; // All edge references below are one-based.
         for(int e=1;e<=L;e++){
             cin>>id[e]>>shift[e];
@@ -242,6 +261,9 @@ struct Graph {
     // on one line are terms of a geometric series, with no factorial.
     void insertions(){
         Insert base;
+        // A cut fermion retains its slash(p) and its trace normalization.
+        // All diagram signs and multiplicities are in the input weights.
+        for(int t=0;t<cycles;t++)base.weight*=4;
         int c[12]{},square[12]{};
         for(int i=1;i<=L;i++)if(i!=cut){
             int k=abs(id[i])-1,w=-2*shift[i]*sign(id[i]);
@@ -283,11 +305,14 @@ struct Graph {
 
     void project(const Kernel& k,const Insert& a,I weight)const{
         B trace[32],scalar[14];
-        int n=2*m,nd=k[10],dummy=16;
+        int n=0,nd=k[10],dummy=16;
         for(int i=0;i<m;i++){
-            trace[2*i]=k[i];trace[2*i+1]=a.slash[i];
+            if(split[i])trace[n++]=NEXT_TRACE;
+            trace[n++]=k[i];trace[n++]=a.slash[i];
             if(k[i]>=16 && k[i]<21)dummy=max(dummy,k[i]+1);
         }
+        // A closed metric loop can multiply any trace, once per loop.
+        assert(n+2*k[11]<=int(sizeof(trace)));
         for(int i=0;i<k[11];i++){
             trace[n++]=dummy;trace[n++]=dummy++;
         }
@@ -325,7 +350,7 @@ struct Graph {
             dots(ds,count);
             ds[-1]=count/2;ds[count]=n;
             int nvectors=count_if(spin,spin+n,[](int x){return x<16;});
-            assert(nvectors<=12 && nvectors+count<=14 && n-nvectors<=12);
+            assert(nvectors<=12 && nvectors+count<=14 && n-nvectors-(cycles-1)<=12);
             assert(4+a.size+count+n<=int(w.size()));
             copy_n(spin,n,ds+count+1);
             auto& c=output[w];

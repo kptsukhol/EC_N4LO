@@ -51,6 +51,77 @@ vector<Part> partitions(int m,const int *mask){
     return out;
 }
 
+// A product of normalized spin traces. Wick pairs stay inside their own
+// trace. Joined Lorentz indices transmit a metric between different traces.
+// Slot labels stand for distinct vectors until the final substitution.
+using Word = array<unsigned char,32>;
+void wick(Word word,int n,int degree,int sign,U dots,Table& out){
+    while(n && word[n-1]==25)--n;
+    if(!n){
+        assert(degree<=6);
+        out[dots][degree]+=sign;
+        return;
+    }
+    for(int i=n-2;i>=0&&word[i]!=25;i--,sign=-sign){
+        Word rest=word;
+        int x=word[i],y=word[n-1],d=degree;
+        for(int j=i;j<n-2;j++)rest[j]=word[j+1];
+        U key=dots;
+        if(x<16&&y<16){
+            int t=id(x,y);
+            // Keep the packed vector pairs sorted for cancellation.
+            int pos=0;
+            while(((key>>pos)&255)>unsigned(t))pos+=8;
+            U low=(U(1)<<pos)-1;
+            key=((key&~low)<<8)|(U(t)<<pos)|(key&low);
+        }else if(x==y)++d;
+        else{
+            if(x<16)swap(x,y);
+            int j=0;
+            while(j<n-2&&rest[j]!=x)++j;
+            assert(j<n-2);
+            rest[j]=y;
+        }
+        wick(rest,n-2,d,sign,key,out);
+    }
+}
+
+void multiple(Word w,int len,Table& tab,const int* ds,int off,int c,int e){
+    static unordered_map<string,Table> cache;
+    int v[12],nv=0,degree=0,labels[7]={};
+    for(int i=0;i<len;i++){
+        int x=w[i];
+        if(x==25){assert(degree>0&&!(degree&1));degree=0;continue;}
+        ++degree;
+        if(x<16){
+            assert(x<12&&nv<12);
+            v[nv]=x;w[i]=nv++;
+        }else{assert(x<=22);++labels[x-16];}
+    }
+    assert(degree>0&&!(degree&1)&&!(nv&1)&&nv/2+off<=7);
+    for(int x:labels)assert(!x||x==2);
+    assert(count(labels,labels+7,2)<=6);
+    auto [it,fresh]=cache.try_emplace(string((char*)w.data(),len));
+    if(fresh)wick(w,len,0,1,0,it->second);
+    for(const auto& [pairs,coeff]:it->second){
+        int products[7],n=off;
+        copy_n(ds,off,products);
+        for(U key=pairs;key;key>>=8){
+            int t=(key&255)-1;
+            products[n++]=id(v[t/12],v[t%12]);
+        }
+        assert(n==off+nv/2);
+        sort(products,products+n);
+        U key=0;
+        for(int i=0;i<n;i++)key=key*256+products[i];
+        auto& p=tab[key];
+        for(int k=0;k<7;k++){
+            p[k]+=coeff[k]*c;
+            p[k+1]+=coeff[k]*e;
+        }
+    }
+}
+
 struct Trace{
     int v[12],mask[12],pairmask[7],ds[7],m=0,n=0,off=0;
     vector<Part> parts;
@@ -105,12 +176,21 @@ struct Trace{
     }
     void read(Table& tab,int c,int e){
         int count,x,y;
-        cin>>off;
+        cin>>off;assert(off>=0 && off<=7);
         for(int i=0;i<off;i++){cin>>x>>y; ds[i]=id(x,y);}
         cin>>count;
-        int pos[7]={},open=0,cross[6]={};
+        Word word{};
+        assert(count>0&&count<=int(word.size()));
+        bool multi=false;
         for(int i=0;i<count;i++){
             cin>>x;
+            assert(cin&&x>=0&&x<=25);
+            word[i]=x;multi|=x==25;
+        }
+        if(multi){multiple(word,count,tab,ds,off,c,e);return;}
+        int pos[7]={},open=0,cross[6]={};
+        for(int i=0;i<count;i++){
+            x=word[i];
             if(x<16){v[n]=x;mask[n++]=open;continue;}
             int& k=pos[x-16];
             if(!k){k=1<<m++; cross[m-1]=open;}
@@ -126,8 +206,7 @@ struct Trace{
 #ifdef DIS_JET4
 // Collect common dot products before expanding in the JTJ scalar basis.
 // expand pads to ten factors of 2 so the native normalization is 1024.
-void weighted(const map<U,Table>& raw,const string& sectors,const char* prefix){
-    Collector collector(prefix,1u<<18);
+void weighted(const map<U,Table>& raw,const string& sectors,Collector& collector){
     Forms forms{};
     array<uint8_t,256> ids{};
     int count=0;
@@ -157,8 +236,7 @@ void weighted(const map<U,Table>& raw,const string& sectors,const char* prefix){
             if(sectors.at(sector)=='1')collector.add(nu,coeff);
         });
     }
-    collector.finish();
-    cout<<collector.output_rows<<"\n";
+
 }
 #else
 void substitute(Table& res,U powers,U key,const SpinPoly& p,I scale){
@@ -194,6 +272,10 @@ int main(int argc,char**argv){
         }
     }
     map<U,Table> raw;
+#ifdef DIS_JET4
+    Collector collector(argv[3],1u<<18);
+    size_t entries=0;
+#endif
     while(cin>>a>>c>>e>>n){
         U powers=zero|(U(a)<<60);
         for(int h=0;h<n;h++){
@@ -205,12 +287,26 @@ int main(int argc,char**argv){
             }
         }
         Trace t;
-        t.read(raw[powers],c,e);
+        auto& table=raw[powers];
+#ifdef DIS_JET4
+        entries-=table.size();
+#endif
+        t.read(table,c,e);
+#ifdef DIS_JET4
+        entries+=table.size();
+        if(entries>=1500000){
+            weighted(raw,sectors,collector);
+            raw.clear();
+            entries=0;
+        }
+#endif
     }
     assert(cin.eof());
     cerr<<"trace "<<double(clock())/CLOCKS_PER_SEC<<" s\n";
 #ifdef DIS_JET4
-    weighted(raw,sectors,argv[3]);
+    weighted(raw,sectors,collector);
+    collector.finish();
+    cout<<collector.output_rows<<"\n";
 #else
     Table res;
     for(auto& [powers,tab]:raw)for(auto& [key,p]:tab)if(p!=SpinPoly{}){
@@ -243,4 +339,5 @@ int main(int argc,char**argv){
         cout<<"\n";
     }
 #endif
+    return 0;
 }

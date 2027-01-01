@@ -1,5 +1,7 @@
 # Finite N⁴LO energy detector
 
+The [forward DIS results](dis/X40.json) and the [calculation and replay](../../../README.md) include the completed color projections. This page records the separate Mellin and cut calculations.
+
 For the massless vector current in CDR, use $a=\alpha_s^{\overline{\rm MS}}(Q)/(4\pi)$,
 $f=T_F n_f$, $Q^2=1$ and the full dimensional Born divisor. Write
 $X=1-(3-2\epsilon)L/R$ and $A_4=-X_{40}/2$. The [leading-flavor calculation](Ffff.json)

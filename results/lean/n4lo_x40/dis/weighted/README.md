@@ -199,10 +199,7 @@ The files in colors/FFAA, colors/FAAA and colors/QFA remain exchange-only.
 
 The original 2 GiB allocations for intFAAA 4g/Md421 and 4g/Md417
 ran out of memory in the trace. MIT retries 8153923_234 and
-8153941_231 use four CPUs and 8 GiB each. At 08:50 CET the collector
-had verified 281 of the 291 source digests. Include the retry IDs
-when checking the queue. The four-loop pole and finite checks follow
-completion of each set.
+8153941_231 use four CPUs and 8 GiB each. Both retries passed the source checks. The [full sums](../colors/full) include exchange and interaction terms once each.
 
 ### Collection and replay
 
@@ -230,4 +227,54 @@ for c in QFA FFAA FAAA; do
 done
 python3 -B "$s/colors/mixing/quartic.py" "$w/full/QFA/raw.json"
 python3 -B "$s/colors/mixing/higher.py" --lower "$r/colors/lower/FAA.json" "$w/full/FFAA/raw.json" "$w/full/FAAA/raw.json"
+~~~
+
+## Flavor arrays
+
+On 2027-01-01 the MIT smoke test for seaFfff 4q/Md269 reproduced
+the local result. Its index 89 supplies one of the 317 [family
+records](sea.tsv). The table has SHA-256
+<code>7c09cb739d73cf583a5a5ec0021b9c43d400ab756824e1225ae4d536897bf66a</code>.
+
+| Slurm array | Zero-based indices | CPUs per job | GiB per job |
+|---|---|---:|---:|
+| 8154057 | 0–11 | 4 | 8 |
+| 8154058 | 12–87 | 3 | 6 |
+| 8154059 | 88, 90–316 | 1 | 2 |
+| 8154405 | 2, retry of seaFS 4g/Mno1 | 6 | 12 |
+
+The first attempt at index 2 stopped in lower sector 13 at the
+1.8 GB process limit. The [driver](../../../../../scripts/lean/n4lo_x40/dis/weighted/reduce.py)
+now splits a budget of 1.8 GB per allocated CPU among up to four
+lower-sector workers. If a worker exhausts memory, it checks the failed
+logs and retries those sectors serially using the available budget.
+A forced retry reproduced the original pilot. The trace also reproduced
+all 229 scalar rows of the pilot with the flush threshold lowered to 30.
+
+The first group contains nonplanar families. The second group includes
+large Md sources with at least 250 cuts and the other non-Md families.
+Each task requests six hours. The [source calculation](../colors/flavor.md)
+reproduces the lower-order singlet and sea terms. All 97 momentum maps
+passed both the vertex and sector checks in an empty cache.
+
+The collector under local/sea tracks the immutable results and logs
+progress in watch.log. The following commands independently fetch and
+replay them after completion. The collection order supplies the
+[dependencies](sea_relations.json) of FAff, FFAf and FAAf.
+
+~~~bash
+set -euo pipefail
+s=scripts/lean/n4lo_x40/dis
+r=results/lean/n4lo_x40/dis
+remote=/work/submit/anjiegao/x40_flavor_20270101_xbrQOVV2
+w=$(mktemp -d)
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+"$HOME/mit_cm.sh" rsync -az --exclude='*.lock' --exclude='*.tmp.*' "mit:$remote/returns/" "$w/returns/"
+for c in Ffff FFff FAff fS FS AS QFF FFFf FFAf FAAf; do
+    out="$w/full/$c"
+    mkdir -p "$out"
+    python3 -B "$s/weighted/check.py" "$out/weighted.json.gz" "$out/checked.json" "$w/returns/sea$c"
+    python3 -B "$s/weighted/sea_tasks.py" "$c" "$w/full" "$out/raw.json"
+    python3 -B "$s/colors/mixing/flavor.py" "$r/colors/lower/flavor.json" "$out/raw.json" > "$out/coefficient.json"
+done
 ~~~

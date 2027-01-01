@@ -23,7 +23,7 @@ if [[ ${1:-} == --smoke ]]; then
     exit 0
 fi
 read -r color family digest < <(sed -n "$((SLURM_ARRAY_TASK_ID+1))p" tasks.tsv)
-[[ $color =~ ^(adjoint|(int)?(FFAA|FAAA|QFA))$ && $family =~ ^4[qg]/M[a-z0-9]+$ && $digest =~ ^[a-f0-9]{64}$ ]]
+[[ $color =~ ^(adjoint|sea(FFFf|FFAf|FAAf|FFff|FAff|Ffff|FS|AS|fS|QFF)|(int)?(FFAA|FAAA|QFA))$ && $family =~ ^4[qg]/M[a-z0-9]+$ && $digest =~ ^[a-f0-9]{64}$ ]]
 target="$PWD/returns/$color/$family"
 mkdir -p "$(dirname "$target")"
 exec 9>"$target.lock"

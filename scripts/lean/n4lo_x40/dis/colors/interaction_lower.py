@@ -11,15 +11,16 @@ import sympy as sp
 from interaction import DATA, DIS, DIV, encode, inputs, selected
 from forcer.packed import reduce_isp
 from lower import CACHE, SETUP
+import sea
 import memory_guard as guard
 sys.path.insert(0,str(DIS/'forcer'))
 import maps
 import sectors
 
 
-def prepare(root):
+def prepare(root,tables):
     rows={}
-    for table in inputs(root/'3.json.gz',3).values():
+    for table in tables.values():
         for top,group in table.items():
             assert rows.setdefault(top,group['vx'])==group['vx']
     maps.main(root/'maps',rows)
@@ -27,8 +28,11 @@ def prepare(root):
 
 
 def reduce(task):
-    root,key,color=task
-    table=inputs(root/'3.json.gz',3)[key]
+    root,key,color,table,flavor=task
+    if not any(any(selected(group,color)) for group in table.values()):
+        assert flavor and (key,color) in [('2g','FFFf'),('3g','FFff')]
+        (root/(color+key)).write_text('0')
+        return True
     files={}
     with TemporaryDirectory(dir=root) as tmp:
         work=Path(tmp)
@@ -41,13 +45,14 @@ def reduce(task):
             with (work/'words').open('wb') as f:
                 subprocess.run([os.environ['DIS_GLUE']],input=raw,check=True,stdout=f)
             with (work/'words').open('rb') as f,poly.open('wb') as out:
-                subprocess.run([CACHE/'trace',mapping.with_suffix('.txt'),mapping.with_suffix('.masks')],
+                subprocess.run([os.environ.get('DIS_PLAIN',CACHE/'trace'),mapping.with_suffix('.txt'),mapping.with_suffix('.masks')],
                                stdin=f,stdout=out,check=True)
             if poly.stat().st_size:files[top]=poly
         value=reduce_isp(work,files)
-        assert 'lab' in value and 'ep' in value
-        result=f'({value})/{DIV[color]}'
-        if color!='FFAA':
+        assert ('lab' in value)==(key[0]!='4')
+        divisor=sea.divisor(key,color) if flavor else DIV[color]
+        result=f'({value})/{divisor}'
+        if not flavor and color!='FFAA':
             base=DATA/'n4lo_x40/dis'
             ref=json.loads((base/('raw.json' if color=='FFFF' else 'colors/lower/raw.json')).read_bytes())[key]
             assert not sp.expand(sp.sympify(result)-sp.sympify(ref)),(key,color)
@@ -67,10 +72,22 @@ def worker(task):
 if __name__=='__main__':
     assert __debug__
     root=Path(sys.argv[1]).resolve()
-    prepare(root)
-    tasks=[(root,k,c) for c in ('FFAA','FFFA','FFFF') for k in ('3q','3g')]
+    flavor=sys.argv[2:]==['--flavor']
+    assert flavor or len(sys.argv)==2
+    if flavor:
+        tables={k:v for n in [2,3] for k,v in sea.inputs(root/f'{n}.json.gz',n).items()}
+        channels={2:('FFFf',),3:('FFff','FS','FFAf','FFFf')}
+    else:
+        tables=inputs(root/'3.json.gz',3)
+        channels={3:('FFAA','FFFA','FFFF')}
+    prepare(root,tables)
+    tasks=[(root,k,c,tables[k],flavor) for n,cols in channels.items() for c in cols for k in (f'{n}q',f'{n}g')]
     guard.WORKER=3*guard.GIB
     if not guard.run(worker,tasks,3):
         raise RuntimeError('Incomplete lower DIS sums')
-    out={k:(root/('FFAA'+k)).read_text() for k in ('3q','3g')}
-    (root/'third.json').write_text(json.dumps(out,indent=1)+'\n')
+    if flavor:
+        out={c[4-n:]:{f'{n}{t}':(root/f'{c}{n}{t}').read_text() for t in 'qg'}
+             for n,cols in channels.items() for c in cols}
+    else:
+        out={k:(root/('FFAA'+k)).read_text() for k in ('3q','3g')}
+    (root/('flavor.json' if flavor else 'third.json')).write_text(json.dumps(out,indent=1)+'\n')

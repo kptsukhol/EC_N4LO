@@ -9,12 +9,12 @@ COLORS = ('QFA','FFAA','FAAA')
 RESULTS = graphs.INPUTS.parent
 
 
-def basis(group):
+def basis(group,colors=COLORS,div=graphs.DIV):
     # Each row refers to one cut and one choice of the quartic Lorentz tensors.
     rows=set()
     for _,_,_,w in group['rows']:
         size=len(next(iter(w.values())).split())
-        rows.update(zip(*(map(int,w.get(c,'0 '*size).split()) for c in COLORS),strict=True))
+        rows.update(zip(*(map(int,w.get(c,'0 '*size).split()) for c in colors),strict=True))
     mat=sp.Matrix(sorted(rows))
     reduced,pivots=mat.rref()
     if not pivots:
@@ -22,9 +22,9 @@ def basis(group):
         return {}
     assert mat[:,list(pivots)]*reduced[:len(pivots),:]==mat
     out={}
-    for j,c in enumerate(COLORS):
+    for j,c in enumerate(colors):
         if any(mat[:,j]):
-            out[c]={COLORS[b]:str(reduced[i,j]*graphs.DIV[COLORS[b]]/graphs.DIV[c])
+            out[c]={colors[b]:str(reduced[i,j]*div[colors[b]]/div[c])
                     for i,b in enumerate(pivots) if reduced[i,j]}
     return out
 

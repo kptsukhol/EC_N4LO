@@ -10,7 +10,7 @@ DIS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(DIS))
 from batch import jobs
 from colors.exchange import identity
-from colors import adjoint, interaction
+from colors import adjoint, interaction, sea
 from compact import source, sectors
 from forcer.backend import route, templates
 sys.path.insert(0, str(DIS/'forcer'))
@@ -119,6 +119,8 @@ def graph(rows):
 
 
 def projection(rows,key,top,color):
+    if color and color.startswith('sea'):
+        return sea.projection(key,top,color)
     if color in ('intFFAA','intFAAA','intQFA'):
         return interaction.projection(key,top,color)
     if color == 'adjoint':
@@ -134,7 +136,7 @@ def prepare(root, key, top, color=None):
     assert __debug__ and key in ('4q','4g')
     dest = (root/color if color else root)/key/top
     dest.mkdir(parents=True, exist_ok=True)
-    glue = color in ('intFFAA','intFAAA','intQFA')
+    glue = color in ('intFFAA','intFAAA','intQFA') or bool(color and color.startswith('sea'))
     rows = [] if glue else jobs(key).get(top,[])
     vx, meta, weights = projection(rows,key,top,color)
     folder, gid, item, r, entry = chart(top, vx, dest/'routes')

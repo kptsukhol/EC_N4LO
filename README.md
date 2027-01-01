@@ -6,15 +6,41 @@ The expansion uses $a=\alpha_s^{\overline{\mathrm{MS}}}(Q)/(4\pi)$, $d=4-2\epsil
 
 ## Results
 
-| Quantity | Status and data |
-|---|---|
-| $X_{31}$ | [All seven color projections](results/lean/n4lo_x31/README.md) and [exact cut sums](results/lean/n4lo_x31/X31.json) |
-| $[C_F f^3]X_{40}$ | [Leading flavor](results/lean/n4lo_x40/README.md), $6414.139249874387$ |
-| $[C_F^4]X_{40}$ | [All 99 families](results/lean/n4lo_x40/dis/README.md#four-loop-pure-color), $154.355322208605$. Both detector coefficients agree exactly with the [JTJ reference](results/lean/n4lo_cf4/physics/finite/run1650.json). |
-| $[C_F^3 C_A]X_{40}$ | [All 103 families](results/lean/n4lo_x40/dis/colors/README.md), $-6954.865648456987$. The critical coefficient is $-2638.397742190636$. The JTJ comparison remains open. |
-| $C_F^2 C_A^2$, $C_F C_A^3$, $d_F^{abcd}d_A^{abcd}/N_F$ | [Exchange sums and interaction inputs](results/lean/n4lo_x40/dis/colors/README.md#four-loop-inputs). The interaction reductions are in progress. |
+The [third-order cut calculation](results/lean/n4lo_x31/README.md) gives [all seven projections of $X_{31}$](results/lean/n4lo_x31/X31.json).
+The [exact fourth-order results](results/lean/n4lo_x40/dis/X40.json) cover **8 of 15** independent colors. The table gives the critical coefficient $\rho_4$ and its physical value $X_{40}$ after matching, rounded to six decimals. Click a color for both longitudinal Wilson coefficients and the subtraction checks.
 
-The [critical-to-physical shifts](results/lean/n4lo_x40/SHIFTS.md) use lower-order detector coefficients. The $C_F^3 C_A$ conversion inherits the [six-row endpoint assumption](results/lean/n4lo_x31/tagged/README.md#small-x-projection-and-its-checks) in $X_{31}$. Its critical result is independent of that assumption. The [direct four-loop cut calculations](results/lean/n4lo_x40/README.md) include partial contributions, with their coverage stated separately.
+Use $F=C_F$, $A=C_A$, $f=T_F n_f$, $S=d^{abc}d^{abc}(\operatorname{tr}Q)^2/(N_F\operatorname{tr}Q^2)$, $QFA=d_F^{abcd}d_A^{abcd}/N_F$ and $QFF=n_f d_F^{abcd}d_F^{abcd}/N_F$.
+
+| Color | $\rho_4$ | $X_{40}$ | $A_4$ |
+|---|---:|---:|---:|
+| [FFFF](results/lean/n4lo_x40/dis/coefficient.json) | 154.355322 | 154.355322 | -77.177661 |
+| [FFFA](results/lean/n4lo_x40/dis/colors/adjoint/coefficient.json) | -2638.397742 | -6954.865648 | 3477.432824 |
+| [FFAA](results/lean/n4lo_x40/dis/colors/full/FFAA/coefficient.json) | 3672.070680 | 45071.097337 | -22535.548669 |
+| [FFff](results/lean/n4lo_x40/dis/colors/full/FFff/coefficient.json) | 204.646150 | 3122.703716 | -1561.351858 |
+| [FAff](results/lean/n4lo_x40/dis/colors/full/FAff/coefficient.json) | -397.408782 | -53898.226298 | 26949.113149 |
+| [Ffff](results/lean/n4lo_x40/dis/colors/full/Ffff/coefficient.json) | -31.326933 | 6414.139250 | -3207.069625 |
+| [fS](results/lean/n4lo_x40/dis/colors/full/fS/coefficient.json) | 4.372328 | -86.698603 | 43.349302 |
+| [QFF](results/lean/n4lo_x40/dis/colors/full/QFF/coefficient.json) | -369.035345 | -369.035345 | 184.517672 |
+
+Awaiting complete reductions or assembly for FAAA, FFFf, FFAf, FAAf, FS, AS, QFA.
+
+The [joint calculation](scripts/lean/n4lo_x40/dis/colors/mixing/full.py) checks both Wilson columns and the critical and physical coefficients against the separate color calculations. A [second assembly](scripts/lean/n4lo_x40/dis/review/full.wls) solves directly for the inverse mixing matrix and contracts with the unnormalized null vector. It shares the bare amplitudes and anomalous dimensions.
+
+The [pure $C_F^4$ result](results/lean/n4lo_x40/dis/README.md#four-loop-pure-color) agrees exactly with the [JTJ calculation](results/lean/n4lo_cf4/physics/finite/run1650.json). The [leading flavor result](results/lean/n4lo_x40/README.md) agrees with the independent Mellin integral. The other four-loop JTJ comparisons remain open.
+
+The [critical-to-physical shifts](results/lean/n4lo_x40/SHIFTS.md) use lower-order detector coefficients. A physical result using an affected $X_{31}$ term inherits the [six-row endpoint assumption](results/lean/n4lo_x31/tagged/README.md#small-x-projection-and-its-checks). The critical results are independent of this assumption. The [direct four-loop cuts](results/lean/n4lo_x40/README.md) cover only the stated subsets.
+
+See the [interaction calculation](results/lean/n4lo_x40/dis/colors/README.md), [flavor calculation](results/lean/n4lo_x40/dis/colors/flavor.md) and [MIT jobs and replay](results/lean/n4lo_x40/dis/weighted/README.md).
+
+To regenerate the table's exact inputs with Wolfram 15, run
+
+~~~bash
+set -eo pipefail
+s=scripts/lean/n4lo_x40/dis
+r=results/lean/n4lo_x40/dis
+python3 -B "$s/colors/mixing/full.py" FFFF FFFA FFAA FFff FAff Ffff fS QFF | cmp - "$r/X40.json"
+"${WOLFRAM_KERNEL:-$HOME/programs/WolframEngine/15.0/Executables/WolframKernel}" -noprompt -script "$s/review/full.wls"
+~~~
 
 ## Replay from compact inputs
 
