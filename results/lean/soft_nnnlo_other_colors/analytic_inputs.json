@@ -1,0 +1,160 @@
+{
+  "scope": "New analytic current matching, aggregate UV/source CTs and critical ratios; no new four-loop TJJ result or detector integration.",
+  "baseline": "458162928de1dab10c51139573cefba93d53bb76",
+  "coupling": "a=alpha_s/(4*pi)",
+  "f": "TF*nf",
+  "current_scheme": "MSbar; normalized by full dimensional free current; nonsinglet tr(1)=4",
+  "primary_inputs": {
+    "current_gamma_and_p2": "arXiv:1206.1284v2 eqs(14),(20)-(23), alpha_s/pi converted by 4^n",
+    "two_loop_master": "arXiv:1312.2430v2 eq(36); exact Gamma identity expanded here",
+    "lower_numerator": "docs/SOFT_NNNLO_DIMENSIONAL_INPUTS.md and docs/one_point_ec_soft_results.tex"
+  },
+  "current_two_loop_derived": {
+    "born": "-2*e*z2/3 + 112*e/27 + 20/9 + 4/(3*e)",
+    "pi1_bare": "-2*e*z2 - 152*e*z3/3 - 24*e*z4 + 1711*e/18 - 16*z3 + 55/3 + 2/e",
+    "vertex_trace": "-2*(d - 2)*(2*D1*D2 + 2*D1*D3 + D1*D4*d - 4*D1*D4 - 2*D1*D5 - 2*D1 + D2*D3*d - 4*D2*D3 + 2*D2*D4 - 2*D2*D5 - 2*D2 + 2*D3*D4 - 2*D3*D5 - 2*D3 - 2*D4*D5 - 2*D4 + 2*D5**2 - D5*d + 8*D5 + 2)",
+    "self_energy_trace": "2*(d - 2)**2*(D1*D2 + D1*D3 - D1*D4 + D2*D3 - D2*D5 - D3 + D5)",
+    "vertex_reduced": "4*G11_G11e*(4*d - 8) + 2*G11_G1e*(-2*d**2 + 12*d - 16) - G11sq*(8 - 4*d)/2 + G11sq*(2*d**2 - 20*d + 32) + M11111*(8 - 4*d)",
+    "self_energy_pair_reduced": "2*(-G11_G11e + G11_G1e)*(d - 2)**2",
+    "total_reduced": "-2*(d - 2)*(G11_G11e*d - 10*G11_G11e + G11_G1e*d - 6*G11_G1e - G11sq*d + 7*G11sq + 2*M11111)/(d - 1)",
+    "master_series": "12*e*z3 + 9*e*z4 + 6*z3"
+  },
+  "explicit_Clifford_checks": {
+    "vertex_d4": 7.432991271665889e-15,
+    "self_d4": 1.448867090149105e-15,
+    "vertex_d6": 9.541674089386542e-18,
+    "self_d6": 6.023610111063257e-16,
+    "vertex_d8": 5.751792745233332e-16,
+    "self_d8": 4.070115370376802e-16
+  },
+  "normalized_current_intermediates": {
+    "g1": "3*CF",
+    "g2": "133*CA*CF/12 - 3*CF**2/2 - 11*CF*f/3",
+    "g3": "48*CA**2*CF*(11*z3/18 + 5815/15552) + 48*CA*CF**2*(215/216 - 11*z3/18) + 48*CA*CF*f*(-11*z3/9 - 769/3888) - 69*CF**3/2 + 48*CF**2*f*(11*z3/9 - 169/216) - 308*CF*f**2/81",
+    "p1": "-12*CF*z3 + 55*CF/4",
+    "p11": "-3*CF*z2/2 - 38*CF*z3 - 18*CF*z4 + 1711*CF/24",
+    "p2": "12*CA*CF*(-227*z3/18 - 5*z5/3 + 44215/2592) + 12*CF**2*(-37*z3/6 + 10*z5 - 143/72) + 12*CF*f*(38*z3/9 - 3701/648)",
+    "free_b1": "5/3",
+    "free_b2": "28/9 - z2/2",
+    "h1": "-12*CF*z3 + 35*CF/4",
+    "h2": "-18*CF*z3 - 18*CF*z4 + 379*CF/8"
+  },
+  "v1_star": "3*CF",
+  "v2_star": "44*CA*CF*z3 - 21*CA*CF - 3*CF**2/2 - 16*CF*f*z3 + 8*CF*f",
+  "v3_star_by_color": {
+    "FFF": "-69/2",
+    "FFA": "242*z3 - 440*z5 + 126",
+    "FAA": "4304*z3/9 - 242*z4 + 220*z5/3 - 13729/108",
+    "FFf": "-88*z3 + 160*z5 - 31",
+    "FAf": "-3152*z3/9 + 176*z4 - 80*z5/3 + 1696/27",
+    "Fff": "320*z3/9 - 32*z4 - 76/27"
+  },
+  "UV_CT_complete_sum": {
+    "FFF": {
+      "-2": "0",
+      "-1": "0",
+      "0": "0"
+    },
+    "FFA": {
+      "-2": "0",
+      "-1": "-154",
+      "0": "-25388*z3/5 + 8976*z5 - 3476"
+    },
+    "FAA": {
+      "-2": "242/3",
+      "-1": "4768/5 - 4972*z3/15",
+      "0": "-121*z2 - 33344*z3/75 - 2486*z4/5 - 3784*z5 + 509938/75"
+    },
+    "FFf": {
+      "-2": "0",
+      "-1": "44",
+      "0": "9208*z3/5 - 3264*z5 + 6188/5"
+    },
+    "FAf": {
+      "-2": "-176/3",
+      "-1": "608*z3/3 - 2084/3",
+      "0": "88*z2 + 1208*z3/3 + 304*z4 + 1376*z5 - 62348/15"
+    },
+    "Fff": {
+      "-2": "32/3",
+      "-1": "1856/15 - 448*z3/15",
+      "0": "-16*z2 - 6656*z3/75 - 224*z4/5 + 45472/75"
+    }
+  },
+  "bare_poles_required_for_complete_renormalized_sum": {
+    "FFF": {
+      "-2": "0",
+      "-1": "0"
+    },
+    "FFA": {
+      "-2": "0",
+      "-1": "154"
+    },
+    "FAA": {
+      "-2": "-242/3",
+      "-1": "4972*z3/15 - 4768/5"
+    },
+    "FFf": {
+      "-2": "0",
+      "-1": "-44"
+    },
+    "FAf": {
+      "-2": "176/3",
+      "-1": "2084/3 - 608*z3/3"
+    },
+    "Fff": {
+      "-2": "-32/3",
+      "-1": "448*z3/15 - 1856/15"
+    }
+  },
+  "critical_shift_from_renormalized_finite": {
+    "FFF": "0",
+    "FFA": "-12694*z3/5 + 4488*z5 - 1738",
+    "FAA": "8816*z3/75 - 1606*z4/5 - 1892*z5 + 190663/75",
+    "FFf": "4568*z3/5 - 1632*z5 + 2896/5",
+    "FAf": "-3224*z3/75 + 1024*z4/5 + 688*z5 - 107932/75",
+    "Fff": "-32*z3/15 - 32*z4 + 2624/15"
+  },
+  "critical_shift_from_bare_finite": {
+    "FFF": "0",
+    "FFA": "-38082*z3/5 + 13464*z5 - 5214",
+    "FAA": "-121*z2 - 8176*z3/25 - 4092*z4/5 - 5676*z5 + 700601/75",
+    "FFf": "13776*z3/5 - 4896*z5 + 9084/5",
+    "FAf": "88*z2 + 8992*z3/25 + 2544*z4/5 + 2064*z5 - 419672/75",
+    "Fff": "-16*z2 - 2272*z3/25 - 384*z4/5 + 58592/75"
+  },
+  "rho1": "-9*CF",
+  "rho2": "72*CA*CF*z3/5 - 159*CA*CF/5 + 99*CF**2/2 + 12*CF*f",
+  "rho3_shift_from_renormalized_finite": {
+    "FFF": "-255/2",
+    "FFA": "-2428*z3 + 4928*z5 - 9788/5",
+    "FAA": "-81152*z3/225 - 396*z4/5 - 5896*z5/3 + 7207093/2700",
+    "FFf": "4288*z3/5 - 1792*z5 + 3231/5",
+    "FAf": "69128*z3/225 + 144*z4/5 + 2144*z5/3 - 1013788/675",
+    "Fff": "23996/135 - 1696*z3/45"
+  },
+  "rho3_shift_from_bare_finite": {
+    "FFF": "-255/2",
+    "FFA": "-37528*z3/5 + 13904*z5 - 27168/5",
+    "FAA": "-121*z2 - 181184*z3/225 - 2882*z4/5 - 17248*z5/3 + 25564861/2700",
+    "FFf": "13496*z3/5 - 5056*z5 + 9419/5",
+    "FAf": "88*z2 + 159728*z3/225 + 1664*z4/5 + 6272*z5/3 - 3819448/675",
+    "Fff": "-16*z2 - 28448*z3/225 - 224*z4/5 + 529228/675"
+  },
+  "checks": {
+    "current_direct_quotient": true,
+    "two_loop_trace_to_bubbles": true,
+    "two_loop_master_from_exact_gamma_identity": true,
+    "Pi_pole_and_finite_literature_comparison": true,
+    "previous_CF3_and_independent_leading_flavor_current": true,
+    "all_previous_critical_numerator_shifts": true,
+    "bare_vs_renormalized_lower_loop_CT_formula": true,
+    "local_source_scheme_invariance_at_fixed_point": true,
+    "no_current_zeta2": true
+  },
+  "limitations": [
+    "Complete-source OPE/UV assumptions inherited from the established method; no graphwise IR-forest calculation.",
+    "Bare four-loop finite coefficients remain unknown inputs in the indicated shifts.",
+    "No current is reconstructed from an energy observable; no detector computation or detector task is assigned."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "color_convention": "TF=1/2; dF3=(1/6) sum_perms Tr(Ta Tb Tc)=d_std/4",
+  "Dsym_SU_N": "(N - 2)*(N - 1)*(N + 1)*(N + 2)/(16*N**2)",
+  "Dstd_SU_N": "(N - 2)*(N - 1)*(N + 1)*(N + 2)/N**2",
+  "Dsym_SU3": "5/18",
+  "Dstd_SU3": "40/9",
+  "individual_color_traces_divided_by_N": {
+    "SI_O123": "-(N - 1)*(N + 1)/(4*N**2)",
+    "SI_O132": "(N - 1)*(N + 1)*(N**2 - 2)/(8*N**2)",
+    "SI_O213": "(N - 1)*(N + 1)*(N**2 - 2)/(8*N**2)",
+    "SI_O231": "-(N - 1)*(N + 1)/(4*N**2)",
+    "SI_O312": "-(N - 1)*(N + 1)/(4*N**2)",
+    "SI_O321": "(N - 1)*(N + 1)*(N**2 - 2)/(8*N**2)"
+  },
+  "six_parent_color_sum": "3*(N - 2)*(N - 1)*(N + 1)*(N + 2)/(8*N**2)",
+  "wick_labeled_contractions": 4320,
+  "perturbative_vertex_factorial": 720,
+  "wick_weight_per_anchored_parent": {
+    "123": "1",
+    "132": "1",
+    "213": "1",
+    "231": "1",
+    "312": "1",
+    "321": "1"
+  },
+  "relative_extra_fermion_loop_sign": -1,
+  "current_metric_contacts": "zero: z.u=z.v=z^2=0 at finite lambda",
+  "nonsinglet_current_state_normalization_unchanged": true,
+  "CJ_v3_Dstd": "11/3 - 8*zeta(3)",
+  "CJ_v3_Dsym": "176/3 - 128*zeta(3)",
+  "CJ_input": "Baikov-Chetyrkin-Kuhn-Rittinger arXiv:1206.1288v2 eq.(8); alpha_s/pi -> a=alpha_s/(4*pi), times 64; current only",
+  "rho3_Dsym": "u3_Dsym - (176/3 - 128*zeta(3))",
+  "aE3_Dsym": "88/3 - 64*zeta(3) - u3_Dsym/2",
+  "rho3_Dstd": "u3_Dstd - (11/3 - 8*zeta(3))",
+  "aE3_Dstd": "11/6 - 4*zeta(3) - u3_Dstd/2",
+  "new_TJJ_integrals_evaluated": false,
+  "unknown_numerator": "u3_Dsym",
+  "scope": "Color and exact combinatorial/matching algebra; complete projected CT zero needs the separately stated source/regions argument, not this polynomial check."
+}

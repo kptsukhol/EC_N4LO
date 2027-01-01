@@ -1,0 +1,37 @@
+{
+  "inputs": {
+    "gluon": "15a6bcb50e3420b48cd60b8ef4d53a01d5c163723657a9f8f6defb36f6640aa2",
+    "exchange": "644e077322812614ef7cd41187b3e942edb9f1e11e5629593ad5d306c0e82910"
+  },
+  "basis": [
+    "x1",
+    "s123",
+    "s124",
+    "s23",
+    "s24",
+    "s35",
+    "s356",
+    "s45",
+    "s456",
+    "s123456",
+    "s12",
+    "s15",
+    "s25",
+    "s26",
+    "s34"
+  ],
+  "signed_terms": 11532,
+  "before": {
+    "lower": 11474,
+    "top": 43
+  },
+  "rank": 6,
+  "gram_checked_fields": 248,
+  "after": {
+    "lower": 13810
+  },
+  "relations": 4536,
+  "pivots": 426,
+  "supports": 392,
+  "transfer_sha256": "7b694aba3c8a4a76312e3f0aedc0fd8770bfe3598e40099b82fab41b68f88efa"
+}

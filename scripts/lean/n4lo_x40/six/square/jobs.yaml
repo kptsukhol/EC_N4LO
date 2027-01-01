@@ -1,0 +1,14 @@
+jobs:
+ - reduce_sectors:
+    reduce:
+      - {topologies: [square], sectors: [255], r: 9, s: 3, d: 1}
+    select_integrals:
+      select_mandatory_list:
+        - [square, target]
+    integral_ordering: 5
+    run_symmetries: true
+    run_initiate: true
+    run_firefly: true
+ - kira2math:
+    target:
+     - [square, target]

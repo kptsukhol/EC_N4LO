@@ -1,0 +1,16 @@
+dir=DirectoryName[$InputFileName];
+Get[dir<>"/system.wl"];
+Get[dir<>"/../vvstar/rational.wl"];
+vvs=Get[f<>".row"];
+order[u_]:=Exponent[Numerator[u],e,Min]-Exponent[Denominator[u],e,Min];
+Print[Min[order/@vvs]];
+jj=ibp[vvs/.z->r-y,y,poles,inner];
+Put[jj,f<>".j"];
+p=Min[order/@Together[jj]];
+c=Get[f<>".c"];
+lo=Min[#[[4]]&/@c];
+depth=3-p-lo;
+Print[{p,lo,depth}];
+kk=outerSeries[jj/e^p,outer,depth];
+Print[Map[Count[#,Except[0]]&,kk,{2}]];
+Put[{p,kk},f<>".series"];

@@ -1,0 +1,17 @@
+files=StringSplit[Environment["FAMILIES"],","];
+values=Get[#<>".value"]&/@files;
+If[!AllTrue[values,Function[p,Length[p]==2&&Length[Last[p]]==2-First[p]&&First[p]>=-6]],Quit[1]];
+raw=PadLeft[Last[#],8]&/@values;
+If[MemberQ[files,"PE"],
+ If[files=!={"PA","NA","NB","PE"},Quit[1]];
+ vertex=Import[FileNameJoin[{DirectoryName[$InputFileName],"../../../../results/lean/n4lo_x31/vvr/vertex.json"}],"RawJSON"];
+ coef=Table[ToExpression[vertex["L3"][ToString[k]]],{k,-4,1}];
+ AppendTo[raw,PadLeft[coef,8]];AppendTo[files,"vertex"]];
+AppendTo[raw,Total[raw]];
+Get[DirectoryName[$InputFileName]<>"/../vvstar/constants.wl"];
+Print[Last[red]];Print[Last[nr]];
+If[MemberQ[files,"PE"],
+ names=Append[files,"VVR"];
+ Put[AssociationThread[names,red],"series.wl"];
+ Put[AssociationThread[names,nr],"numeric.wl"],
+ Put[red,"cuts.wl"]];

@@ -1,0 +1,32 @@
+{
+ "FAAA/4g/Md268": {
+  "divisor": 24,
+  "raw": "3165184/9+832*ep^-3+28352/3*ep^-2+177680/3*ep^-1-1664*ep^-1*z2-113152/3*z3-56704/3*z2",
+  "source": "be16b8d036aa30eadcaeb762bcc9b9e98c8268a888e93c7421752c35b74caa65"
+ },
+ "FFAA/4q/Md269": {
+  "divisor": 4,
+  "raw": "-69044/3+32*ep^-3-3280/3*ep^-2+248/3*ep^-1-64*ep^-1*z2-3776/3*z3+6560/3*z2",
+  "source": "976de7ad5b6033fc7ffd86fcf1ed4ddad70f9ef9a27ea2bfa74bdeceb571d86a"
+ },
+ "FFFA/4q/Md227": {
+  "divisor": 2,
+  "raw": "25424/3+96*ep^-3+192*ep^-2+6928/3*ep^-1-192*ep^-1*z2-2432*z3-384*z2",
+  "source": "f90916f5d97993e935dc7b3e9b89ad7bc563ce851c16d33891892b5417df9a29"
+ },
+ "QFA/4q/Md411": {
+  "divisor": 1,
+  "raw": "41888+1280*ep^-1-1536*ep^-1*z3-147200/3*z5-2304*z4+70784/3*z3",
+  "source": "630df1f0d939b4d141145b95c6a8206243edcd01cdb1f133324780c0348a1f24"
+ },
+ "adjoint/4q/Md400": {
+  "divisor": 2,
+  "raw": "-294448/3-384*ep^-2-2848*ep^-1-3840*ep^-1*z3+143360*z5-5760*z4-27872*z3+768*z2",
+  "source": "a4f511ca77ddee97262b8b880995d8944916d0b511eb67eaa8e73a47d3679bd6"
+ },
+ "intQFA/4q/Md269": {
+  "divisor": 2,
+  "raw": "29680/3-64*ep^-2+9824/3*ep^-1+128*z2",
+  "source": "8c5535ae8b3622f6221953f18fe5616c182290df454bdee732bedbeb79f006c4"
+ }
+}

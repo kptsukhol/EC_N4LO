@@ -1,0 +1,493 @@
+% Standalone research plan and executed preparatory results.
+% latexmk -pdf -outdir=build/n4lo_plan docs/one_point_ec_n4lo_plan.tex
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,mathtools,bm,slashed,microtype}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{xcolor,xurl,fancyhdr,needspace}
+\definecolor{linkblue}{RGB}{25,66,99}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Extending one-point energy flow to N4LO},pdfauthor={One-point EC project},pdfsubject={Five-loop capability, exact preparatory calculations and a bounded production test}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\itshape One-point energy flow beyond N$^3$LO}\fancyhead[R]{\small Five-loop preparation}\fancyfoot[C]{\thepage}
+\setlength{\parskip}{0.22em}\setlength{\parindent}{1.1em}\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.16}\numberwithin{equation}{section}\allowdisplaybreaks[1]
+\newcommand{\eps}{\epsilon}\newcommand{\CF}{C_F}\newcommand{\CA}{C_A}\newcommand{\TF}{T_F}
+\newcommand{\Ord}{\mathcal O}\newcommand{\tr}{\operatorname{tr}}\newcommand{\dd}{\mathrm d}
+\newcommand{\repobase}{https://github.com/kptsukhol/one-point-ec-conformal-bridge/blob/262f6e3084f1cc458d17f6048305d9197191edb7/}
+\newcommand{\repo}[1]{\href{\repobase#1}{\nolinkurl{#1}}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\vspace{-0.8cm}\bfseries Extending one-point energy flow to N$^4$LO\\[0.25em]\large Physics requirements, executed preparation, and a five-loop reduction test}
+\author{\normalsize A continuation of the completed Euclidean--critical--detector calculation}
+\date{27 September 2026\\\small Baseline: \texttt{262f6e30} on \texttt{physics-reset/lean-reproduction}}
+\begin{document}
+\maketitle\thispagestyle{plain}
+\begin{abstract}
+We formulate the next order of the forward calculation of the massless vector-current one-point energy distribution. N$^4$LO requires a five-loop Euclidean $TJJ$ numerator, not a fourth derivative in the soft stress momentum. The finite quadratic projector, metric-defined source rules and single-hard-momentum reduction remain applicable. The key new capability is reduction of the resulting five-loop propagator integrals to convention-matched analytic masters. A complete five-loop master library is published, but its availability is not a reduction of our source-induced dots and numerators. We derive the order-$a^4$ critical and detector matching equations and the coupling-counterterm reexpression, extend two known NLO Gamma-function results through $\epsilon^3$, determine the independent pure-$C_F^4$ and first-appearance quartic current inputs, and prepare explicit planar and nonplanar five-loop mixed sources. The chord census, exact momentum maps, scalar-product inverses, rank-six angular normalization and finite-dimensional source checks are executed. No genuinely coupled five-loop integral is evaluated here. One bounded agent assignment tests FIRE7, Kira3 and BLADE on common inputs using the actual high-memory SLAC allocation, then carries one complete source through reduction and master evaluation. The aim is a measured, reusable capability before a full diagram campaign, with $C_F^4$ as the first physical coefficient.
+\end{abstract}
+\begingroup\small\hypersetup{linkcolor=black}\setcounter{tocdepth}{1}\tableofcontents\endgroup
+\clearpage
+
+\section{Endpoint, scope, and the decision to make first}
+The N$^3$LO calculation and its normalization conventions are summarized in
+\repo{docs/one_point_ec_n3lo_complete.tex}. It combines a four-loop Euclidean numerator, independent current data and lower-order dimensional detector moments. The proved odd-ghost-vertex correction is part of that accepted result. The new target is the coefficient of $a^4$ in the same observable,
+\begin{equation}
+ a_{\mathcal E}=-\frac12+\sum_{n\ge1}a^n A_n,
+ \qquad a=\frac{\alpha_s}{4\pi},\quad d=4-2\eps,\quad f=\TF n_f,\quad\mu=Q.
+\end{equation}
+Here $Q$ is the physical timelike energy; $P^2$ below is the Euclidean current virtuality. Both calculations use full-dimensional Born normalization and $\tr\mathbf1=4$, with generic-$d$ Lorentz algebra. Taylor coefficients include their factorials.
+
+\paragraph{Recommendation.}
+First establish a reduction-and-evaluation route for an actual five-loop mixed stress source. In parallel, retain the small analytic preparation needed to turn a complete pure-$\CF^4$ numerator into its physical coefficient. Do not begin by launching all 945 ordered chord parents or by rebuilding the five-loop scalar master library. The current assignment is a capability experiment with a physical source endpoint, not a full N$^4$LO campaign.
+
+The main distinction is
+\begin{equation}
+ \boxed{\text{known masters}\ \ne\ \text{our target-to-master reduction}\ \ne\ \text{a complete color coefficient}.}
+\end{equation}
+The first is substantial literature input; the second is the computational test; the third needs complete source coverage and renormalization. SLAC memory can remove a local equation-selection bottleneck, but it cannot establish the missing source maps or make an unnecessarily large reduction system economical.
+
+\paragraph{What this preparation actually closes.}
+The order-four matching algebra, two new NLO dimensional coefficients, a fixed two-family scalar interface, and explicit original-source references are supplied as executed results. The five-loop master ancillary files have \emph{not} been imported or exhaustively inspected in this preparation. No five-loop master mapping, solver table, full generic-$d$ scalar source or N$^4$LO finite numerator is claimed. The attached task makes these missing stages explicit.
+
+\section{The soft-stress method does not change its derivative order}
+The finite projector used at N$^3$LO remains
+\begin{align}
+ k&=\lambda n,&p_2&=p-\lambda n/2,&p_3&=-p-\lambda n/2,\qquad p^2=P^2,\\
+ z&=e_0+i e_2,&t&=e_1+i e_3,&u&=t+\lambda z/(2P),\quad v=t-\lambda z/(2P).
+\end{align}
+All scalar products of these auxiliary vectors are bilinear. Their exact contractions isolate the highest-momentum form factor,
+\begin{equation}
+ \mathcal H(\lambda)=z^\mu z^\nu u^\rho v^\sigma
+ \langle\!\langle T_{\mu\nu}J_\rho J_\sigma\rangle\!\rangle
+ =-P^2\lambda^2 A_1(\lambda^2,P^2+\lambda^2/4,P^2+\lambda^2/4).
+\end{equation}
+At the critical point $A_1=C_1J_{4\{000\}}$. The soft template is
+\begin{equation}
+ J_{4\{000\}}(0,P,P)=h_d(P^2)^{d/2-3},\qquad
+ h_d=\frac{2^{d/2}}6\Gamma(d/2)\Gamma(d/2+1)\Gamma(3-d/2).
+\end{equation}
+Thus $\mathcal Q=[\lambda^2]\mathcal H$ determines $C_1$, and the ratio to the full-dimensional Born response is $U_*=C_1/C_{1,\mathrm{free}}(d_*)$. The operator and template derivations remain those in the existing geometry note and conformal tensor reference \cite{N3note,BMS}.
+
+\paragraph{Unchanged safeguards.}
+Differentiate the moving polarizations and every propagator and derivative vertex. Sum the complete quadratic Taylor product, including products of first derivatives, before making Ward cancellations. Keep source contacts, gauge fixing, ghosts and the selected BRST/EOM representative until their projected support is established. The number of loops grows from four to five; the required soft response remains quadratic.
+
+The complete-source OPE argument excludes a physical soft quadratic term near four dimensions in this projection. This is not permission to discard non-hard regions graph by graph. Taylor expansion can create auxiliary IR poles; a scaleless integral and its UV counterterm are different objects. The N$^4$LO implementation must maintain the same source/regions assumptions and verify actual complete-color pole cancellation. The coupling algebra below is not a new graphwise $R^*$ derivation \cite{Rstar}.
+
+\section{Exact order-four matching and the missing dimensional inputs}
+\subsection{Critical restriction and physical detector return}
+Let
+\begin{equation}
+ X(a,\eps)=-(d-2)a_{\mathcal E}^{(d)}=1-(d-1)\ell_L,
+ \qquad X(a,\eps_*(a))=\mathcal R_*(a)=U_*/V_*,
+\end{equation}
+where $V_*=C_J/C_{J,\mathrm{free}}(d_*)$ and $\ell_L$ is the dimensionally continued physical longitudinal fraction. Write
+\begin{align}
+ X={}&1+a(x_{10}+\eps x_{11}+\eps^2x_{12}+\eps^3x_{13})\nonumber\\
+ &+a^2(x_{20}+\eps x_{21}+\eps^2x_{22})
+ +a^3(x_{30}+\eps x_{31})+a^4x_{40}+\cdots,\\
+ \eps_*={}&-\beta_0a-\beta_1a^2-\beta_2a^3+\Ord(a^4),\qquad
+ \mathcal R_*=1+\sum_{n=1}^4a^n\rho_n+\Ord(a^5).
+\end{align}
+Direct substitution, executed in \code{prepare.py}, yields
+\begin{align}
+ \rho_4={}&x_{40}-\beta_0x_{31}-\beta_1x_{21}-\beta_2x_{11}
+ +\beta_0^2x_{22}+2\beta_0\beta_1x_{12}-\beta_0^3x_{13},\\
+ \boxed{\begin{aligned}A_4=-\frac12\big[&\rho_4+\beta_0x_{31}+\beta_1x_{21}+\beta_2x_{11}\\
+ &-\beta_0^2x_{22}-2\beta_0\beta_1x_{12}+\beta_0^3x_{13}\big].\end{aligned}}
+ \label{eq:det4}
+\end{align}
+Equation \eqref{eq:det4} follows by restricting and inverting a perturbative series. It is not an assumption that off-critical QCD has the CFT tensor form.
+
+For $\mu^2\dd a/\dd\mu^2=-\sum_{n\ge0}\beta_na^{n+2}$,
+\begin{align}
+ \beta_0={}&\frac{11}{3}\CA-\frac43f,\\
+ \beta_1={}&\frac{34}{3}\CA^2-\frac{20}{3}\CA f-4\CF f,\\
+ \beta_2={}&\frac{2857}{54}\CA^3+
+ \left(2\CF^2-\frac{205}{9}\CF\CA-\frac{1415}{27}\CA^2\right)f
+ +\left(\frac{44}{9}\CF+\frac{158}{27}\CA\right)f^2.
+\end{align}
+The known $x_{11},x_{12},x_{21}$ are reused. New data are $x_{13}$ (calculated below from an existing Gamma function), $x_{22}$ from the NNLO detector through $\eps^2$, and $x_{31}$ from the N$^3$LO detector through $\eps$. The latter entails the relevant five-, four- and three-parton cuts, with all interference, coupling and state-normalization terms. Known cut-master libraries are potential scalar inputs, not the completed energy-weighted source \cite{CutMasters}. Neither of these new cut campaigns is assigned by the present reduction task.
+
+\subsection{The Euclidean numerator requires a different set of slopes}
+If $U_{\rm soft}=1+\sum a^n\eps^j u^{\rm soft}_{n,j}$ is renormalized and Born normalized, then
+\begin{equation}
+ \boxed{u_4^*=u^{\rm soft}_{4,0}-\beta_0u^{\rm soft}_{3,1}
+ -\beta_1u^{\rm soft}_{2,1}-\beta_2u^{\rm soft}_{1,1}
+ +\beta_0^2u^{\rm soft}_{2,2}+2\beta_0\beta_1u^{\rm soft}_{1,2}
+ -\beta_0^3u^{\rm soft}_{1,3}.}
+ \label{eq:soft4}
+\end{equation}
+The two sets of dimension derivatives must not be interchanged. Their tasks are:
+\begin{center}\small
+\begin{tabularx}{\textwidth}{lYY}
+\toprule
+Input & Required order & Reuse and new work\\\midrule
+Five-loop $TJJ$ & Finite renormalized $a^4$ & New source generation and scalar reduction.\\
+Four-loop soft $TJJ$ & $a^3\eps$ & Return to accepted sources or master vectors; finite series alone are insufficient.\\
+Three-loop soft $TJJ$ & $a^2\eps^2$ & Reuse generic-$d$ reductions; audit deeper master orders.\\
+Two-loop soft $TJJ$ & $a\eps^3$ & Completed here from its exact Gamma representation.\\
+N$^3$LO physical detector & $a^3\eps$ & New source/moment calculation, not a five-loop uncut integral.\\
+NNLO physical detector & $a^2\eps^2$ & Extend existing RR/RV calculation and its normalization.\\
+NLO physical detector & $a\eps^3$ & Completed here from its exact Gamma representation.\\\bottomrule
+\end{tabularx}\end{center}
+Expanding a surviving lower-loop integral to a deeper order is not the same as rerunning its reduction. Save and reuse rational master coefficients wherever possible. Conversely, a file containing only an evaluated finite Laurent series cannot supply the next coefficient by symbolic reformatting.
+
+\subsection{Counterterms expressed in the correct lower-order variables}
+Put $a_0\mu^{-2\eps}S_\eps=a(1+z_1a+z_2a^2+z_3a^3+\cdots)$, with
+\begin{align}
+ z_1&=-\beta_0/\eps,&z_2&=\beta_0^2/\eps^2-\beta_1/(2\eps),\\
+ z_3&=-\beta_0^3/\eps^3+7\beta_0\beta_1/(6\eps^2)-\beta_2/(3\eps).
+\end{align}
+The aggregate coupling reparametrization of the bare expansion gives
+\begin{equation}
+ U_4^R=B_4+3z_1B_3+(2z_2+z_1^2)B_2+z_3B_1.
+\end{equation}
+The previous source-action argument supplies the conditions under which this is the full projected complete-sum counterterm. Converting the lower inputs to renormalized coefficients first gives the executed identity
+\begin{equation}
+ \boxed{\begin{aligned}\mathrm{CT}_4={}&-\frac{3\beta_0}{\eps}U_3^R
+ -\left(\frac{3\beta_0^2}{\eps^2}+\frac{\beta_1}{\eps}\right)U_2^R\\
+ &-\left(\frac{\beta_0^3}{\eps^3}+\frac{4\beta_0\beta_1}{3\eps^2}
+                  +\frac{\beta_2}{3\eps}\right)\CF H(\eps).\end{aligned}}
+ \label{eq:ct4}
+\end{equation}
+For example, $B_2=U_2^R-z_1B_1$ and $B_3=U_3^R-2z_1B_2-z_2B_1$. These substitutions explain why a naive reuse of the bare formula with renormalized inputs is wrong. The finite part of \eqref{eq:ct4} needs precisely the deeper lower-loop orders listed above. This identity must not be used to fit an uncomputed five-loop pole.
+
+\subsection{Independent current matching and series division}
+The nonlocal current relation remains
+\begin{equation}
+ V_* =\left.
+ \frac{\gamma(a)+\eps\Pi_R(0,a,\eps)}{\gamma_0+\eps\Pi_R(0,0,\eps)}
+ \right|_{\eps=\eps_*(a)}.
+\end{equation}
+At $a^4$ it uses the known five-loop source anomalous dimension, four-loop finite polarization, three-loop polarization through $\eps$, two-loop through $\eps^2$, and the necessary Born orders. Published current data \cite{Current} remove the need to begin with a generic five-loop finite $JJ$ solve, but do not remove all dimensional matching work. The complete all-color $v_4^*$ has \emph{not} been calculated in this preparation.
+
+Finally,
+\begin{equation}
+ \rho_4=u_4^*-v_4^*-v_1^*\rho_3-v_2^*\rho_2-v_3^*\rho_1.
+ \label{eq:ratio4}
+\end{equation}
+The current and detector inputs remain independent of the new numerator.
+
+\section{Preparatory analytic results obtained now}
+\subsection{Two new dimensional coefficients from existing exact formulas}
+The NLO soft numerator with $a\CF$ stripped has the accepted Gamma-function representation in
+\repo{results/lean/soft_stress_nlo_result.json}. Expanding that \emph{original representation}, not a fitted finite answer, gives
+\begin{align}
+ H(\eps)={}&-6+\eps\left(-\frac{66}{5}-\frac{12}{5}\zeta_3\right)
+ +\eps^2\left(-\frac{1202}{25}+3\zeta_2+\frac{396}{25}\zeta_3-\frac{18}{5}\zeta_4\right)
+ +\eps^3 H_3+\Ord(\eps^4),\\
+ H_3={}&-\frac{21554}{125}+\frac{33}{5}\zeta_2+\frac{11242}{125}\zeta_3
+ +\frac{594}{25}\zeta_4-\frac{84}{5}\zeta_5+\frac65\zeta_2\zeta_3.
+\end{align}
+The rational prefactors contain $\eps^{-2}$, so the separate Gamma products were expanded to $\eps^5$ before their cancellation. A prematurely truncated Gamma logarithm would miss terms at the requested order.
+
+The independently known NLO detector is
+\begin{equation}
+ \ell_1(\eps)=2e^{\gamma_E\eps}\frac{\Gamma(1-\eps)^2}{\Gamma(3-3\eps)}
+ \frac{3-2\eps}{1-2\eps},\qquad X_1=-(3-2\eps)\ell_1.
+\end{equation}
+Consequently,
+\begin{equation}
+ \boxed{x_{13,F}=-\frac{5233}{8}+\frac{651}{4}\zeta_2+75\zeta_3.}
+\end{equation}
+Both new coefficients were checked by independent high-precision Cauchy extraction from the unexpanded Gamma functions, with absolute residuals below $10^{-55}$. These are arithmetic checks of the reused exact source integrals, not a new two-loop or cut integration. The older $H_{0,1,2}$ and $x_{10},x_{11},x_{12}$ are also reproduced exactly.
+
+\subsection{Why pure $C_F^4$ remains the clean first physical target}
+The beta-dependent terms of \eqref{eq:soft4} and \eqref{eq:det4} cannot generate the independent monomial $\CF^4$. Thus, subject to the complete-source renormalization and pole checks,
+\begin{equation}
+ A_{4,FFFF}=-\tfrac12\rho_{4,FFFF}.
+\end{equation}
+It is still necessary to divide by the interacting current. The independent literature coefficient \cite{Current} becomes
+\begin{equation}
+ v_{4,FFFF}^*=\frac{4157}{8}+96\zeta_3.
+\end{equation}
+One way to track the conversion is to multiply the pure-$\CF^4$ coefficient
+$4157/1536+\zeta_3/2$ of the paper's source anomalous dimension by
+$4^4/\gamma_0=192$, with $\gamma_0=4/3$. The local-polarization term cannot introduce this new pure-Abelian color at the same order.
+
+Using the completed lower-order numerator and current, exact division gives
+\begin{align}
+ \boxed{\rho_{4,FFFF}=u_{4,FFFF}^*-\frac{30271}{40}
+                  -\frac{26256}{5}\zeta_3+6624\zeta_5,}\\
+ \boxed{A_{4,FFFF}=-\frac12u_{4,FFFF}^*+\frac{30271}{80}
+                  +\frac{13128}{5}\zeta_3-3312\zeta_5.}
+ \label{eq:cf4target}
+\end{align}
+The unknown $u_{4,FFFF}^*$ is not determined here. The advantage is that its physical completion does not wait for the all-color detector extensions. Complete quark-field/source cancellation must still be justified at this order; this simplification is not a claim that individual diagrams or forests vanish.
+
+\subsection{First-appearance quartic invariants are a second useful option}
+Define rank-four tensors with the same averaged symmetrized fundamental trace as Ref.~\cite{Current}, and
+\begin{equation}
+ Q_{FA}=\frac{d_F^{abcd}d_A^{abcd}}{N_c},\qquad
+ Q_{FF}=n_f\frac{d_F^{abcd}d_F^{abcd}}{N_c}.
+\end{equation}
+The second definition uses $n_f$, not $f=\TF n_f$. Applying the same current conversion to the published coefficients gives
+\begin{equation}
+ v_{4,Q_{FA}}^*=48-64\zeta_3-320\zeta_5,\qquad
+ v_{4,Q_{FF}}^*=-208-256\zeta_3+640\zeta_5.
+\end{equation}
+Since these invariants first appear at $a^4$, neither lower-order ratio products nor the beta-dependent detector return can generate them. Their physical coefficients are
+$A_{4,Q}=-(u_{4,Q}^*-v_{4,Q}^*)/2$. This makes them possible later focused targets, not solved numerator coefficients and not evidence that their integrations are easier.
+
+The rank-three vector-singlet structure behaves differently at its next order: its order-$a^3$ coefficient now participates in denominator products and $\beta_0$-dependent matching. Radiative singlet completion may therefore require its own $x_{31,\mathrm{SI}}$. The leading-singlet shortcut at N$^3$LO must not be extrapolated indiscriminately.
+
+\section{What must be generated at five loops}
+\subsection{Kernel classification before individual diagrams}
+Remove the quark loop carrying both currents, leaving $m$ gauge attachments in $c$ connected kernels. A kernel with $m_i\ge2$ legs and $L_i$ loops carries $g^{m_i-2+2L_i}$. Including the main-loop vertices, order $g^8$ requires
+\begin{equation}
+ \boxed{m-c+\sum_iL_i=4.}
+\end{equation}
+Enumerating integer solutions gives \emph{thirteen} abstract types:
+\begin{center}\small
+\begin{tabular}{cl}
+\toprule
+Number of connected kernels & Multiset of $(\text{legs},\text{kernel loops})$\\\midrule
+1 & $(2,3)$; $(3,2)$; $(4,1)$; $(5,0)$\\
+2 & $(2,0)+(2,2)$; $(2,0)+(3,1)$; $(2,0)+(4,0)$\\
+  & $(2,1)+(2,1)$; $(2,1)+(3,0)$; $(3,0)+(3,0)$\\
+3 & $(2,0)+(2,0)+(2,1)$; $(2,0)+(2,0)+(3,0)$\\
+4 & $(2,0)+(2,0)+(2,0)+(2,0)$\\\bottomrule
+\end{tabular}\end{center}
+The same enumeration reproduces the six N$^3$LO types. These are not thirteen graph counts or agent jobs: species, irreducible versus reducible kernels, stress locations and symmetry classes remain to be generated. One-leg color-zero kernels are excluded in the classification; their proper zero arguments still belong in a detailed ledger. Separate-current-loop singlets require their own inventory.
+
+A general nonsinglet color basis must allow the ten products of quadratic Casimirs and flavor factors,
+\begin{equation}
+\begin{gathered}
+\CF^4,\ \CF^3\CA,\ \CF^2\CA^2,\ \CF\CA^3,\qquad
+\CF^3f,\ \CF^2\CA f,\ \CF\CA^2 f,\\
+\CF^2f^2,\ \CF\CA f^2,\ \CF f^3,
+\end{gathered}
+\end{equation}
+together with the two rank-four invariants above, as reflected in the independent current calculation. Retain invariant definitions instead of fitting only the dependence on a few numerical $N_c$. Radiative rank-three singlet structures, their flavor factors and any source-specific zero must be checked separately. No general all-color N$^4$LO source census has been executed here.
+
+\subsection{Executed four-exchange census}
+For the quenched four-exchange sector, fixing $J_1$ leaves nine slots for $J_2$ and $7!!=105$ pairings of eight gauge endpoints. The exact extension of the existing census gives
+\begin{equation}
+ N_{\mathrm{ordered}}=9\,7!!=945.
+\end{equation}
+Each ordered parent has ten ordinary quark marks, ten mixed/contact marks and four gauge-line marks before zeros. The executed counts are
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+All candidate placements & 22,680\\
+Null current-metric contacts & 1,890\\
+Untouched bare one-loop Landau self-energy placements & 11,280\\
+Retained ordinary $S$ & 4,020\\
+Retained mixed $V$ & 3,660\\
+Retained gauge $G$ & 1,830\\\midrule
+Retained total & \textbf{9,510}\\
+Nonempty combinatorial parent orbits & \textbf{219}\\\bottomrule
+\end{tabular}\end{center}
+The zero rule is inherited only for \emph{untouched bare} Landau self-energy subgraphs. It does not discard their stress variations or bubble-dressed analogues. The enumerator recovers the previous 96 and 865 retained NNLO and N$^3$LO placements.
+
+The 219 number quotients parent geometry by current exchange and reversal. Finite-transfer source maps, their signs, graph/color weights and an independent QGRAF reconciliation have \emph{not} been certified for those 219 orbits. Thus it is not yet a production run list. The supplied compact inventory is a starting ledger, while the current task uses only two explicit sources.
+
+\section{Five-loop scalar masters and the reduction strategy}
+\subsection{Use the published library before solving new differential equations}
+The five-loop massless propagator library of Ref.~\cite{FiveMasters} contains 281 masters in 245 sectors, represented through 64 maximal families with fourteen physical propagators and six numerator coordinates. Its expansions include the first order containing transcendental weight nine, including nonplanar sectors. The paper also discusses basis changes and additional identities needed to avoid spurious demands for higher expansion orders.
+
+This is strong scalar input, but it does not supply our source-weighted reduction. The worker must import the actual ancillary data, preserve its README and hashes, and establish literal family and measure maps. The present preparation verified the article's scope, not every ancillary entry. Equal-looking index tuples across two family definitions cannot be identified without mapping their momenta and numerator coordinates.
+
+In a reduction
+\begin{equation}
+ \mathcal Q(\eps)=\sum_j c_j(\eps)M_j(\eps),
+ \qquad c_j\sim\eps^{-r_j},
+\end{equation}
+the finite answer may need $M_j$ through $\eps^{r_j}$. Combine equivalent masters and source coefficients, use a better basis when justified, and test cancellation of genuinely unknown deeper terms symbolically. Do not infer depth sufficiency from the phrase ``weight nine'' alone. If an unavailable coefficient survives, report the exact master and order. Only then consider a targeted dimensional recurrence, auxiliary differential equation or other scalar evaluation.
+
+FORCER remains useful for lower-loop boundaries and the existing four-loop extensions. Its four-loop implementation is not converted into a generic five-loop finite-integral reducer by changing \code{gschemeexpand}. Likewise a five-loop UV counterterm obtained through $R^*$ is not the finite five-loop $C_1$ response \cite{FORCER,Rstar}.
+
+\subsection{A common source and three candidate backends}
+The proposed first comparison is on the same finite list of integral tuples in explicitly fixed families, followed by the actual source combination:
+\begin{center}\small
+\begin{tabularx}{\textwidth}{lYY}
+\toprule
+Route & Reason to test & Required caution\\\midrule
+FIRE7 + LiteRed preparation & Modular reconstruction, presolving, preferred integrals and source-combination reduction; five-loop master work used FIRE/LiteRed. & LiteRed2 is separately installed; compatibility must follow the actual release documentation. A family file is not a solved table.\\
+Kira3 & Improved seeding and equation selection can reduce the old rank/dot memory problem. & Use explicit mandatory target lists and sector-dependent seeding; tune \code{truncate_sp} rather than applying an enormous common rectangle.\\
+BLADE + FiniteFlow & Block-triangular setup may amortize across many later sources. & Count setup cost as well as probe/reconstruction cost; a warm continuation is not a second cold benchmark.\\\bottomrule
+\end{tabularx}\end{center}
+These package features are documented in their papers \cite{FIRE7,Kira3,BLADE}. They are reasons for testing, not predictions of the winner. BLADE requires Wolfram Mathematica and FiniteFlow; Kira3 and modular FIRE may parallelize different parts of the problem. Licensing, linked arithmetic libraries and the actual host environment constrain useful concurrency.
+
+For Kira3, the documented \code{select_mandatory_list} route is preferable with \code{truncate_sp}; the paper specifically discourages \code{select_mandatory_recursively} in that combination. A preferred-master list must be matched to verified scalar definitions, not declared from an incomplete pilot merely because the solver returned identities. These details directly address the earlier four-loop failure mode without assuming extra RAM alone fixes it.
+
+\subsection{Reuse relations; do not force all sources into one giant expression}
+A reduction matrix $R_{\nu j}(d)$ depends on an integral family and tuple, not its origin in a particular stress source:
+\begin{equation}
+ \mathcal Q_s=\sum_\nu b_{s\nu}I_\nu
+ =\sum_j\left(\sum_\nu b_{s\nu}R_{\nu j}\right)M_j.
+\end{equation}
+Share these relations across sources. At the same time, reconstructing a full table for every allowed rank can be far more expensive than reconstructing a few needed weighted combinations. Retain the literal sparse source coefficients, collect cancellations first, and compare source-weighted reduction where supported. A useful hybrid is a reusable family basis with selective relations and direct reconstruction of difficult source sums.
+
+Never expand all Landau pieces, all Taylor orders and all sources together before Clifford simplification. The N$^3$LO lesson was that ordering of exact algebra can matter more than worker count. Conversely, do not prohibit whole-source collection when it demonstrably reduces the input. Small low-rank tests measure interfaces; production decisions should use the actual scalarized support, coefficient degrees, rank and dots.
+
+\section{Executed planar and nonplanar source preparation}
+\subsection{Two literal five-loop geometries}
+The first source is a mixed stress mark at vertex one of the nested ladder,
+\begin{equation}
+ \text{\code{F4_J5_P105:V1}}:\qquad J_1\,A\,B\,C\,D\,J_2\,D\,C\,B\,A,
+\end{equation}
+with chords $(1,9),(2,8),(3,7),(4,6)$. The second geometry is
+\begin{equation}
+ \text{\code{F4_J5_P053:V1}}:\qquad J_1\,A\,B\,C\,D\,J_2\,A\,B\,C\,D,
+\end{equation}
+with chords $(1,6),(2,7),(3,8),(4,9)$. The pairing labels follow the existing lexicographic matching rule. Graph planarity is checked: the first is planar and the second is nonplanar. Both have five independent loops.
+
+Choose loop variables $(L,K_1,K_2,K_3,K_4)$, with each $K_i$ flowing from the first to the second chord endpoint. The current vertices are 0 and 5 on the ten-vertex main cycle, and $r_i$ flows from $i$ to $i+1$. Set $r_9=L$. At the mixed mark $i=1$, conservation with outgoing fluxes $p-q/2,-p-q/2,q$ determines the finite routing exactly. In both families,
+\begin{equation}
+ r_0=(L-p)+q/2,\qquad r_{1,2,3,4}=r_{1,2,3,4}^{\rm hard}-q/2,
+ \qquad r_{5,\ldots,9}=r_{5,\ldots,9}^{\rm hard},\quad q=\lambda n.
+\end{equation}
+There is no soft shift on the four chord momenta for this mixed source.
+
+For the ladder, put $S_j=K_1+\cdots+K_j$, $S_0=0$. Its fourteen propagator forms are
+\begin{equation}
+ (L-p-S_0)^2,\ldots,(L-p-S_4)^2,
+ (L-S_4)^2,\ldots,(L-S_0)^2,
+ K_1^2,K_2^2,K_3^2,K_4^2.
+\end{equation}
+For the interlaced graph the first six forms and the four $K_i^2$ are unchanged, while the four remaining return-chain forms are
+$(L-K_2-K_3-K_4)^2,(L-K_3-K_4)^2,(L-K_4)^2,L^2$.
+The JSON files supply every row, avoiding reliance on this abbreviated description.
+
+The full scalar-product coordinates are the fifteen $\ell_i\cdot\ell_j$, $i\le j$, and five $\ell_i\cdot p$. The physical forms have rank fourteen. Six selected scalar products complete a twenty-dimensional family, with determinants $-512$ (ladder) and $+512$ (interlaced). The exact matrices, inverses and $p^2$ offsets satisfy the coordinate identities coefficient by coefficient. Slots 15--20 are numerator-only and must never be seeded with positive indices.
+
+\subsection{The source expression, not only the denominator graph}
+The mixed vertex is the accepted stripped replacement $-z_\alpha\slashed z$. For each of the four gauge propagators choose
+\begin{equation}
+ D_{\alpha\beta}(K)=\frac{\delta_{\alpha\beta}}{K^2}
+                    -\frac{K_\alpha K_\beta}{(K^2)^2}.
+\end{equation}
+This gives sixteen labels \code{L0000} through \code{L1111}, with bits in $K_1,K_2,K_3,K_4$ order. Every term has one trace with twenty entries, alternating vertex matrices and ten fermion slashes, multiplied by the full denominator. For the chord carrying the mixed vertex, its opposite endpoint becomes $\slashed z$ in the delta component, or $\slashed K_1$ with a factor $z\cdot K_1$ in the longitudinal component. Remaining delta components join repeated Dirac indices; longitudinal ones supply the corresponding slashes. The exact sign is $-(-1)^{\text{number of longitudinal choices}}$ in this raw chain convention.
+
+These statements are implemented in \code{source_reference.py} and the two source manifests. No graph, orientation, color-orbit or partner multiplier is inside this single-source input. It is not a complete parent seed and is not required to be finite after its loop integration.
+
+\subsection{Executed checks and their limits}
+For both geometries, explicit Clifford matrices with $\tr\mathbf1=4$ in $d=4,6,8$ evaluate every component through $\lambda^2$, using a truncated matrix-product rule. The values retain the finite current-polarization shifts and all denominators. The loop coordinates and real/imaginary reference coefficients are stored literally.
+
+There are 96 component/dimension references. Independent evaluation of the \emph{unexpanded} sources on two complex contours at $d=4$ checks extraction of the quadratic term. The maximum relative discrepancy is $1.38\times10^{-12}$ against a $3\times10^{-9}$ threshold. No physical integral value or expected pole enters these comparisons.
+
+These are pre-angular, finite-dimensional regression checks. They do not certify every generic-$d$ transformation and are not integrations over loop momenta. Claude must check its actual emitted FORM source against them. The large generic-dimensional scalarization, its target union and the integrations have not been performed.
+
+\section{The angular denominator and five-loop normalization}
+\subsection{Why the same angular denominator is sufficient}
+The two stress polarizations, two current polarizations and two soft derivatives supply at most six auxiliary-vector factors. Loop order increases the number of vectors that appear in contractions, but not this rank bound for the quadratic response. The transverse angular average is therefore controlled by $O(D)$ moments up to rank six, $D=d-1$.
+
+There are fifteen pairings of six indices. For pairings $\pi,\sigma$, let $c(\pi,\sigma)$ count connected components of their union. Their Gram matrix is $G_{\pi\sigma}=D^{c(\pi,\sigma)}$. The inverse has common denominator
+\begin{equation}
+ \mathcal D_6=D(D-1)(D-2)(D+2)(D+4),
+\end{equation}
+and numerator $D^2+3D-2$, $-D-2$ or $2$ when $c=3,2,1$, respectively. The supplied calculation verifies $G N=\mathcal D_6\mathbf1_{15}$ as a polynomial identity. Hence
+\begin{equation}
+ P(d)=(d-3)(d-2)(d-1)(d+1)(d+3),\qquad P(4)=210
+\end{equation}
+is still sufficient, with lower-rank denominators dividing it. This establishes the denominator, not automatic compatibility of a four-loop hard-coded angular implementation with five independent loop vectors.
+
+\subsection{Do not reuse the four-loop prefactor unchanged}
+For raw measure $\prod_{i=1}^5\dd^d\ell_i/\pi^{d/2}$,
+\begin{equation}
+ G_0(\eps)=\frac{\Gamma(1+\eps)\Gamma(1-\eps)^2}{\Gamma(2-2\eps)},\qquad
+ Q_0(\eps)=-\frac{16}{3}\Gamma(1+\eps)B(2-\eps,3-\eps).
+\end{equation}
+If a native source has its common $1/P$ stripped and the returned masters use the matched G-scheme with a one-loop bubble $1/\eps$, the source normalization is
+\begin{align}
+ X_s^{\rm bare}&=F_5(\eps)J_s^G(\eps),\\
+ F_5&=\frac{e^{4\gamma_E\eps}G_0^5}{Q_0P(4-2\eps)}
+ =-\frac38\frac{[e^{\gamma_E\eps}G_0]^4}
+ {(1-\eps)^2(1-2\eps)(5-2\eps)(7-2\eps)},\\
+ F_5&=-\frac3{280}-\frac{333}{2450}\eps
+ +\left(\frac3{140}\zeta_2-\frac{336573}{343000}\right)\eps^2+\cdots.
+ \label{eq:norm5}
+\end{align}
+The finite coefficient agrees with the old prefactor, but the linear coefficient does not: the four-loop value was $-561/4900$. This matters whenever a source has a pole. The new exact expansion through $\eps^5$ is supplied. Use the actual required depth, not five as an artificial upper cap; expand the exact factor further when a proved need arises.
+
+The literature has its own stated G-scheme. Its data must be explicitly matched to this definition rather than inferred from the name. If the solver returns raw-measure integrals or the angular factor was never stripped, use the corresponding raw conversion and do not apply $1/P$ twice.
+
+\subsection{Cheap normalization controls are not the capability endpoint}
+A product of five independent bubbles is
+\begin{equation}
+ B_5=\left[\frac{\Gamma(2-d/2)\Gamma(d/2-1)^2}{\Gamma(d-2)}\right]^5,
+ \qquad B_5^G=\eps^{-5}\quad(p^2=1).
+\end{equation}
+Doubling one propagator in one bubble gives ratio $3-d$; inserting $\ell_1\cdot p$ gives $1/2$. These follow independently from Gamma recurrence and momentum reflection. They test signs, measure, scale and index conventions. They do not establish that either connected fourteen-line topology reduces or that a physical five-loop source has been integrated.
+
+\section{The SLAC reduction-capability assignment}
+\subsection{Fixed endpoints and staged comparison}
+The detailed executable work order is
+\code{tasks/lean/N4LO_FIVE_LOOP_REDUCTION_CAPABILITY.md}.
+Its endpoints are intentionally different:
+\begin{enumerate}
+\item Import and convention-match the relevant published five-loop masters; pass factorized controls.
+\item Reduce the common small target lists in both explicit families, with all returned masters identified or honestly retained as unresolved. Each list contains 32 distinct targets, $r\le16$, numerator degree $s\le2$.
+\item With the most effective validated route, scalarize and evaluate the complete primary source \code{F4_J5_P105:V1} through its finite bare Laurent term. Preserve its exact weighted master vector and reusable family information.
+\end{enumerate}
+The 32-target lists are interface tests, not the actual stress-source targets. The actual dots and ranks must be measured after source contraction and collection. A genuine source may need more complicated integrals. Conversely, the primary source must not be replaced by an easier product of bubbles merely to declare success.
+
+FIRE7 is the baseline candidate; Kira3 and BLADE are permitted comparison routes on the same lists. Do not require all three to repeat the complete source integration. A candidate that loses decisively at setup or exceeds its actual resource allocation may stop with its reusable progress recorded. A warm continuation can be useful and is labeled as such. The task's scientific endpoint is an evaluated source, not a stopwatch ranking or successful master count.
+
+\subsection{What extra RAM should buy}
+The SLAC worker should record the job allocation, cgroup limit, usable RAM, other owners' allocations, local scratch path and free space before launch. Host-wide free memory is not a job's allocation. The task explicitly allows an authorized high-memory SLAC job larger than the old local 100-GiB cap; it does not impose the stale eight-CPU/64-GiB remote envelope. It also does not assert a particular RAM amount without observing the machine.
+
+Use fast node-local scratch and concurrency within the real allocation. Retain the owner's 32-GiB free-space floor, monitor aggregate use and stop only task-owned work when necessary. Preserve completed tables and checkpoints; do not blindly repeat the same out-of-memory selection three times. Memory growth, equation count, per-stage wall time and reconstruction progress should determine a bounded adjustment. License and library threads count toward CPU use.
+
+More RAM can help Kira equation selection and permit larger or parallel modular tasks. It does not necessarily shorten serial setup or reduce the number of reconstruction probes. For each candidate report installation/setup, selection, solve/probes, reconstruction, assembly and master substitution separately. A final estimate should state both the measured cost of the capability unit and what is still unknown about larger source families.
+
+\subsection{Focused checks rather than another audit campaign}
+Keep literal source coverage, family definitions, master identity rows and normalization. Check selected independent IBP identities and held-out modular probes. The five loop derivatives against five loops plus the hard momentum provide thirty generator types; cover those supported by the returned targets, adding a small registered validation halo where needed instead of silently truncating an identity. Noncoverage is recorded, not mislabeled as a pass.
+
+One exact source-assembly proof route is sufficient: symbolic rational simplification or a justified degree-bound procedure. A few modular samples are useful independent checks, not by themselves a rational-function proof. Include a small negative control for parsing/coverage. Do not run duplicate full reductions or deep audits on every source. The high-cost final source is integrated once on the selected route; independent checks should target consequential interfaces.
+
+\section{Completion order after the capability decision}
+If the primary source and nonplanar test close, the next numerator campaign is the complete quenched four-exchange contribution to $\CF^4$. It should reuse the new family reduction rather than generate independent cold solves for thousands of source labels. The 219 parent orbits must first receive certified finite-transfer source maps, actual color weights and an independent graph inventory. Organize the remaining sources by canonical integral family and retain source-to-family coefficients.
+
+In parallel with that measured campaign, the completed four-loop and three-loop master representations can be extended to the dimensional orders in \eqref{eq:soft4}. For the full all-color result, a separate detector owner can extend NNLO to $\eps^2$ and N$^3$LO to $\eps$, and the current matching can be completed in the remaining colors. Those tasks are not prerequisites for the first pure-$\CF^4$ physical coefficient.
+
+The later all-color source generator must implement the proven ghost phase directly in its new version:
+\begin{equation}
+ (-i)^{N_3}(+i)^{N_{\bar cAc}}(-1)^{N_4}
+\end{equation}
+for the established stored momentum and color order, with the marked ghost interaction inheriting its phase. The old N$^3$LO engine was intentionally retained for historical reproducibility; cloning it unchanged into a new production campaign would reproduce its defect. The present two pilots contain no ghost vertices.
+
+At the end, obtain $U_4^R$ from complete bare colors and source-derived subtraction, check poles, apply the critical shift, form \eqref{eq:ratio4}, and use \eqref{eq:det4}. This is the same forward logic that succeeded at N$^3$LO, with higher-loop scalar reduction and deeper dimensional input. No known observable is used to fix a missing number.
+
+\section{Reproduction and evidence boundary}
+All new paths below share \code{scripts/lean/n4lo_prepare/} or
+\code{results/lean/n4lo_prepare/}. The main code interfaces are:
+\begin{center}\small
+\begin{tabularx}{\textwidth}{lY}
+\toprule
+File & Executed responsibility\\\midrule
+\code{prepare.py} & Matching/CT algebra; Gamma series; deterministic parent census; exact routes, scalar matrices and small target lists.\\
+\code{source_reference.py} & Literal sixteen-component mixed sources and matrix references; optional complex-contour cross-check.\\
+\code{angular_and_controls.py} & Exact fifteen-pairing angular inverse, five-loop normalization, Gamma-contour and bubble controls.\\
+\code{verify_preparation.py} & Published-artifact hashes, analytic replay, family and source-manifest comparison; optional fresh source-reference replay.\\\bottomrule
+\end{tabularx}\end{center}
+From repository root, the small default check is
+\begin{quote}\ttfamily\small
+python scripts/lean/n4lo\_prepare/verify\_preparation.py
+\end{quote}
+The detailed README gives generator commands to new scratch directories. Generated reference values are not master values. The supplied Wolfram files are algebraic family definitions, not validated FIRE/Kira/BLADE input configurations. The task requires a real backend adapter and complete master mapping.
+
+\paragraph{Current stopping point.}
+No agent is needed for another derivation of the order-four bookkeeping, the two NLO coefficients, or the family matrices. Agents are needed now for the external package setup, actual generic-$d$ source scalarization, reduction, basis matching and loop evaluation. This is a specific and falsifiable next step. Success establishes a five-loop capability and one reusable source result, not the full $\CF^4$ or all-color N$^4$LO answer.
+
+\begin{thebibliography}{99}
+\bibitem{N3note} One-point EC project, \emph{One-point energy flow through N$^3$LO},
+\repo{docs/one_point_ec_n3lo_complete.tex}; lower-order exact soft input
+\repo{results/lean/soft_stress_nlo_result.json}; dimensional detector input
+\repo{docs/one_point_ec_soft_detector_nnnlo.tex}.
+\bibitem{BMS} A.~Bzowski, P.~McFadden and K.~Skenderis, \emph{Renormalised 3-point functions of stress tensors and conserved currents in CFT}, \arxiv{1711.09105}.
+\bibitem{FiveMasters} A.~Georgoudis, V.~Goncalves, E.~Panzer, R.~Pereira, A.~V.~Smirnov and V.~A.~Smirnov, \emph{Glue-and-Cut at Five Loops}, \arxiv{2104.08272}; use the authors' ancillary files and README for scalar definitions and basis changes.
+\bibitem{Current} P.~A.~Baikov, K.~G.~Chetyrkin, J.~H.~K\"uhn and J.~Rittinger, \emph{Vector Correlator in Massless QCD at Order $\Ord(\alpha_s^4)$ and the QED $\beta$-function at Five Loop}, \arxiv{1206.1284}, particularly the color-resolved source anomalous dimension.
+\bibitem{Singlet} P.~A.~Baikov, K.~G.~Chetyrkin, J.~H.~K\"uhn and J.~Rittinger, \emph{Adler Function, Sum Rules and Crewther Relation of Order $\Ord(\alpha_s^4)$: the Singlet Case}, \arxiv{1206.1288}.
+\bibitem{FORCER} B.~Ruijl, T.~Ueda and J.~A.~M.~Vermaseren, \emph{Forcer, a FORM program for the parametric reduction of four-loop massless propagator diagrams}, \arxiv{1704.06650}.
+\bibitem{Rstar} F.~Herzog and B.~Ruijl, \emph{The $R^*$-operation for Feynman graphs with generic numerators}, \arxiv{1703.03776}.
+\bibitem{FIRE7} A.~V.~Smirnov and M.~Zeng, \emph{FIRE 7: Automatic Reduction with Modular Approach}, \arxiv{2510.07150}. Installation and LiteRed compatibility follow the actual version documentation.
+\bibitem{Kira3} F.~Lange, J.~Usovitsch and Z.~Wu, \emph{Kira 3: integral reduction with efficient seeding and optimized equation selection}, \arxiv{2505.20197}; official source \url{https://gitlab.com/kira-pyred/kira}.
+\bibitem{BLADE} X.~Guan, X.~Liu, Y.-Q.~Ma and W.-H.~Wu, \emph{Blade: A package for block-triangular form improved Feynman integrals decomposition}, \arxiv{2405.14621}; authors' source \url{https://gitee.com/multiloop-pku/blade}; FiniteFlow \url{https://github.com/peraro/finiteflow}.
+\bibitem{CutMasters} \emph{Master integrals for semi-inclusive cuts of massless four-loop propagators}, \arxiv{2503.19837}. This is potential future scalar input; no master or source from it is imported by the present five-loop task.
+\end{thebibliography}
+\end{document}

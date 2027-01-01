@@ -1,0 +1,7 @@
+kinematics:
+  incoming_momenta: [q, squareAuxLeg]
+  outgoing_momenta: []
+  momentum_conservation: [squareAuxLeg, -q]
+  kinematic_invariants:
+  scalarproduct_rules:
+    - [[q,q], 1]

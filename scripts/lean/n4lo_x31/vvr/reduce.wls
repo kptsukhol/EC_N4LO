@@ -1,0 +1,22 @@
+(* Reduce a projected VVR family to the published scalar integrals. *)
+check[t_,label_] := If[!TrueQ[t],Print["FAIL ",label]; Exit[1]];
+check[$VersionNumber >= 15,"Wolfram version"];
+SetDirectory[Environment["X31VVR"]];
+fam=Environment["FAMILY"];
+table[dir_,f_]:=Get[dir<>"/results/"<>f<>"/kira_"<>f<>".txt.m"];
+mlist[dir_,f_]:=ToExpression@First@StringSplit[#]& /@ Import[dir<>"/results/"<>f<>"/masters.final","Lines"];
+expected=mlist["fixed",fam];
+rows=Select[Import["fixed/fixed.json","RawJSON"],StringStartsQ[First[Keys[#["num"]]],fam]&];
+input=Merge[Map[Function[row,Map[ToExpression[#]/ToExpression[row["den"]]&,row["num"]]],rows],Total];
+co=Map[Together,Values[input]/.{u->1-y-z,v->y,w->z}];
+targets=ToExpression/@Keys[input];
+results=targets/.table["fixed",fam];
+leftovers=Complement[Cases[results,_pa|_na|_nb|_pc|_pd|_pe,Infinity],expected];
+expected=Join[expected,leftovers];
+zrules=Dispatch@Thread[expected->0];
+check[Union[results/.zrules]=={0},"unreduced target"];
+Print[TimeUsed[]," reducing ",Length[targets]," integrals"];
+res=Table[Print[TimeUsed[]," master ",Position[expected,i]];Together[co.Coefficient[results,i]],{i,expected}];
+Put[Take[res,Length[res]-Length[leftovers]],fam<>"_kira.wl"];
+Put[AssociationThread[leftovers,Take[res,-Length[leftovers]]],fam<>"_rest.wl"];
+Print[TimeUsed[]," reduced ",fam," ",Length[res]," masters"];

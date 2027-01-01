@@ -1,0 +1,40 @@
+{
+  "cut": "VVVR30 CF^4",
+  "orderings": 94,
+  "bare": {
+    "-3": "-31/3",
+    "-2": "-76*z2/3 - 194",
+    "-1": "-94*z2/3 - 6*z3 - 27455/12",
+    "0": "13447*z2**2/15 + 2874*z2 + 6013*z3/9 - 129587/6"
+  },
+  "pending_before_charge_doubling": [
+    "ABACBGCJ",
+    "ABACGBCJ",
+    "ABACGCBJ",
+    "ABAGCBCJ",
+    "ABCABGCJ",
+    "ABCACGBJ",
+    "ABCAGBCJ",
+    "ABCAGCBJ",
+    "ABCBAGCJ",
+    "ABCBGACJ",
+    "ABCBGCAJ",
+    "ABCGABCJ",
+    "ABCGACBJ",
+    "ABCGBACJ",
+    "ABCGBCAJ",
+    "ABCGCABJ",
+    "ABCGCBAJ",
+    "ABGACBCJ",
+    "ABGBCACJ",
+    "ABGCABCJ",
+    "ABGCACBJ",
+    "ABGCBACJ",
+    "ABGCBCAJ",
+    "AGBACBCJ",
+    "AGBCABCJ",
+    "AGBCACBJ",
+    "AGBCBACJ"
+  ],
+  "ward_checked": false
+}

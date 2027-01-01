@@ -1,0 +1,66 @@
+{
+  "x31_control_sha256": "360481c0a2a5f9c3a94938b1080b0e7d38348178e63d078db0f28e8ea93b2e30",
+  "color_table_sha256": "242f13d292220e201ac0329ab871ed11d0b6faaed0325c36bff320f1c44c2435",
+  "2": {
+    "raw_sewings": {
+      "0": 4,
+      "1": 4
+    },
+    "right_current_slots": [
+      1
+    ],
+    "diagrams_per_side": 60,
+    "tagged_products": 21600,
+    "prefactor": -1,
+    "denominator_groups": 3458,
+    "checked_color_words": 63,
+    "groups_with_distinct_denominators": 2366,
+    "maps_sha256": "8df566a8e514efc7c49484044f7f370361405b6a192851e99e2451b8c8b9eb48"
+  },
+  "3": {
+    "raw_sewings": {
+      "0": 36,
+      "2": 36,
+      "1": 36
+    },
+    "right_current_slots": [
+      0,
+      1,
+      2
+    ],
+    "diagrams_per_side": 14,
+    "tagged_products": 3528,
+    "prefactor": 1,
+    "denominator_groups": 897,
+    "checked_color_words": 25,
+    "groups_with_distinct_denominators": 749,
+    "maps_sha256": "7d47dabe4f6fc3a4e877d70676c57885c5779951dbfcece2c9e8124a84c85549"
+  },
+  "union": {
+    "groups": 3956,
+    "groups_with_distinct_denominators": 2726,
+    "by_pair_counts": {
+      "1": 254,
+      "12": 453,
+      "123": 108,
+      "13": 62,
+      "2": 2352,
+      "23": 545,
+      "3": 182
+    }
+  },
+  "trace_reduction": {
+    "words": 6054,
+    "empty": 841,
+    "empty_by_denominator_count": {
+      "5": 1,
+      "6": 8,
+      "7": 44,
+      "8": 192,
+      "9": 596
+    },
+    "empty_keys_sha256": "ede4a0c8dd3181de70599f7000a4e2dcacc44cb24c9f9dfdd38afbce584242ab",
+    "diagonal_groups": 11,
+    "diagonal_empty": 1
+  }
+}

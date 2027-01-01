@@ -1,0 +1,109 @@
+{
+  "scope": "Exact integration of the fixed real-virtual source and forward NNLO detector assembly. No source regeneration, no FIRE, no four-loop numerator recalculation.",
+  "convention": "a=alpha_s/(4pi), mu=Q, d=4-2eps, CDR tr(1)=4; X=1-(3-2eps)ell_L; f=TF nf",
+  "raw_integrated_coefficients": {
+    "FF": {
+      "-2": "-3",
+      "-1": "-24",
+      "0": "15*Z2 - 24*Z3 - 219/2",
+      "1": "90*Z2 + 46*Z3 - 203*Z4 - 395"
+    },
+    "FA": {
+      "-2": "-3/2",
+      "-1": "-29/2",
+      "0": "15*Z2/2 + 10*Z3 - 223/2",
+      "1": "185*Z2/2 + 7*Z3 + 86*Z4 - 690"
+    }
+  },
+  "real_virtual": {
+    "FF": {
+      "-2": "-12",
+      "-1": "-96",
+      "0": "108*Z2 - 96*Z3 - 438",
+      "1": "744*Z2 + 216*Z3 - 812*Z4 - 1580"
+    },
+    "FA": {
+      "-2": "-6",
+      "-1": "-58",
+      "0": "54*Z2 + 40*Z3 - 446",
+      "1": "602*Z2 + 44*Z3 + 344*Z4 - 2760"
+    }
+  },
+  "double_real_reused": {
+    "FF": {
+      "-3": "0",
+      "-2": "12",
+      "-1": "96",
+      "0": "-108*Z2 + 96*Z3 + 861/2",
+      "1": "-864*Z2 - 1208*Z3/5 + 1032*Z4 + 22148/15"
+    },
+    "FA": {
+      "-3": "0",
+      "-2": "6",
+      "-1": "69",
+      "0": "-54*Z2 - 224*Z3/5 + 2888/5",
+      "1": "-621*Z2 - 3404*Z3/25 - 2364*Z4/5 + 375957/100"
+    }
+  },
+  "coupling_counterterm_reused": {
+    "FF": {},
+    "FA": {
+      "-1": "-11",
+      "0": "-385/6",
+      "1": "77*Z2/2 - 3223/12"
+    }
+  },
+  "state_normalization_reused": {
+    "FF": {
+      "0": "-9",
+      "1": "72*Z3 - 120"
+    },
+    "FA": {}
+  },
+  "longitudinal_fraction": {
+    "FF": {
+      "-3": "0",
+      "-2": "0",
+      "-1": "0",
+      "0": "-33/2",
+      "1": "-120*Z2 + 232*Z3/5 + 220*Z4 - 3352/15"
+    },
+    "FA": {
+      "-3": "0",
+      "-2": "0",
+      "-1": "0",
+      "0": "2023/30 - 24*Z3/5",
+      "1": "39*Z2/2 - 2304*Z3/25 - 644*Z4/5 + 54824/75"
+    }
+  },
+  "x21": {
+    "FF": "360*Z2 - 696*Z3/5 - 660*Z4 + 3187/5",
+    "FA": "-117*Z2/2 + 6672*Z3/25 + 1932*Z4/5 - 154357/75"
+  },
+  "numeric_x21": {
+    "FF": "347.9166088961947862018634681930044135730",
+    "FA": "-1415.307332422738259777703671694442755735"
+  },
+  "numeric_rv_slopes": {
+    "FF": "-975.3712289558913771291746747203123982690",
+    "FA": "-1344.539995621713998804512318962427277942"
+  },
+  "complete_NNNLO_detector_addition": {
+    "definition": "aE3=-rho3/2+Delta_detector; numerator/current rho3 is not supplied by this calculation",
+    "coefficients": {
+      "FFF": "0",
+      "FFA": "-660*Z2 + 1276*Z3/5 + 1210*Z4 - 35057/30",
+      "FAA": "319*Z2 - 12232*Z3/25 - 3542*Z4/5 + 5030533/1800",
+      "FFf": "240*Z2 - 464*Z3/5 - 440*Z4 + 4979/15",
+      "FAf": "-72*Z2 + 2468*Z3/25 + 1288*Z4/5 - 442424/225",
+      "Fff": "-16*Z2 + 144*Z3/5 + 14578/45"
+    }
+  },
+  "pole_cancellation": true,
+  "exact_analytic_integration": true,
+  "limitations": [
+    "Reuses the fixed one-loop source, its conventions, and earlier RR integration; not an independently authored full QCD source audit.",
+    "Publication/recovery of the eight raw RR tables is a separate prior issue, not addressed or re-run here.",
+    "The remaining four-loop TJJ/current coefficients and the full NNNLO observable are not calculated here."
+  ]
+}

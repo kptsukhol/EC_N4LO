@@ -1,0 +1,15 @@
+{
+  "routing": {
+    "sha256_uncompressed": "943350c0f02035921fd275dd4fb285c00e0a793a8002a63d82caa2c054c3b9aa"
+  },
+  "projected": {
+    "sha256_uncompressed": "6d1c09e2bfbe748f07cb62f9fd57a11391f9b80b96c04e71779957bd81e143bc"
+  },
+  "products": 1408,
+  "adjacent_zero": 478,
+  "groups": 825,
+  "max_scaled_error": {
+    "4": 4.2453968942743336e-16,
+    "6": 1.7147741560030738e-15
+  }
+}

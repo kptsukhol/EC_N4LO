@@ -1,0 +1,37 @@
+{
+  "groups": 877,
+  "representatives": 3600,
+  "tagged_products": 86400,
+  "maps_sha256": "74c6442aef105e28041eeabae578154cebe13b3aca578c57fade8ad887e10a4e",
+  "all_groups_d4": {
+    "words": 883,
+    "nonempty": 765,
+    "max_scaled_error": 9.262820449822924e-11
+  },
+  "checked_color_words": 24,
+  "color_table_sha256": "242f13d292220e201ac0329ab871ed11d0b6faaed0325c36bff320f1c44c2435",
+  "pilot_sha256": "15a6bcb50e3420b48cd60b8ef4d53a01d5c163723657a9f8f6defb36f6640aa2",
+  "pilot_checks": [
+    {
+      "d": 4,
+      "FORM": 2.9766615423229887e-05,
+      "matrix": 2.9766615423229802e-05,
+      "relative_error": 2.845580309386729e-15,
+      "physical": 372215.7518394764,
+      "covariant": 372215.7518394768,
+      "ward": 1.8905819647702335e-25
+    },
+    {
+      "d": 6,
+      "FORM": 0.0008286430713959012,
+      "matrix": 0.0008286430713959028,
+      "relative_error": 1.831769423863925e-15
+    },
+    {
+      "d": 8,
+      "FORM": 0.0013982677973124575,
+      "matrix": 0.0013982677973124456,
+      "relative_error": 8.529284533523167e-15
+    }
+  ]
+}

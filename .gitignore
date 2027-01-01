@@ -1,0 +1,18 @@
+# Work directories and local installations
+/local/
+/scratch/
+/build/
+/.venv/
+__pycache__/
+*.py[cod]
+*.o
+*.so
+*.a
+*.log
+*.tmp
+*.zst
+*.sqlite*
+*.db
+*.sav
+slurm-*.out
+.env

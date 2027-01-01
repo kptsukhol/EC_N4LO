@@ -1,0 +1,18 @@
+{
+  "seed": 78931,
+  "batches": 8192,
+  "size": 8192,
+  "terms": 45,
+  "volume": {
+    "mean": 1.0003049152693557,
+    "batch_standard_error": 0.0003613072011232246
+  },
+  "x1": {
+    "mean": 0.3336011223799797,
+    "batch_standard_error": 0.00015838317745903567
+  },
+  "unit_volume_sum": {
+    "mean": 89666.58560606351,
+    "batch_standard_error": 102.45126114308745
+  }
+}

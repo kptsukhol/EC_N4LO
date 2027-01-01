@@ -1,0 +1,1215 @@
+% Standalone synthesis. Compile from repository root:
+% latexmk -pdf -outdir=build/n3lo_note docs/one_point_ec_n3lo_complete.tex
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,mathtools,bm,slashed}
+\usepackage{microtype,booktabs,longtable,tabularx,array}
+\usepackage{xcolor,xurl,fancyhdr,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{RGB}{24,49,72}
+\definecolor{pale}{RGB}{240,244,247}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={One-point energy flow through N3LO: from Euclidean soft stress to four-dimensional QCD},pdfauthor={One-point EC project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape One-point energy flow through N$^3$LO}
+\fancyhead[R]{\small Complete forward assembly}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{0.25em}\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{3em}\tolerance=3000
+\renewcommand{\arraystretch}{1.18}\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newcommand{\eps}{\epsilon}\newcommand{\CF}{C_F}\newcommand{\CA}{C_A}
+\newcommand{\TF}{T_F}\newcommand{\CJ}{C_J}\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\Ord}{\mathcal O}
+\newcommand{\aE}{a_{\mathcal E}}\newcommand{\bare}{\mathrm{bare}}
+\newcommand{\soft}{\mathrm{soft}}\newcommand{\CT}{\mathrm{CT}}
+\newcommand{\MSbar}{\overline{\mathrm{MS}}}
+\newcommand{\UU}{U_*}\newcommand{\VV}{V_*}\newcommand{\RR}{\mathcal R_*}
+\newcommand{\repo}[1]{\href{https://github.com/kptsukhol/one-point-ec-conformal-bridge/blob/cd92061f1f20497252737de804e2e326b1146abd/#1}{\nolinkurl{#1}}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\vspace{-0.6cm}\bfseries One-point energy flow through N$^3$LO\\[0.25em]
+\large From the Euclidean soft-stress response to four-dimensional QCD}
+\author{\normalsize A unified derivation and reproducibility guide for the one-point EC project}
+\date{September 2026\\\small Reviewed production snapshot: \texttt{cd92061f}}
+\begin{document}
+\maketitle\thispagestyle{plain}
+\begin{abstract}
+We assemble the massless vector-current one-point energy distribution through
+order $a^3$, $a=\alpha_s/(4\pi)$, from three independently specified inputs:
+the four-loop Euclidean stress--current--current numerator, the current
+normalization, and lower-order dimensionally continued detector moments.
+A finite null-polarization contraction isolates the independent conformal
+coefficient $C_1$ in the quadratic soft-stress response. Its hard expansion
+reduces the loop problem to massless propagator integrals, evaluated using
+FORM/TFORM and FORCER with exact intermediate rational coefficients and
+known master-integral expansions. Complete-source renormalization and the
+critical-curve substitution determine $C_1/C_{1,\mathrm{free}}$; independent
+$C_J$ data then give the normalized critical ratio. The return to physical
+four-dimensional QCD requires NNLO detector slopes rather than the
+Euclidean numerator slopes. We combine the newly published analytic
+real--real and real--virtual moments with the corrected four-loop data,
+and give all six nonsinglet color coefficients and the leading vector-singlet
+coefficient of $a_{\mathcal E}$. The resulting expressions agree
+coefficient by coefficient with the independent fragmentation-based result.
+The ghost-vertex convention correction needed in the $C_FC_A^2$ sector,
+its independent checks, the complete code flow, and the boundary between
+reused inputs and newly executed assembly are made explicit.
+\end{abstract}
+\begingroup\small\setlength{\parskip}{0pt}\setcounter{tocdepth}{1}
+\tableofcontents\endgroup
+\clearpage
+
+\section{The calculation and its endpoint}
+\label{sec:overview}
+
+This note is the organized endpoint of the soft-stress program, not a
+chronological account of its task cards. The correlation-function approach
+to event shapes is developed in Ref.~\cite{EventShapes}. The original note
+\repo{docs/one_point_ec.tex} develops the conformal tensor, its Wightman
+continuation, and the energy-detector map. The companion
+\repo{docs/one_point_ec_soft_stress.tex} derives the alternative Euclidean
+extraction and tests it through NNLO. We retain those derivations as detailed
+references but replace their historical completion-status statements here.
+The new endpoint includes all order-$a^3$ nonsinglet colors and the vector
+singlet. ``N$^3$LO'' and ``NNNLO'' both mean $\Ord(\alpha_s^3)$ relative to
+the free current state: the corresponding uncut local $TJJ$ correlator has
+\emph{four} loops, not three.
+
+The essential separation is
+\begin{equation}
+\boxed{\begin{gathered}
+\text{Euclidean }TJJ\ \longrightarrow\ \UU=C_1/C_{1,\mathrm{free}}(d_*)\\
+\text{independent }JJ\ \longrightarrow\ \VV=C_J/C_{J,\mathrm{free}}(d_*)\\
+\RR=\UU/\VV\quad+\quad\text{lower-order dimensional detector data}
+\ \longrightarrow\ \aE\text{ in }d=4.
+\end{gathered}}
+\label{eq:roadmap}
+\end{equation}
+Neither a bare seed integral nor $-\rho_3/2$ alone is the general N$^3$LO
+QCD answer. The last implication in \eqref{eq:roadmap} is a perturbative
+restriction-and-inversion identity, not an assumption that running QCD
+is conformal away from its critical curve.
+
+We use the completed integration records, the independently prepared
+current and counterterm inputs, the ghost correction in commit
+\texttt{896fdea9}, and the detector publication in \texttt{cd92061f}.
+The compact executable accompanying this note independently performs
+40 exact assembly checks. A separate, optional comparison checks the seven
+final coefficients against Eq.~(7) of Ref.~\cite{RiembauSon}, after the
+forward result is written. It supplies no integration constant or unknown
+numerator. No new four-loop integration is performed in this synthesis.
+
+\section{Observable, conventions, and color bookkeeping}
+\label{sec:observable}
+
+For a rest-frame vector-current state of total energy $Q$, define the
+angular coefficient by
+\begin{equation}
+\langle\mathcal E(\bm n)\rangle_{\varepsilon}
+=\frac{Q}{\Omega_{d-2}}
+\left[1+\aE^{(d)}\left((d-1)
+\frac{|\bm n\cdot\bm\varepsilon|^2}{|\bm\varepsilon|^2}-1\right)\right].
+\label{eq:angular}
+\end{equation}
+The polarization probability in this physical formula is Hermitian; it
+must not be confused with the bilinear complex null vectors used below
+as an algebraic Euclidean projector. Averaging over the two transverse
+beam polarizations in four dimensions gives
+\begin{equation}
+\langle\mathcal E(\theta)\rangle
+=\frac{Q}{4\pi}\left[1+\aE\left(\frac32\sin^2\theta-1\right)\right].
+\end{equation}
+The anisotropic term integrates to zero. A free massless Dirac current has
+$\aE=-1/2$, and $\aE=-1/2+(3/2)\sigma_L/\sigma_{\rm tot}$
+\cite{RiembauSon}.
+
+Throughout,
+\begin{equation}
+ a=\frac{\alpha_s(\mu)}{4\pi},\qquad d=4-2\eps,\qquad
+ \mu=Q,\qquad f=\TF n_f,\qquad \tr\mathbf1=4.
+\label{eq:conventions}
+\end{equation}
+Lorentz contractions and loop measures remain generic in $d$; the last
+condition fixes the CDR spin-trace convention. In the Euclidean numerator,
+$P^2$ is the current virtuality, with $\mu^2=P^2=1$ after scaling. Its
+normalization is the \emph{full dimensional} Born response, not its value
+at $\eps=0$. Every coefficient of $\eps^j$ or $\lambda^j$ is a Taylor
+coefficient including the corresponding factorial.
+
+For a general flavor current $J_\mu=\bar\psi\gamma_\mu\mathsf Q\psi$,
+the nonsinglet contraction has both currents on one quark loop and carries
+$\tr_f(\mathsf Q^2)$. The leading vector-singlet contraction has one current
+on each of two loops and carries $[\tr_f\mathsf Q]^2$. Define
+\begin{equation}
+ \chi_Q=\frac{[\tr_f\mathsf Q]^2}{\tr_f(\mathsf Q^2)},\qquad
+ d_F^{abc}=\frac1{6}\sum_{\sigma\in S_3}
+ \tr_c(T^{\sigma(a)}T^{\sigma(b)}T^{\sigma(c)}),\qquad
+ D_F=\frac{d_F^{abc}d_F^{abc}}{N_c}.
+\label{eq:singlet}
+\end{equation}
+With $\tr(T^aT^b)=\delta^{ab}/2$, the alternative tensor
+$d_{\rm std}^{abc}=2\tr[T^a\{T^b,T^c\}]$ is $4d_F^{abc}$.
+Consequently $D_{\rm std}=16D_F$, and its coefficient is one sixteenth
+of a coefficient multiplying $D_F$. The factor $\chi_Q$ is outside all
+singlet coefficient tables. It vanishes for a traceless flavor current;
+it is $(\sum q_f)^2/\sum q_f^2$ for an electromagnetic current.
+
+Our abbreviations for the third-order nonsinglet monomials are
+\begin{equation}
+\begin{array}{lll}
+ FFF=\CF^3,&FFA=\CF^2\CA,&FAA=\CF\CA^2,\\
+ FFf=\CF^2 f,&FAf=\CF\CA f,&Fff=\CF f^2.
+\end{array}
+\end{equation}
+The independent $\chi_QD_F$ term must not be absorbed into one of these
+six coefficients by setting $N_c$ and the flavor charges numerically.
+
+\section{Extracting the independent CFT datum with soft stress}
+\label{sec:projector}
+
+\subsection{A finite contraction before the limit}
+Let $\mathcal G_{\mu\nu\rho\sigma}(k,p_2,p_3)$ be the source-completed
+Euclidean $TJJ$ correlator with its overall momentum delta removed.
+In its transverse--traceless decomposition, the highest-momentum tensor is
+$A_1p_{2\alpha}p_{2\beta}p_{3\gamma}k_\delta$, with the transverse
+projectors understood. The other tensors contain external-index metric
+contractions. At the fixed point the conformal Ward identities give
+\begin{equation}
+ A_1=C_1 J_{4\{000\}},
+\label{eq:A1}
+\end{equation}
+where the triple-$K$ function is known \cite{BMS}. $C_J$, in contrast,
+normalizes the current two-point function. Extracting $A_1$ supplies the
+independent $C_1$ information rather than merely a zero-momentum Ward identity.
+
+Choose four reference directions and the path
+\begin{align}
+ p&=Pe_0,\quad n=e_1,\quad k=\lambda n,\quad
+ p_2=p-\lambda n/2,\quad p_3=-p-\lambda n/2,\nonumber\\
+ z&=e_0+ie_2,\quad t=e_1+ie_3,\quad
+ u=t+\frac{\lambda}{2P}z,\quad v=t-\frac{\lambda}{2P}z.
+\end{align}
+All products here are bilinear. These vectors obey
+\begin{equation}
+ z\cdot k=u\cdot p_2=v\cdot p_3=0,\qquad
+ z^2=u^2=v^2=z\cdot u=z\cdot v=u\cdot v=0.
+\end{equation}
+Thus the competing tensor structures vanish without singular Gram-projector
+coefficients, while
+$(z\cdot p_2)^2(u\cdot p_3)(v\cdot k)=-P^2\lambda^2$.
+It follows at finite $\lambda$ that
+\begin{equation}
+ \mathcal H(\lambda)=z^\mu z^\nu u^\rho v^\sigma
+ \mathcal G_{\mu\nu\rho\sigma}
+ =-P^2\lambda^2 A_1(\lambda^2,P^2+\lambda^2/4,P^2+\lambda^2/4).
+\label{eq:extractor}
+\end{equation}
+The arguments displayed for $A_1$ are squared invariants. No conformal
+identity is used in this algebraic contraction.
+
+The quantity to compute is $\mathcal Q=[\lambda^2]\mathcal H$.
+Setting $\lambda=0$ first would instead give the uninformative zero
+$\mathcal H(0)=0$. Moreover the moving current polarizations matter:
+\begin{equation}
+\mathcal Q=z^\mu z^\nu\left[
+ t^\rho t^\sigma\mathcal G_{2,\mu\nu\rho\sigma}
+ +\frac{z^\rho t^\sigma-t^\rho z^\sigma}{2P}\mathcal G_{1,\mu\nu\rho\sigma}
+ -\frac{z^\rho z^\sigma}{4P^2}\mathcal G_{0,\mu\nu\rho\sigma}\right].
+\label{eq:moving}
+\end{equation}
+Here $\mathcal G_j$ denotes the coefficient along the chosen momentum path.
+Odd terms of an individual source cannot be dropped before this combination.
+
+\subsection{The known soft conformal template}
+The relevant triple-$K$ integral is
+$I_{d/2+3\{d/2,d/2-1,d/2-1\}}$. Taking the soft leg first in a convergence
+strip and then analytically continuing gives
+\begin{align}
+ J_{4\{000\}}(0,P,P)&=h_d(P^2)^{d/2-3},\nonumber\\
+ h_d&=\frac{2^{d/2}}6\Gamma(d/2)\Gamma(d/2+1)\Gamma(3-d/2),
+ \qquad h_4=\frac43.
+\end{align}
+This follows, for example, from the small-argument branch of the first
+Bessel function and
+$\int_0^\infty dy\,y^3K_{d/2-1}(y)^2
+=\Gamma(d/2+1)\Gamma(3-d/2)/3$.
+Therefore
+\begin{equation}
+ C_1=-\frac{\mathcal Q(d,P)}{h_d(P^2)^{d/2-2}},\qquad
+ \UU=\frac{\mathcal Q_{\rm ren,*}}{\mathcal Q_{\rm Born}(d_*)}.
+\label{eq:C1}
+\end{equation}
+Dividing by the interacting current normalization is a later, independent
+operation. Born normalization in \eqref{eq:C1} has not already divided by $C_J$.
+
+\subsection{What the hard expansion assumes}
+The second soft Bessel branch of $A_1$ behaves as $\lambda^d$ and hence
+contributes at $\lambda^{d+2}$ to $\mathcal H$. Near four dimensions it
+cannot alter the analytic quadratic coefficient. This is consistent with
+the complete-source OPE: after the transverse--traceless contraction, the
+first physical spin-two soft operators have dimensions approaching $d$, not
+$d-2$. Longitudinal, trace, BRST, and EOM/contact structures must be dealt
+with before invoking this argument.
+
+This statement is about the complete renormalized source sum. Taylor
+expansion of a single graph can generate auxiliary IR poles, and a scaleless
+integral being zero does not imply a zero UV counterterm. The production
+retains the regulated scalar integrals and their poles. The identification
+of the complete hard coefficient with \eqref{eq:C1} uses the soft/OPE and
+source-completion argument of
+\repo{docs/one_point_ec_soft_geometry.tex}; this note does not claim a new
+independent graph-by-graph $R^*$ forest proof. The full pole cancellations
+and the final comparison are important tests of that implementation, not
+a replacement for specifying its assumptions.
+
+\section{From the action to four-loop propagator integrals}
+\label{sec:production}
+
+\subsection{Source-complete diagrams and an exhaustive partition}
+The stress tensor is the metric derivative of the complete action, including
+gauge fixing, ghosts, and external-current source terms:
+\begin{equation}
+ T_{\mu\nu}^R=\left.\frac{2}{\sqrt g}
+ \frac{\delta S_R[g,v]}{\delta g^{\mu\nu}}\right|_{g=\delta,v=0}.
+\end{equation}
+The graph census starts from bare $JJ$ parent diagrams and differentiates
+their lines and vertices. Source identities, momentum flows, color traces,
+closed-loop signs, and graph symmetry weights remain distinct in the ledger.
+Ordinary quark stress, mixed $TqqA$, marked gauge propagators, cubic/quartic
+stress, and ghost line/vertex insertions all belong to the same variation.
+Current-metric contacts are recorded and removed only after their null
+projector support is shown to vanish.
+
+Removing the quark loop carrying both currents leaves $m$ gluon attachments
+in $c$ connected gauge/sea kernels. If their loop counts are $L_i$, a
+renormalizable connected kernel with $m_i$ legs has coupling order
+$g^{m_i-2+2L_i}$. Including the $m$ quark--gluon vertices, order $g^6$ requires
+\begin{equation}
+ m-c+\sum_i L_i=3.
+\end{equation}
+After one-leg color-zero kernels are accounted for, this produces the
+following complete nonsinglet partition.
+\begin{center}\small
+\begin{tabularx}{\textwidth}{lcccY}
+\toprule
+Block & $m$ & $c$ & $\sum L_i$ & Connected kernel content\\\midrule
+Chords &6&3&0&Three free exchanges.\\
+M5 &5&2&0&Tree cubic kernel and one spectator exchange.\\
+M4P &4&2&1&Two exchanges, one with a one-loop polarization.\\
+M4C &4&1&0&Connected tree four-gluon kernel: quartic or two cubic vertices.\\
+M3 &3&1&1&Connected one-loop three-gluon kernel, including dressed connecting legs.\\
+M2 &2&1&2&Two-loop corrected single exchange, including reducible polarization products.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Each block is subdivided by sea-quark and ghost content. In particular, M3
+is not just the 1PI vertex and M2 is not just the 1PI polarization.
+For reducible M2, the ordered Dyson terms are
+\begin{equation}
+ D^{[4]}=-D_0\Sigma_2D_0+D_0\Sigma_1D_0\Sigma_1D_0.
+\end{equation}
+Stress differentiates every factor, including both polarizations and all
+three propagator segments. An unmarked scalar polarization coefficient
+alone is not its finite-transfer stress response.
+
+The full QGRAF run contains 4174 raw $g^6$ graphs, before the color-zero,
+singlet, and sector exclusions. Literal graph and weight reconciliation is
+recorded in \repo{results/lean/soft_nnnlo_ns_finish/qgraf_binding.json}.
+For the chord sector, seven positions of the second current and $5!!=15$
+pairings give 105 ordered seeds. After the established zeros and symmetries,
+30 nonempty classes contain 239 source representatives covering 865
+retained stress placements. A label such as \code{F3_J4_P09} means three
+exchanges, second current at slot four, and pairing nine; it is not a
+perturbative order or a difficulty rank.
+
+The vector singlet is separate: both quark loops carry a current and are
+connected by three gluons. Six ordered matchings reduce to two source
+classes with six and nine representatives. The previously used restriction
+$\tr_f\mathsf Q=0$ would exclude this color--flavor structure; the completed
+calculation restores it with the factor \eqref{eq:singlet}.
+
+\subsection{Finite source rules and useful cancellations}
+In the achieved stripped fermion convention, the two elementary marked
+vertices are
+\begin{equation}
+ V_T(r_-,r_+)=\frac{z\cdot(r_-+r_+)}2\slashed z,
+ \qquad V_{TA,\alpha}=-z_\alpha\slashed z.
+\end{equation}
+For a stressed gluon, let $a+b=k$, $w=z\cdot a=-z\cdot b$.
+Dressing the Maxwell and gauge-fixing stress vertices before taking Landau
+gauge gives
+\begin{align}
+ K_{\alpha\beta}(a,b)=\frac1{a^2b^2}\bigg[&
+ 2w^2\delta_{\alpha\beta}+2w(k_\alpha z_\beta-z_\alpha k_\beta)
+ -2(a\cdot b)z_\alpha z_\beta\nonumber\\
+ &+2w^2a_\alpha b_\beta\left(\frac1{a^2}+\frac1{b^2}\right)\bigg].
+\label{eq:connector}
+\end{align}
+The last term is essential: the gauge-fixing source contains an inverse
+gauge parameter, so a naive early Landau substitution loses finite terms.
+The cubic and quartic marked vertices are generated by the metric
+variation of the same Yang--Mills action. Their full port permutations,
+color contractions, and finite stress momentum are retained.
+
+An untouched one-loop Landau quark self-energy can integrate to zero, but
+its marked pieces need not vanish separately. Likewise the unmarked
+sea polarization is transverse, allowing certain longitudinal components
+to be discarded after that subloop integration; a marked sea bubble or
+a sea triangle does not satisfy the same pointwise zero. Such analytic
+zeros are identified in the source ledger rather than inferred from small
+floating-point samples.
+
+Early Clifford reduction and collection across the soft-Taylor pieces
+were crucial for practical expression sizes. The identities act on the
+unintegrated source; they do not guess its final zeta basis. A whole source
+is integrated when compatible pieces collect compactly. Otherwise disjoint
+components are integrated and summed exactly. Source labels are coverage
+information, not a requirement to repeat an IBP solve for each label.
+
+\subsection{Taylor and angular reduction in generic dimension}
+For a routed momentum $q=q_0+c\lambda n$, with $n^2=1$,
+\begin{align}
+ (q^2)^{-b}={}&(q_0^2)^{-b}
+ -2bc\lambda(q_0\cdot n)(q_0^2)^{-b-1}\nonumber\\
+ &+c^2\lambda^2\left[-b(q_0^2)^{-b-1}
+ +2b(b+1)(q_0\cdot n)^2(q_0^2)^{-b-2}\right]+\Ord(\lambda^3).
+\end{align}
+Numerators, derivative vertices, and the moving polarizations in
+\eqref{eq:moving} are expanded as well. Truncated polynomial products
+include cross terms between distinct first derivatives and remain valid
+when a zeroth-order factor vanishes.
+
+After expansion, the denominators depend on one hard vector $p$.
+Auxiliary $n,z,t$ directions are averaged in the transverse $O(d-1)$ space.
+Writing $s_{ij}=\ell_i\cdot\ell_j-(\ell_i\cdot p)(\ell_j\cdot p)$ for
+$p^2=1$, the angular coefficients are exact rational functions of $d$.
+The finite reference vectors used in checks do not justify substituting
+$d=4$ in a closed Lorentz trace or dropping evanescent structures.
+
+The scalar families use
+\begin{equation}
+ I_F(\boldsymbol\nu;d)=\int\prod_{r=1}^{4}
+ \frac{\dd^d\ell_r}{\pi^{d/2}}\prod_jD_{F,j}^{-\nu_j},\qquad p^2=1.
+\end{equation}
+There are $L(L+1)/2+LE=14$ loop-dependent scalar products at $L=4,E=1$,
+versus 18 for a general vertex problem with two independent external vectors.
+The chief benefit is access to specialized propagator reductions and known
+masters, not merely that the symmetric point also has one overall scale.
+Taylor derivatives can still generate high powers and ranks.
+
+\subsection{What FORCER does, including the masters}
+FORM/TFORM performs the large algebra. FORCER supplies precomputed
+parametric reduction rules and topology transitions for four-loop massless
+propagator integrals \cite{FORCER}. Schematically,
+\begin{equation}
+ I_\nu=\sum_jR_{\nu j}(\eps)M_j(\eps),\qquad
+ J_s^G=\sum_jc_{sj}(\eps)M_j^G(\eps).
+\end{equation}
+IBP alone does not determine $M_j$. The production additionally substitutes
+the known analytic propagator-master expansions \cite{BC,LS}.
+It consistently uses
+\begin{center}\code{Forcer(gschemeexpand=4,polyratfunexpand=off)}.\end{center}
+The first option returns the four-loop Laurent answer through the finite
+term in the installed convention; the second keeps intermediate rational
+coefficients exact. It does \emph{not} turn off the final master substitution.
+An intermediate expansion trial that produced spurious poles was rejected;
+those trial outputs are not inputs to the completed result.
+
+If $c_j$ starts at $\eps^{-r}$, its master can be required through
+$\eps^{r}$ even for a finite answer. Expansion depths follow the actual
+coefficient poles, with equal-master maps and compatible sums applied first.
+Numerically identical index tuples in different families do not establish
+identical integrals: the denominator momenta and numerator coordinates
+must be mapped too. The singlet families, for example, admit verified
+unit-Jacobian maps to existing chord scalar topologies, while their
+source coefficients are new.
+
+\subsection{G-scheme and full Born normalization}
+The production strips a common angular denominator
+\begin{equation}
+ P(d)=(d-3)(d-2)(d-1)(d+1)(d+3),\qquad P(4)=210.
+\end{equation}
+Define
+\begin{equation}
+ G_0(\eps)=\frac{\Gamma(1+\eps)\Gamma(1-\eps)^2}{\Gamma(2-2\eps)},
+ \quad Q_0(\eps)=-\frac{16}{3}\Gamma(1+\eps)B(2-\eps,3-\eps).
+\end{equation}
+Here a one-loop massless bubble is $G_0/\eps$ and $Q_0(0)=-4/9$ in the
+stripped source convention. The integrated raw source becomes
+\begin{align}
+ X_s^{\bare}&=F(\eps)J_s^G,\qquad
+ F(\eps)=\frac{e^{3\gamma_E\eps}G_0(\eps)^4}{Q_0(\eps)P(4-2\eps)},\nonumber\\
+ F(\eps)&=-\frac{3}{280}-\frac{561}{4900}\eps
+ +\left(-\frac{243333}{343000}+\frac{3\pi^2}{1120}\right)\eps^2+\cdots.
+\label{eq:norm}
+\end{align}
+The factor $1/P$ is restored once, not once in the native input and again
+here. $F$ is expanded to the depth demanded by that source's summed poles.
+Graph, color, and orbit weights are then applied once according to each
+registry. A partial class never substitutes zero for an absent source.
+
+\section{Renormalization and the critical numerator}
+\label{sec:UV}
+
+\subsection{The complete-sum counterterm}
+Write the Born-normalized soft series as
+\begin{equation}
+ U_{\soft}=1+a\CF H(\eps)+a^2U_2^R(\eps)+a^3U_3^R(\eps)+\cdots.
+\end{equation}
+The background-source action controls the field, vertex, and stress
+counterterms together. For the complete projected correlator, their net
+contribution is the coupling/source expression already derived in
+\repo{docs/NNNLO_OTHER_COLORS_ANALYTIC_INPUTS.md}. In terms of the
+\emph{renormalized} NNLO coefficient it is
+\begin{equation}
+ \CT_3=-\frac{2\beta_0}{\eps}U_2^R
+ -\frac{\CF\beta_0^2}{\eps^2}H
+ -\frac{\CF\beta_1}{2\eps}H.
+\label{eq:CT}
+\end{equation}
+The conversion from a formula using bare NNLO data must be done first:
+$B_2=U_2^R+\beta_0\CF H/\eps$. Confusing $B_2$ with $U_2^R$ changes the
+$\beta_0^2$ term. Pole factors multiply dimensional cographs, so the finite
+counterterm cannot be obtained from four-dimensional lower-order numbers.
+
+The result is a complete-source identity, not a declaration that every
+individual field counterterm or forest is zero. For the Abelian $\CF^3$
+component, the $Z_\psi$ factors cancel around the fully sourced closed loop
+before the Laurent expansion; coupling renormalization has no pure-$\CF^3$
+term here. The allowed local external-current counterterm has no support
+under the null $A_1$ contraction. These facts explain the aggregate zero
+in that color without fitting any observed pole.
+
+With $\mu^2\dd a/\dd\mu^2=-\beta_0a^2-\beta_1a^3+\cdots$ in four
+dimensions,
+\begin{equation}
+ \beta_0=\frac{11}{3}\CA-\frac43f,\qquad
+ \beta_1=\frac{34}{3}\CA^2-\frac{20}{3}\CA f-4\CF f.
+\end{equation}
+The actual complete bare sums have the pole coefficients below. They are
+canceled by \eqref{eq:CT}; the entries were not used to determine the
+integrations.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Color & $[\eps^{-2}]B_3$ & $[\eps^{-1}]B_3$\\\midrule
+$FFF$&0&0\\
+$FFA$&0&154\\
+$FAA$&$-242/3$&$4972\zeta_3/15-4768/5$\\
+$FFf$&0&$-44$\\
+$FAf$&$176/3$&$2084/3-608\zeta_3/3$\\
+$Fff$&$-32/3$&$448\zeta_3/15-1856/15$\\
+Singlet&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+Higher negative powers cancel. The $FAA$ row uses the source-sign correction
+in Section~\ref{sec:ghost}; the retained original M2/M3 totals are not valid
+uncorrected inputs. The leading-$f^2$ row and its critical result are reused
+from the earlier independent leading-flavor calculation.
+
+\subsection{Dimensional information required at lower loops}
+The needed off-critical numerator data are
+\begin{align}
+ H={}&-6+\eps\left(-\frac{66}{5}-\frac{12}{5}\zeta_3\right)
+ +\eps^2\left(-\frac{1202}{25}+3\zeta_2
+ +\frac{396}{25}\zeta_3-\frac{18}{5}\zeta_4\right)+\cdots,\nonumber\\
+ U_2^R={}&\CF^2B_{FF}+\CF\CA B_{FA}+\CF fB_{Ff},
+\end{align}
+where
+\begin{align}
+ B_{FF}={}&21+\eps\left(474+\frac{3462}{5}\zeta_3-1224\zeta_5\right)+\cdots,\nonumber\\
+ B_{FA}={}&-\frac{506}{5}+\frac{248}{5}\zeta_3
+ +\eps\left(-\frac{62161}{75}+11\zeta_2+\frac{836}{25}\zeta_3
+ +\frac{372}{5}\zeta_4+516\zeta_5\right)+\cdots,\nonumber\\
+ B_{Ff}={}&\frac{188}{5}-\frac{64}{5}\zeta_3
+ +\eps\left(\frac{14648}{75}-4\zeta_2-\frac{568}{25}\zeta_3
+ -\frac{96}{5}\zeta_4\right)+\cdots.
+\label{eq:lower-soft}
+\end{align}
+These were obtained by extending the accepted lower-loop master vectors,
+not by substituting symmetric-point derivatives or detector moments.
+The details and literal master mappings are in
+\repo{docs/SOFT_NNNLO_DIMENSIONAL_INPUTS.md}.
+
+The formal critical curve near four dimensions is
+$\eps_*(a)=-\beta_0a-\beta_1a^2+\cdots$. If
+$U_\soft=1+\sum a^nu_{n,j}^{\soft}\eps^j$, then
+\begin{align}
+ u_1^*&=u_{1,0}^{\soft},\qquad
+ u_2^*=u_{2,0}^{\soft}-\beta_0u_{1,1}^{\soft},\nonumber\\
+ u_3^*&=u_{3,0}^{\soft}-\beta_0u_{2,1}^{\soft}
+ -\beta_1u_{1,1}^{\soft}+\beta_0^2u_{1,2}^{\soft}.
+\label{eq:critical}
+\end{align}
+Thus the four-loop finite term is only one part of the critical coefficient.
+The curve is a perturbative analytic continuation in dimension; it does not
+assert a physical four-dimensional fixed point at arbitrary $n_f$.
+
+\subsection{Completed \texorpdfstring{$C_1$}{C1} coefficients}
+The lower critical coefficients are
+\begin{align}
+ u_1^*&=-6\CF,\nonumber\\
+ u_2^*&=21\CF^2+\CF\CA\left(-\frac{264}{5}+\frac{292}{5}\zeta_3\right)
+       +\CF f(20-16\zeta_3).
+\end{align}
+The third-order entries multiplying the six color monomials are
+\begin{align}
+ u_{3,FFF}^*&=\frac{639}{5}+\frac{8592}{5}\zeta_3-2208\zeta_5,\nonumber\\
+ u_{3,FFA}^*&=-\frac{763}{5}-\frac{13214}{5}\zeta_3+3256\zeta_5,\nonumber\\
+ u_{3,FAA}^*&=-\frac{212533}{675}+\frac{241088}{225}\zeta_3
+                   -\frac{1606}{5}\zeta_4-\frac{1868}{3}\zeta_5,\nonumber\\
+ u_{3,FFf}^*&=186+\frac{1624}{5}\zeta_3-608\zeta_5,\nonumber\\
+ u_{3,FAf}^*&=\frac{169552}{675}-\frac{71672}{225}\zeta_3
+                   +\frac{1024}{5}\zeta_4-\frac{368}{3}\zeta_5,\nonumber\\
+ u_{3,Fff}^*&=-\frac{1424}{135}+\frac{2464}{45}\zeta_3-32\zeta_4.
+\label{eq:u3}
+\end{align}
+The additional coefficient of $a^3\chi_QD_F$ is
+\begin{equation}
+ u_{3,\mathrm{SI}}^*=-\frac{2432}{15}-\frac{6016}{5}\zeta_3+1536\zeta_5.
+\end{equation}
+These are ratios to the dimensional free $C_1$, not absolute $C_1$ values.
+
+\section{Independent current normalization and the critical ratio}
+\label{sec:current}
+
+The coefficient $C_J$ is defined by
+$\langle J_\mu(x)J_\nu(0)\rangle=C_J I_{\mu\nu}(x)/(x^2)^{d-1}$.
+Its independent calculation is essential: the interacting denominator
+cannot be replaced by the Born divisor already used for the numerator.
+
+The dimensionally regulated current polarization obeys a source RG equation.
+In the convention of the analytic current calculation, at the critical point
+\begin{equation}
+ \Pi_R(L)=A_J e^{\eps L}-\frac{\gamma(a)}{\eps},\qquad
+ L=\log\frac{\mu^2}{Q^2}.
+\end{equation}
+The first term carries the nonlocal two-point coefficient; the second is a
+local subtraction. Consequently
+\begin{equation}
+ \VV=\left.
+ \frac{\gamma(a)+\eps\Pi_R(0,a,\eps)}
+      {\gamma_0+\eps\Pi_R(0,0,\eps)}\right|_{\eps=\eps_*(a)}.
+\label{eq:CJmatch}
+\end{equation}
+This is not the finite constant of $\Pi_T(1)$. Because $\eps_*=\Ord(a)$,
+through $a^3$ the matching uses the known four-loop source anomalous
+dimension, three-loop finite polarization, and two-loop polarization through
+$\Ord(\eps)$, rather than another new four-loop finite polarization.
+The current inputs are independently taken from Ref.~\cite{Current}, with
+the needed lower-loop dimensional term derived from traces and an exact
+propagator identity \cite{Kotikov}. The pure-$\CF^3$ Adler conversion and
+the large-flavor current give separate checks.
+
+Writing $\VV=1+av_1^*+a^2v_2^*+a^3v_3^*+\cdots$,
+\begin{align}
+ v_1^*&=3\CF,\nonumber\\
+ v_2^*&=-\frac32\CF^2+\CF\CA(-21+44\zeta_3)+\CF f(8-16\zeta_3),
+\end{align}
+with
+\begin{align}
+ v_{3,FFF}^*&=-\frac{69}{2},\nonumber\\
+ v_{3,FFA}^*&=126+242\zeta_3-440\zeta_5,\nonumber\\
+ v_{3,FAA}^*&=-\frac{13729}{108}+\frac{4304}{9}\zeta_3
+                   -242\zeta_4+\frac{220}{3}\zeta_5,\nonumber\\
+ v_{3,FFf}^*&=-31-88\zeta_3+160\zeta_5,\nonumber\\
+ v_{3,FAf}^*&=\frac{1696}{27}-\frac{3152}{9}\zeta_3
+                    +176\zeta_4-\frac{80}{3}\zeta_5,\nonumber\\
+ v_{3,Fff}^*&=-\frac{76}{27}+\frac{320}{9}\zeta_3-32\zeta_4.
+\end{align}
+The leading singlet entry in the convention \eqref{eq:singlet} is
+$v_{3,\mathrm{SI}}^*=176/3-128\zeta_3$ \cite{SingletCurrent}.
+
+The critical ratio coefficients follow from series division, not just
+subtracting the two third-order entries:
+\begin{align}
+ \rho_1&=u_1^*-v_1^*,\nonumber\\
+ \rho_2&=u_2^*-v_2^*-v_1^*\rho_1,\nonumber\\
+ \rho_3&=u_3^*-v_3^*-v_1^*\rho_2-v_2^*\rho_1.
+\end{align}
+The result is
+\begin{align}
+ \rho_1&=-9\CF,\nonumber\\
+ \rho_2&=\frac{99}{2}\CF^2
+ +\CF\CA\left(-\frac{159}{5}+\frac{72}{5}\zeta_3\right)+12\CF f,
+\end{align}
+and
+\begin{align}
+ \rho_{3,FFF}&=\frac3{10}+\frac{8592}{5}\zeta_3-2208\zeta_5,\nonumber\\
+ \rho_{3,FFA}&=-\frac{1861}{5}-2532\zeta_3+3696\zeta_5,\nonumber\\
+ \rho_{3,FAA}&=-\frac{56323}{300}+\frac{14832}{25}\zeta_3
+                        -\frac{396}{5}\zeta_4-696\zeta_5,\nonumber\\
+ \rho_{3,FFf}&=253+\frac{1344}{5}\zeta_3-768\zeta_5,\nonumber\\
+ \rho_{3,FAf}&=\frac{14128}{75}+\frac{792}{25}\zeta_3
+                        +\frac{144}{5}\zeta_4-96\zeta_5,\nonumber\\
+ \rho_{3,Fff}&=-\frac{116}{15}+\frac{96}{5}\zeta_3.
+\label{eq:rho3}
+\end{align}
+The singlet has no lower-order products in its independent color--flavor
+structure:
+\begin{equation}
+ \rho_{3,\mathrm{SI}}=-\frac{1104}{5}-\frac{5376}{5}\zeta_3+1536\zeta_5.
+\end{equation}
+The two algebraic routes---bare coefficients plus finite shifts, and
+renormalized coefficients followed by current convolution---agree exactly.
+The physical four-dimensional interpretation still requires the next steps.
+
+\section{The FAA ghost-sign correction and its independent review}
+\label{sec:ghost}
+
+The first complete $FAA$ assembly exposed the residual
+\begin{equation}
+ -\frac{17}{12\eps^2}
+ +\frac{-268/45+(911/30)\zeta_3-40\zeta_5}{\eps}.
+\end{equation}
+It was retained as a failed consistency check; its finite part was not
+promoted to $\rho_3$. The residual happened to equal twice the poles of
+the four odd-ghost-vertex classes, motivating a sign investigation rather
+than a fitted subtraction or blanket repetition of the last jobs.
+
+The independent diagnoses agree once the momentum dictionary is explicit.
+The action uses the antighost Fourier-coefficient momentum $r_F$ and
+$V_{\bar cAc}=-igf^{\bar cAc}r_F$. The achieved graph code uses the opposite
+incoming edge flow $r_{\rm flow}=-r_F$. Thus its ghost factor must be
+$+igf^{\bar cAc}r_{\rm flow}$, not the old $-igf^{\bar cAc}r_{\rm flow}$.
+At an antighost endpoint this is also seen directly from
+$\partial_y e^{ip(x-y)}=-ip e^{ip(x-y)}$, followed by the interaction minus
+from $e^{-S_E}$.
+
+The apparent cubic-sign discrepancy between the two diagnoses is notation,
+not physics: the action's cubic coefficient is $+igfV_3(k_F)$, which becomes
+$-igfV_3(k_{\rm flow})$. The stored cubic phase is already correct. The
+printed expansion (4.5) of the historical rule inventory has a sign typo
+relative to its action expression (4.3); its accidental cancellation with
+the flow reversal must not be interpreted as a second production sign flip.
+
+For the stored flows and port/color ordering, the consistent phase is
+\begin{equation}
+ (-i)^{N_3}(+i)^{N_{\rm gh}}(-1)^{N_4},
+ \quad\hbox{instead of}\quad
+ (-i)^{N_3+N_{\rm gh}}(-1)^{N_4},
+\label{eq:phase}
+\end{equation}
+where $N_{\rm gh}$ counts ghost--gluon vertices.
+The whole parent, with any of its stress marks, changes by $(-1)^{N_{\rm gh}}$.
+The marked ghost interaction $Y$ inherits the same phase; its stripped
+$-2(z\cdot r)z_\alpha$ is not flipped a second time. The marked kinetic
+propagator $H$ and the universal closed-ghost-loop minus are unchanged.
+
+The affected full classes are precisely
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+No-sea M3 & \code{M3_0_J1_K008}, \code{M3_0_J2_K008}\\
+No-sea M2 & \code{M2_0_J1_K011}, \code{M2_0_J2_K011}\\\bottomrule
+\end{tabular}
+\end{center}
+Their mapped partner kernels are already inside the class weights.
+Even-vertex ghost bubbles do not change sign, explaining why earlier
+bubble checks and the other color channels could pass.
+
+The evidence does not rest on the four-loop poles. The independent
+finite-matrix Faddeev--Popov determinant check distinguishes two from three
+insertions; the action and corrected Wick loops agree, while the old
+three-insertion term has the opposite sign. Claude additionally derived
+the tree action vertices, checked production momentum/color bindings,
+verified the one-loop Slavnov--Taylor relation, and checked the literal
+production ghost/gluon-triangle UV ratio. In Landau gauge the correct
+$\delta Z_1/(\CA a/\eps)=17/12$ contrasts with the old $4/3$; the literal
+triangle ratio is $-1/12$, not $+1/12$. These checks select \eqref{eq:phase}
+independently of the target observable.
+
+All scalar integrations are therefore reusable with a source-wide sign
+change. The corrected bare coefficient is
+\begin{align}
+ B'_{FAA}={}&-\frac{242}{3\eps^2}
+ +\frac{4972\zeta_3/15-4768/5}{\eps}
+ -\frac{6517942}{675}+121\zeta_2+\frac{314672}{225}\zeta_3\nonumber\\
+ &+\frac{2486}{5}\zeta_4+\frac{15160}{3}\zeta_5.
+\end{align}
+Adding the independently stored counterterm gives zero poles and then
+\eqref{eq:u3}--\eqref{eq:rho3}. Our action-only check and exact reassembly
+agree with Claude's correction.
+
+\paragraph{Authoritative input, not silent rewriting.}
+Use \repo{results/lean/soft_nnnlo_faa_ghost_sign/corrected_assembly.json}.
+The original class/owner totals and the old source engine were retained
+for byte-level provenance; the commit corrects the result by an explicit
+overlay, not by rerunning or silently replacing the production files.
+A future staging of an odd-ghost source must implement \eqref{eq:phase};
+blindly rerunning the preserved historical generator reproduces its old
+sign. The completed coefficient does not require another IBP solve.
+
+\section{The independent dimensional detector calculation}
+\label{sec:detector}
+
+\subsection{What is needed in addition to the critical ratio}
+Define the physical dimensional detector quantity
+\begin{equation}
+ X(a,\eps)=-(d-2)\aE^{(d)}=1-(d-1)\ell_L,
+ \qquad \ell_L=\frac{H_L}{(d-2)H_T+H_L}.
+\label{eq:detX}
+\end{equation}
+Its Born value is one in every dimension. The already-derived detector
+map says $X(a,\eps_*(a))=\RR(a)$. Write
+\begin{equation}
+ X=1+a(x_{10}+\eps x_{11}+\eps^2x_{12})
+ +a^2(x_{20}+\eps x_{21})+a^3x_{30}+\cdots.
+\end{equation}
+The required additional data are $x_{11},x_{12}$ from NLO and $x_{21}$
+from NNLO, not a new N$^3$LO cut integration. They are derivatives of the
+\emph{physical detector moment}, not the soft Euclidean functions in
+\eqref{eq:lower-soft}.
+
+The other workstream has now completed the analytic NNLO RR and RV
+moments. We import their published exact coefficients and independently
+check their normalization, pole cancellation, and conversion to $x_{21}$.
+We do not repeat their loop/phase-space integrations in this synthesis.
+
+\subsection{Double-real masters and their normalization}
+The fixed four-particle source includes the energy weights, identical-particle
+factors, identical-quark interference and Born divisor. Its cut IBP
+reduction contains 27 family-labelled masters in eight families. Physical
+final-particle permutations group them into six orbits; two have exactly
+zero coefficients in both color sums. Four scalar integrals remain:
+\begin{equation}
+ B=\int d\Phi_4,\quad
+ C=\int\frac{d\Phi_4}{e_1s_{123}s_{24}},\quad
+ E=\int\frac{d\Phi_4}{e_1s_{123}s_{124}},\quad
+ Z=\int\frac{d\Phi_4}{s_{12}s_{13}s_{24}s_{34}},
+\end{equation}
+where $q^2=1$, $e_i=2q\cdot p_i$, and all final-state energies are positive.
+These cut integrals are not FORCER's uncut propagator masters. The literal
+permutations preserve the cut support and detector factors as well as the
+algebraic denominators.
+
+With the phase-space normalization $S_\Gamma$ of Ref.~\cite{PhaseSpace},
+hats denote division by $S_\Gamma$. The required analytic values are
+\begin{align}
+ \widehat B&=\frac{\Gamma(1-\eps)^5\Gamma(2-2\eps)}
+ {\Gamma(3-3\eps)\Gamma(4-4\eps)},\nonumber\\
+ \widehat Z&=\frac5{\eps^4}-\frac{40\zeta_2}{\eps^2}
+                   -\frac{126\zeta_3}{\eps}+35\zeta_4+\cdots,\nonumber\\
+ \widehat C&=-\frac{2\zeta_3}{\eps}-21\zeta_4+\Ord(\eps),\nonumber\\
+ \widehat E&=3\zeta_3+\eps\left(18\zeta_3+\frac{51}{2}\zeta_4\right)+\Ord(\eps^2).
+\end{align}
+The inclusive $B,Z$ are convention-matched literature masters. $C,E$ were
+integrated analytically in the detector workstream by phase-space clustering,
+Euler/hypergeometric integrals, and endpoint sums, with convergent-dimensional
+numerical checks. The coefficients of the source-weighted master vector
+require $B$ through $\eps^4$, $C$ through $\eps^0$, $E$ through $\eps^1$,
+and $Z$ through $\eps^0$.
+
+The conversion to the bare $a^2$ moment is
+$F_{RR}=e^{2\gamma_E\eps}/\Gamma(1-\eps)^2$.
+After multiplication, the double-real contributions are
+\begin{align}
+ L^{RR}_{2,FF}={}&\frac{12}{\eps^2}+\frac{96}{\eps}
+ +\frac{861}{2}-108\zeta_2+96\zeta_3\nonumber\\
+ &+\eps\left(\frac{22148}{15}-864\zeta_2-\frac{1208}{5}\zeta_3
+                       +1032\zeta_4\right)+\cdots,\nonumber\\
+ L^{RR}_{2,FA}={}&\frac6{\eps^2}+\frac{69}{\eps}
+ +\frac{2888}{5}-54\zeta_2-\frac{224}{5}\zeta_3\nonumber\\
+ &+\eps\left(\frac{375957}{100}-621\zeta_2-\frac{3404}{25}\zeta_3
+                       -\frac{2364}{5}\zeta_4\right)+\cdots.
+\label{eq:RR}
+\end{align}
+The cubic poles cancel after inserting the independently evaluated masters;
+the remaining poles are kept for the RV combination.
+
+\subsection{Real--virtual integration, not a fitted remainder}
+The fixed source uses the exact-$d$ current-tensor coefficients of
+Ref.~\cite{Garland}, contracted with each detected momentum and the tree
+amplitude. Four-dimensional helicity finite remainders would omit the
+required evanescent terms. With $x=s_{12},y=s_{13},z=1-x-y$ on the positive
+simplex, only bubbles and the normalized six-dimensional one-mass box remain:
+\begin{equation}
+ L^{RV}_{2,c}=P_{RV}(\eps)\int_\Delta dx\,dy\,(xyz)^{-\eps}
+ \left[\frac{c_{1,c}+c_{x,c}x^{-\eps}}{\eps(1-2\eps)}
+                              +c_{6,c}b_6(y,z;\eps)\right],
+\end{equation}
+\begin{equation}
+ P_{RV}=4\left[1-4\zeta_2\eps^2-\frac83\zeta_3\eps^3+\cdots\right].
+\end{equation}
+The factor four combines the amplitude-coupling convention with tree--loop
+interference; the exact prefactor also includes the timelike $\cos(\pi\eps)$.
+It is not the RR phase-space factor.
+
+The new exact integration removes coupled trilogarithms by an ordinary
+integration by parts on the simplex, with its endpoint terms controlled.
+The remaining rational/logarithmic/dilogarithmic integrands are integrated
+in a GPL basis. Inner and outer rational primitives are checked by exact
+differentiation. Shuffle, stuffle and distribution identities reduce the
+endpoint combinations; an alternating weight-four constant cancels between
+computed coefficients. No rational/zeta fit or target infrared pole is used
+to determine the result. The detailed derivation is
+\repo{docs/NNLO_DETECTOR_RV_EXACT.md}.
+
+The resulting bare moments are
+\begin{align}
+ L^{RV}_{2,FF}={}&-\frac{12}{\eps^2}-\frac{96}{\eps}
+ -438+108\zeta_2-96\zeta_3\nonumber\\
+ &+\eps[-1580+744\zeta_2+216\zeta_3-812\zeta_4]+\cdots,\nonumber\\
+ L^{RV}_{2,FA}={}&-\frac6{\eps^2}-\frac{58}{\eps}
+ -446+54\zeta_2+40\zeta_3\nonumber\\
+ &+\eps[-2760+602\zeta_2+44\zeta_3+344\zeta_4]+\cdots.
+\label{eq:RV}
+\end{align}
+Positive powers of the prefactor multiplying lower poles are retained.
+
+\subsection{Coupling and state normalization; final detector slopes}
+The NLO longitudinal coefficient and total-rate factor needed here are
+\begin{equation}
+ L_1=3+\frac{35}{2}\eps+
+ \left(\frac{293}{4}-\frac{21}{2}\zeta_2\right)\eps^2+\cdots,
+ \quad R_1=3+\eps\left(\frac{45}{2}-24\zeta_3\right)+\cdots.
+\end{equation}
+At NNLO, $-L_1R_1$ contributes in $FF$ and $-11L_1/(3\eps)$ in $FA$:
+\begin{align}
+ -L_1R_1&=-9+\eps(-120+72\zeta_3)+\cdots,\nonumber\\
+ -\frac{11}{3\eps}L_1&=-\frac{11}{\eps}-\frac{385}{6}
+ +\eps\left(-\frac{3223}{12}+\frac{77}{2}\zeta_2\right)+\cdots.
+\end{align}
+RR+RV+these terms cancel every negative power, including the residual $FA$
+simple pole $69-58-11=0$. They yield
+\begin{align}
+ \ell_{2,FF}={}&-\frac{33}{2}
+ +\eps\left[-\frac{3352}{15}-120\zeta_2+
+                 \frac{232}{5}\zeta_3+220\zeta_4\right]+\cdots,\nonumber\\
+ \ell_{2,FA}={}&\frac{2023}{30}-\frac{24}{5}\zeta_3
+ +\eps\left[\frac{54824}{75}+\frac{39}{2}\zeta_2
+               -\frac{2304}{25}\zeta_3-\frac{644}{5}\zeta_4\right]+\cdots.
+\end{align}
+Applying $x_{21,c}=-3\ell_{2,c;1}+2\ell_{2,c;0}$, the complete needed
+physical detector coefficients are
+\begin{align}
+ x_{11,F}&=-\frac{93}{2},&
+ x_{12,F}&=-\frac{739}{4}+\frac{63}{2}\zeta_2,\nonumber\\
+ x_{21,FF}&=\frac{3187}{5}+360\zeta_2-\frac{696}{5}\zeta_3-660\zeta_4,\nonumber\\
+ x_{21,FA}&=-\frac{154357}{75}-\frac{117}{2}\zeta_2+
+                         \frac{6672}{25}\zeta_3+\frac{1932}{5}\zeta_4,\nonumber\\
+ x_{21,Ff}&=\frac{10984}{15}-66\zeta_2+\frac{216}{5}\zeta_3.
+\label{eq:slopes}
+\end{align}
+The last line is reused from the independently completed fermion-pair
+moment; it is not supplied by the $FF/FA$ integration. Together they close
+the dimensional detector input at the order required for N$^3$LO.
+
+\section{Returning to four dimensions and the complete result}
+\label{sec:final}
+
+\subsection{The forward completion steps}
+Substitute $\eps_*=-\beta_0a-\beta_1a^2$ into \eqref{eq:detX}. Coefficient
+comparison with $\RR=1+a\rho_1+a^2\rho_2+a^3\rho_3$ gives
+\begin{align}
+ x_{10}&=\rho_1,\qquad x_{20}=\rho_2+\beta_0x_{11},\nonumber\\
+ x_{30}&=\rho_3+\beta_0x_{21}+\beta_1x_{11}-\beta_0^2x_{12}.
+\end{align}
+Since $\aE=-X(a,0)/2$,
+\begin{equation}
+ \boxed{a_{\mathcal E,3}=-\frac12\rho_3
+ -\frac12\left(\beta_0x_{21}+\beta_1x_{11}-\beta_0^2x_{12}\right).}
+\label{eq:return}
+\end{equation}
+The two dimensional continuations play different roles: soft-numerator
+slopes enter \eqref{eq:critical}, whereas physical detector slopes enter
+\eqref{eq:return}. Replacing one set with the other double counts or misses
+the off-critical information. The lower-order running factors cannot
+produce $FFF$ or the leading singlet; their detector correction vanishes
+at this order, but the nonsinglet current normalization products in $FFF$
+remain necessary.
+
+Operationally, the completion consists of assembling complete bare colors
+with the corrected source signs, checking all poles after source-derived
+subtraction, applying \eqref{eq:critical}, dividing by the independent
+$C_J$, and finally applying \eqref{eq:return} using \eqref{eq:slopes}.
+The new code performs these operations as separate named checks. It does
+not determine any missing quantity by solving backward from the literature.
+
+\subsection{Analytic answer in the production convention}
+Write
+\begin{equation}
+ \aE=-\frac12+a A_1+a^2 A_2+
+ a^3\left[\sum_{c\in\{FFF,FFA,FAA,FFf,FAf,Fff\}}\mathcal C_c A_{3,c}
+                +\chi_QD_F A_{3,\mathrm{SI}}\right]+\Ord(a^4).
+\end{equation}
+The lower orders are
+\begin{align}
+ A_1={}&\frac92\CF,\nonumber\\
+ A_2={}&-\frac{99}{4}\CF^2+
+ \CF\CA\left(\frac{2023}{20}-\frac{36}{5}\zeta_3\right)-37\CF f.
+\end{align}
+The complete third-order coefficients are
+\begin{align}
+ A_{3,FFF}&=-\frac3{20}-\frac{4296}{5}\zeta_3+1104\zeta_5,\nonumber\\[1mm]
+ A_{3,FFA}&=-\frac{14737}{15}-660\zeta_2+\frac{7606}{5}\zeta_3
+                         +1210\zeta_4-1848\zeta_5,\nonumber\\
+ A_{3,FAA}&=\frac{2599751}{900}+319\zeta_2-\frac{19648}{25}\zeta_3
+                         -\frac{3344}{5}\zeta_4+348\zeta_5,\nonumber\\
+ A_{3,FFf}&=\frac{6163}{30}+240\zeta_2-\frac{1136}{5}\zeta_3
+                         -440\zeta_4+384\zeta_5,\nonumber\\
+ A_{3,FAf}&=-\frac{463616}{225}-72\zeta_2+\frac{2072}{25}\zeta_3
+                         +\frac{1216}{5}\zeta_4+48\zeta_5,\nonumber\\
+ A_{3,Fff}&=\frac{14752}{45}-16\zeta_2+\frac{96}{5}\zeta_3,\nonumber\\
+ A_{3,\mathrm{SI}}&=\frac{552}{5}+\frac{2688}{5}\zeta_3-768\zeta_5.
+\label{eq:answer}
+\end{align}
+For $D_{\rm std}$ instead of $D_F$, the last line is divided by sixteen.
+For an expansion in $\alpha_s/\pi$, all third-order coefficients are divided
+by 64. If that convention also uses explicit $n_f$ rather than $f=\TF n_f$
+with $\TF=1/2$, the $FFf,FAf$ coefficients are divided by another two and
+$Fff$ by another four. Those are independent conversions.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Color & $\rho_{3,c}$ & $A_{3,c}$\\\midrule
+$FFF$ & $-223.6219009671$ & $111.8109504836$\\
+$FFA$ & $416.6769042098$ & $-846.1855684146$\\
+$FAA$ & $-282.0087315165$ & $2105.6187082995$\\
+$FFf$ & $-220.2476203808$ & $249.0682161212$\\
+$FAf$ & $158.0803406625$ & $-1766.3307895493$\\
+$Fff$ & $15.3461592073$ & $324.5827696933$\\
+Singlet & $79.4694496230$ & $-39.7347248115$\\\bottomrule
+\end{tabular}
+\end{center}
+These are stripped coefficients, not evaluations with a chosen $N_c,n_f$
+or coupling. The machine-readable result retains exact expressions and
+40-digit numerical evaluations.
+
+\subsection{Independent comparison and optional scale restoration}
+The final coefficients in \eqref{eq:answer}, after the stated conversions,
+agree exactly with all six nonsinglet entries and the flavor-stripped
+symmetric-trace singlet entry of Ref.~\cite{RiembauSon}, Eq.~(7).
+The comparison script reports seven zero symbolic residuals. The general
+current factor $\chi_Q$ in \eqref{eq:singlet} is retained explicitly here;
+one must not infer a flavor convention merely from the printed color symbol.
+
+If $L=\log(\mu^2/Q^2)$ is restored, RG invariance determines the logarithms
+from the coefficients at $\mu=Q$:
+\begin{equation}
+ \aE=-\frac12+a A_1+a^2(A_2+\beta_0A_1L)
+ +a^3\left[A_3+(2\beta_0A_2+\beta_1A_1)L
+                        +\beta_0^2A_1L^2\right]+\Ord(a^4).
+\end{equation}
+This does not introduce another independent N$^3$LO number. The scope is
+massless perturbative QCD with the stated vector current and scheme;
+finite quark masses and power corrections are not included.
+
+\section{Code flow and reproduction}
+\label{sec:code}
+
+Figure~\ref{fig:code} displays the three inputs that must meet at the final
+assembly. Boxes denote computational stages, not new independent toolchains.
+The large source algebra and propagator integrations used the same achieved
+FORM/FORCER implementation across kernels. The lightweight orchestration,
+routing, color and Laurent assembly are Python/SymPy; lower-order derivations
+also used Wolfram and FIRE/LiteRed. None of those roles is an additional
+physical input beyond the source, master and current data already identified.
+
+\clearpage
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[
+ box/.style={draw=ink,rounded corners=2pt,fill=pale,align=center,
+ font=\small,inner sep=6pt,text width=4.45cm,minimum height=1.2cm},
+ wide/.style={box,text width=10.3cm},
+ arr/.style={-{Latex[length=2mm]},draw=ink,thick},
+ node distance=5mm]
+\node[wide] (def) at (0,0) {\textbf{Common definition}\\Metric-defined $T$, vector $J$, generic $d$, full Born normalization};
+\node[box] (n1) at (-5,-2) {\textbf{N1. Parents and sources}\\QGRAF census; exact colors, routings and stress registries};
+\node[box] (j1) at (0,-2) {\textbf{J1. Independent current}\\Known $JJ$ anomalous dimension and polarization; lower-loop $\eps$ terms};
+\node[box] (d1) at (5,-2) {\textbf{D1. Physical detector}\\Fixed $d$-dimensional RR/RV sources, energy weight, positive cuts};
+\node[box,below=of n1] (n2) {\textbf{N2. Soft source algebra}\\$[\lambda^2]$, moving polarizations, Clifford and $O(d-1)$ reduction};
+\node[box,below=of j1] (j2) {\textbf{J2. Nonlocal matching}\\\eqref{eq:CJmatch}: current data $\longrightarrow V_*$};
+\node[box,below=of d1] (d2) {\textbf{D2. Scalar integrations}\\RR: cut FIRE reduction + analytic masters; RV: analytic GPL integration};
+\node[box,below=of n2] (n3) {\textbf{N3. FORM/TFORM + FORCER}\\Collect compatible sources; reduce; substitute known propagator masters};
+\node[box,below=of d2] (d3) {\textbf{D3. Normalize RR + RV}\\Coupling/state terms, pole checks\\$x_{11},x_{12},x_{21}$};
+\node[box,below=of n3] (n4) {\textbf{N4. Exact Laurent assembly}\\$F(\eps)$, graph/color weights, four-class ghost correction};
+\node[box,below=of n4] (n5) {\textbf{N5. UV and critical match}\\$B_3+\CT_3$, poles, lower soft slopes\\$\longrightarrow U_*$};
+\node[wide,anchor=north] (ratio) at ($(n5.south)+(5,-.75)$) {\textbf{A1. Critical ratio}\\$\rho_3=u_3^*-v_3^*-v_1^*\rho_2-v_2^*\rho_1$};
+\node[wide,below=of ratio] (final) {\textbf{A2. Four-dimensional energy coefficient}\\$A_3=-[\rho_3+\beta_0x_{21}+\beta_1x_{11}-\beta_0^2x_{12}]/2$};
+\node[wide,below=of final] (verify) {\textbf{A3. Held-out comparison}\\Coupling/color conversion; seven exact comparisons to Ref.~\cite{RiembauSon}};
+\draw[arr] (def.south) -- ++(0,-.25) -| (n1.north);
+\draw[arr] (def) -- (j1);\draw[arr] (def.south) -- ++(0,-.25) -| (d1.north);
+\foreach \a/\b in {n1/n2,n2/n3,n3/n4,n4/n5,j1/j2,d1/d2,d2/d3,ratio/final,final/verify}
+\draw[arr] (\a) -- (\b);
+\draw[arr] (n5.south) -- (ratio.north west);
+\draw[arr] (j2.south) -- (ratio.north);
+\draw[arr] (d3.east) -- ++(.35,0) |- (final.east);
+\end{tikzpicture}
+\caption{End-to-end computational dependency graph. The exact code bindings for each
+box are given in the following tables. The detector path is independent of
+four-loop numerator production and is imported, not repeated.}
+\label{fig:code}
+\end{figure}
+\clearpage
+
+\subsection{Implementation map}
+All paths in this subsection are relative to the repository root. Under
+\code{scripts/lean/soft_nnnlo_post_chord/}, the directories
+\code{m5}, \code{m4p}, \code{twocycle}, \code{m4c}, \code{m3},
+\code{ns}, and \code{si} bind the shared routines to the corresponding
+kernel families. The prefix in the table is abbreviated to \code{post/}.
+\begingroup\small
+\begin{longtable}{p{.08\textwidth}>{\raggedright\arraybackslash}p{.45\textwidth}>{\raggedright\arraybackslash}p{.39\textwidth}}
+\toprule
+Box & Code / canonical interface & Product and responsibility\\\midrule
+\endfirsthead
+\toprule Box & Code / canonical interface & Product and responsibility\\\midrule\endhead
+N1 & \code{src/qgraf/tjj_qcd.model}, \code{tjj_qcd.sty}; \code{post/qgraf_census.py} & Bare graph inventory and signed graph weights; no tensor or master evaluation.\\
+N1 & \code{scripts/lean/soft_nnnlo_chords/census.py}, \code{qgraf_collect.py}; \code{soft_nnnlo_chord_plan/catalogue.py} & Chord pairings, current positions, source and color orbits.\\
+N1 & \code{post/ns/registry.py}; sector-specific \code{model.py}, \code{sources.py} & Literal vertices, flow and color dictionary, stress marks, source ownership and partner weights.\\
+N2 & Sector \code{stage.py}; \code{post/common/form_source.py}; \code{post/twocycle/form_source.py} & Taylor and trace manifest; one or two separately normalized quark traces; original-source reference points.\\
+N2 & \code{scripts/lean/soft_nnnlo_v1_compact/angular_scaled.py}; achieved \code{soft_nnnlo_sg_run/} routines & Rational-$d$ angular rules and native scalar expressions; common $P(d)$ tracked separately.\\
+N3 & \code{post/mit/source_job.sh} and achieved host runners; generated \code{integrate.frm}; FORM/TFORM, FORCER & On-node actual-output checks, source collection, scalar reduction and master expansion through the needed order.\\
+N4 & \code{soft_nnnlo_v1_integration/assemble.py}; \code{soft_nnnlo_nested_run/nested_assemble.py} & Strict FORM-series parsing, G-scheme/Born prefactor and pole-driven normalization depth.\\
+N4 & \code{post/common/publish.py}; sector \code{publish.py}, \code{owner_total.py} & Accepted source and full-class series, missing-input refusal, exact weighted totals.\\
+N4 & \code{soft_nnnlo_faa_ghost_sign/corrected_assembly.py} & Explicit odd-ghost sign correction; original records retained; corrected FAA poles and finite value.\\
+N5 & \code{soft_nnnlo_inputs/evaluate.py}; \code{soft_nnnlo_other_colors/} & Accepted lower-loop dimensional terms, aggregate CT and critical-curve shifts.\\
+J1--J2 & \code{soft_nnnlo_other_colors/}; \code{results/lean/soft_nnnlo_other_colors/analytic_inputs.json} & Independent nonlocal current matching and exact $v_n^*$ coefficients.\\
+\bottomrule
+\end{longtable}
+\endgroup
+In rows omitting \code{scripts/lean/} before a code directory, that common
+prefix is understood. A source-generation checkpoint and a solved integral
+have different roles; a checker JSON cannot substitute for the latter.
+
+\begingroup\small
+\begin{longtable}{p{.08\textwidth}>{\raggedright\arraybackslash}p{.45\textwidth}>{\raggedright\arraybackslash}p{.39\textwidth}}
+\toprule
+Box & Code / canonical interface & Product and responsibility\\\midrule
+\endfirsthead
+\toprule Box & Code / canonical interface & Product and responsibility\\\midrule\endhead
+D1 & \code{scripts/lean/nnlo_detector_rv_moment/tensors.py}, \code{source.py} & Literal energy-weighted contraction of the exact-$d$ current tensors; fixed rational scalar coefficients.\\
+D2 & \code{results/lean/nnlo_detector_moments/ibp/}; FIRE-family work orders & Eight cut-family reductions; 27 family-labelled master entries and exact source vectors.\\
+D2 & \code{scripts/lean/nnlo_detector_rr_analytic/derive.py}, \code{master_hypergeom.py}, \code{verify_handoff.py} & Physical permutation maps, analytic RR masters, normalization and Laurent columns.\\
+D2 & \code{scripts/lean/nnlo_detector_rv_exact/build.py}, \code{hyper.py}, \code{endpoints.py}, \code{eulersums.py} & RV integration by parts, GPL primitives and exact endpoint reduction; no new loop-IBP solve.\\
+D3 & \code{nnlo_detector_rv_exact/finalize.py}, \code{verify.py}, \code{run.py} & RR/RV/coupling/state combination and $x_{21,FF},x_{21,FA}$.\\
+D3 & \code{scripts/lean/nnnlo_detector_nf/}; \code{docs/one_point_ec_soft_detector_nf_analytic.tex} & Independently completed $Ff$ detector derivative and NLO inputs.\\
+A1--A3 & \code{scripts/lean/one_point_ec_n3lo_complete/assemble.py} & New compact forward assembly; 40 checks, all seven physical coefficients, optional held-out comparison.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{The lightweight final replay}
+The entry point shipped with this note reads an explicit compact extraction
+of accepted inputs. It is not a raw-data archive or an independent repeat
+of the source calculation. From repository root, run
+\begin{quote}\small
+\code{python scripts/lean/one_point_ec_n3lo_complete/assemble.py}\\
+\code{  --out NEW_DIRECTORY}
+\end{quote}
+It verifies the counterterm from the lower-dimensional coefficients,
+critical shifts, available bare-color poles, the four-class ghost sign
+overlay, current convolution, RR/RV prefactors and infrared cancellation,
+detector slopes, and formal critical-curve inversion. The leading-$f^2$
+critical input is imported from its separate completed calculation.
+The program refuses to overwrite an existing output directory and stops
+on a nonzero exact residual.
+
+An optional argument adds the held-out comparison \emph{after} writing the
+physical result:
+\begin{quote}\small
+\code{--literature results/lean/one_point_ec_n3lo_complete/literature_reference.json}
+\end{quote}
+The result and comparison JSONs generated for this note are committed
+alongside the input extraction. The comparison contains no feedback path
+into source generation, master evaluation, or the production input set.
+
+\section{Evidence, limitations, and authoritative records}
+\label{sec:evidence}
+
+The final conclusion is an analytic perturbative result, not a numerical
+fit. Exact Laurent arithmetic combines accepted source integrals with
+independent lower-order and current information. Physical comparison then
+checks the complete coefficients, including rational and lower-weight
+terms, not just the highest zeta weights. The corrected $FAA$ poles,
+all earlier complete-color pole checks, singlet cancellation, and detector
+infrared cancellations are mutually useful tests.
+
+For this synthesis we executed the 40-check exact forward assembly,
+seven held-out symbolic comparisons, and the small independent action-sign
+replay. We reviewed Claude's additional action/ST controls and the analytic
+detector derivation; we did not re-execute every one of those calculations.
+No large native expression, FORCER run, cut reduction or master integration
+was repeated. A finite number of modular or floating-point source tests is
+a regression check, not a symbolic generic-$d$ proof. The source-complete
+soft/OPE interpretation and convention-matched literature scalar/current
+inputs remain explicit ingredients.
+
+Some historical artifacts are deliberately retained: failed depth trials,
+the original FAA owner sums, and notes that once said a sector was pending.
+They must not be mixed with the accepted corrections. The donor RR review
+also records a prior missing-raw-table publication issue; this final
+assembly uses the published reduced vectors and evaluated moments, not an
+independently repeated audit of all raw FIRE rows. These archival boundaries
+do not license replacing a missing physical contribution by zero.
+
+The scientific input snapshot for this note is
+\texttt{cd92061f1f20497252737de804e2e326b1146abd}. The following records are
+the short route to the longer derivations:
+\begin{center}\small
+\begin{tabularx}{\textwidth}{lY}
+\toprule
+Stage & Authoritative derivation / compact result\\\midrule
+Soft projector and regions & \repo{docs/one_point_ec_soft_geometry.tex}\\
+Lower dimensional numerator & \repo{docs/SOFT_NNNLO_DIMENSIONAL_INPUTS.md}\\
+Current and aggregate CT & \repo{results/lean/soft_nnnlo_other_colors/analytic_inputs.json}\\
+FFF/FFA/FFf/FAf closure & \repo{docs/NNNLO_COLOR_CLOSURE_HANDOFF.md} and its accepted source/class records\\
+Corrected FAA & \repo{docs/NNNLO_FAA_GHOST_SIGN_CORRECTION.md}; \repo{results/lean/soft_nnnlo_faa_ghost_sign/corrected_assembly.json}\\
+Singlet & \repo{results/lean/soft_nnnlo_post_chord/SI/SI_assembly.json}\\
+RR masters & \repo{docs/NNLO_DETECTOR_RR_ANALYTIC_AND_RV_HANDOFF.md}\\
+Completed detector slopes & \repo{docs/NNLO_DETECTOR_RV_EXACT.md}; \repo{results/lean/nnlo_detector_rv_exact/result.json}\\
+Leading flavor detector & \repo{docs/one_point_ec_soft_detector_nf_analytic.tex}\\
+Unified endpoint & This note; \code{results/lean/one_point_ec_n3lo_complete/result.json}\\\bottomrule
+\end{tabularx}
+\end{center}
+
+All planned integration sectors for the stated massless vector-current
+N$^3$LO target are included. The work remaining for reuse is correct input
+selection and reproduction, not another prescribed production campaign.
+The final agreement with Ref.~\cite{RiembauSon} demonstrates the result
+of the forward Euclidean/critical/detector route under the stated source
+and matching assumptions; it is not a determination of the coefficients
+by an inverse bridge from that reference.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{EventShapes} D.~Chicherin, J.~M.~Henn, E.~Sokatchev and K.~Yan,
+\emph{From correlation functions to event shapes in QCD}, \arxiv{2001.10806}.
+\bibitem{BMS} A.~Bzowski, P.~McFadden and K.~Skenderis,
+\emph{Renormalised 3-point functions of stress tensors and conserved currents in CFT},
+\arxiv{1711.09105}.
+\bibitem{FORCER} B.~Ruijl, T.~Ueda and J.~A.~M.~Vermaseren,
+\emph{Forcer, a FORM program for the parametric reduction of four-loop massless
+propagator diagrams}, \arxiv{1704.06650}.
+\bibitem{BC} P.~A.~Baikov and K.~G.~Chetyrkin,
+\emph{Four Loop Massless Propagators: an Algebraic Evaluation of All Master Integrals},
+\arxiv{1004.1153}.
+\bibitem{LS} R.~N.~Lee, A.~V.~Smirnov and V.~A.~Smirnov,
+\emph{Master integrals for four-loop massless propagators up to transcendentality
+weight twelve}, \arxiv{1108.0732}.
+\bibitem{Current} P.~A.~Baikov, K.~G.~Chetyrkin, J.~H.~K\"uhn and J.~Rittinger,
+\emph{Vector Correlator in Massless QCD at Order $\mathcal O(\alpha_s^4)$ and the QED
+$\beta$-function at Five Loop}, \arxiv{1206.1284}.
+\bibitem{Kotikov} A.~V.~Kotikov and S.~Teber,
+\emph{Two-loop fermion self-energy in reduced quantum electrodynamics and application
+to the ultra-relativistic limit of graphene}, \arxiv{1312.2430}, scalar identity (36).
+\bibitem{SingletCurrent} P.~A.~Baikov, K.~G.~Chetyrkin, J.~H.~K\"uhn and J.~Rittinger,
+\emph{Adler Function, Sum Rules and Crewther Relation of Order
+$\mathcal O(\alpha_s^4)$: the Singlet Case}, \arxiv{1206.1288}.
+\bibitem{PhaseSpace} A.~Gehrmann-De Ridder, T.~Gehrmann and G.~Heinrich,
+\emph{Four-Particle Phase Space Integrals in Massless QCD}, \arxiv{hep-ph/0311276}.
+\bibitem{Garland} L.~W.~Garland, T.~Gehrmann, E.~W.~N.~Glover, A.~Koukoutsakis and E.~Remiddi,
+\emph{Two-loop QCD helicity amplitudes for $e^+e^-\to3$ jets},
+\arxiv{hep-ph/0206067}; exact-dimensional one-loop current coefficients.
+\bibitem{RiembauSon} M.~Riembau and M.~Son,
+\emph{Flow between Extremal One-Point Energy Correlators in QCD},
+\arxiv{2509.02669v2}, Eq.~(7). Used only for the final comparison.
+\end{thebibliography}
+\end{document}

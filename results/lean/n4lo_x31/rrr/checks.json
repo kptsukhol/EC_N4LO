@@ -1,0 +1,46 @@
+{
+  "exchange": {
+    "tagged_products": 500,
+    "denominator_groups": 200,
+    "nonzero_groups": 142,
+    "sha256": "333730dccfbb456001a9f83ceb67a1d8f427a82259e16542cd844ee06918dcbe",
+    "checks": [
+      {
+        "d": 4,
+        "physical": 2527.3476645724054,
+        "scalar": 2527.3476645723963,
+        "relative_residual": 3.598613338884672e-15,
+        "max_squared_current_ward": 1.4022636511059383e-24
+      },
+      {
+        "d": 6,
+        "physical": 17062.776927594652,
+        "scalar": 17062.776927594714,
+        "relative_residual": 3.62459404955003e-15,
+        "max_squared_current_ward": 2.0806391054033003e-24
+      }
+    ]
+  },
+  "ggg": {
+    "tagged_products": 2880,
+    "denominator_groups": 123,
+    "nonzero_groups": 100,
+    "sha256": "18384619f3eab0bc85df647f5b733939ff17552cf4519de3438373036b8a5d94",
+    "checks": [
+      {
+        "d": 4,
+        "physical": 141816.25990476253,
+        "scalar": 141816.2599047627,
+        "relative_residual": 1.2313325909008687e-15,
+        "max_squared_current_ward": 2.8293172770323405e-24
+      },
+      {
+        "d": 6,
+        "physical": 137793.23218960088,
+        "scalar": 137793.23218960164,
+        "relative_residual": 5.491558473886961e-15,
+        "max_squared_current_ward": 3.566497618381813e-25
+      }
+    ]
+  }
+}

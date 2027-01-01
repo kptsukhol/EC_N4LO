@@ -1,0 +1,10 @@
+{
+  "d": 12,
+  "count": 262144,
+  "permutations": 40,
+  "source_mean": -924324.3988822594,
+  "kira_mean": -880093.8750845311,
+  "difference": -44230.523797728296,
+  "standard_error": 49696.45610254441,
+  "worst_row_pull": 1.4683150964767078
+}

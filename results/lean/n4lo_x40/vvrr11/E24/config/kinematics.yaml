@@ -1,0 +1,9 @@
+kinematics:
+  incoming_momenta: [q]
+  outgoing_momenta: [p]
+  momentum_conservation: [p,q]
+  kinematic_invariants:
+    - [qs, 2]
+  scalarproduct_rules:
+    - [[q,q],qs]
+  symbol_to_replace_by_one: qs

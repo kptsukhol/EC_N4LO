@@ -1,0 +1,11 @@
+Get["prefix.wls"];
+input=Import["input.json","RawJSON"];
+mask[str_]:=Total[2^(ToExpression/@Characters[str]-1)];
+run[key_]:=Module[{idx,a,b,g,f,r,res},
+ {idx,a,b,g,f,r}=input[key];
+ If[r!="0",Return[Null]];
+ res=Factor[If[g=="0",0,one[key,mask[b],g]]+If[f=="0",0,one[key,mask[a],f]]];
+ ToString[res,InputForm]];
+targets=SortBy[Keys[input],If[Count[StringSplit[#,","],"s456"]==2,0,1]&];
+values=<||>;
+Do[res=run[key];If[res=!=Null,AssociateTo[values,key->res];Export["nested.json",values,"RawJSON"]],{key,targets}];

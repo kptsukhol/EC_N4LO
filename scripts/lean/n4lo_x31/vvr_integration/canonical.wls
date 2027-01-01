@@ -1,0 +1,28 @@
+If[$VersionNumber<15,Quit[1]];
+SetAttributes[check,HoldFirst];check[cond_]:=If[!TrueQ[cond],Print["Failed: ",HoldForm[cond]]; Quit[1]];
+f=Environment["FAMILY"]; read[ext_]:=Get["anc/1to3/"<>f<>"."<>ext];
+t=read["t"]; n=Length[t]; ident=IdentityMatrix[n];
+Print["basis ",n];
+(* Interpolate only the six constant matrices. Verify both differential equations symbolically. *)
+lhs={read["my"].t-D[t,y],read["mz"].t-D[t,z]};
+s={{1/(y+z-1),1/y,0,1/(y+z),1/(y-1),0},{1/(y+z-1),0,1/z,1/(y+z),0,1/(z-1)}};
+points=Table[{y->1/(i+2),z->1/(2i+5),eps->1/13},{i,4}];
+a=Join@@(s/.points);
+b=Join@@Table[With[{ti=Inverse[t/.pt]},(Flatten[ti.#]&/@((lhs/eps)/.pt))],{pt,points}];
+m=Partition[#,n]&/@LinearSolve[a,b];
+Do[check[Union[Flatten[Map[Together,lhs[[j]]-eps t.(s[[j]].m),{2}]]]==={0}],{j,2}];
+Print["matrix reconstructed ",SessionTime[]];
+Put[m,f<>".m"];
+dat=read["d4"]/.Hlog[__]->0/.ep->eps;
+Print["loaded ",SessionTime[]];
+pt={y->1/5,z->1/3};
+ti=Map[Together,Inverse[t/.pt],{2}];
+cn=Expand[ti.(dat/.pt)];
+check[AllTrue[Together/@Flatten[(#[[3]]&)/@(t.cn-dat)],#===0&]];
+Print["series ",SessionTime[]];
+Print[Map[{#[[4]],#[[5]]}&,cn]];
+cn=Map[Function[v,Map[Together,v]],cn];
+Print["simplified ",SessionTime[]];
+check[FreeQ[cn,y|z]];
+Print[Take[cn,1]];
+Put[cn,f<>".c"];

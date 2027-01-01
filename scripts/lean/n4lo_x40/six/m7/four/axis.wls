@@ -1,0 +1,23 @@
+Get["axis-prefix.wls"];
+jobs=Import["axis-input.json","RawJSON"];
+raw=Import["source.json","RawJSON"];
+swap[v_Integer,bit_Integer]:=If[OddQ[v]==(BitAnd[v,bit]!=0),v,BitXor[v,BitOr[1,bit]]];
+back[p_,Q_,bit_]:=Module[{ext,cov,res},
+ If[bit==1,Return[p]];
+ ext=Select[{2,4,8,16,32},BitAnd[#,Q]==0&];
+ check[Length[ext]==3,ext];
+ cov[i_,j_]:=(s[Q,i]s[Q,j]-2m[Q]s[i,j])/4;
+ res=angular[p/.s[1,i_]:>s[Q,i]/2+t[i],ext,d-1,cov];
+ Factor[res/.{m[i_]:>m[swap[i,bit]],s[i_,j_]:>s[swap[i,bit],swap[j,bit]]}]];
+run[key_]:=Module[{idx,route,pole,Q,bit,p,res},
+ {idx,route,pole,Q,bit}=jobs[key];
+ p=one[route,pole,raw[key],Q,bit];
+ res=back[p,Q,bit];
+ check[FreeQ[res,_t|_zq|Indeterminate|ComplexInfinity],res];
+ ToString[res,InputForm]];
+nested=Import["nested.json","RawJSON"];
+values=AssociationMap[run,Keys[jobs]];
+shared=Intersection[Keys[values],Keys[nested]];
+check[Length[shared]==3,shared];
+Do[check[Factor[ToExpression[values[key]]-ToExpression[nested[key]]]===0,key],{key,shared}];
+Export["axis.json",KeyDrop[values,shared],"RawJSON"];

@@ -1,0 +1,10 @@
+files={"PA","NA","NB","PE"};
+values=Get[#<>".value"]&/@files;
+If[!AllTrue[values,Function[p,Length[p]==2&&Length[Last[p]]==2-First[p]&&First[p]>=-6]],Quit[1]];
+raw=PadLeft[Last[#],8]&/@values;
+AppendTo[raw,Total[raw]];
+Get[DirectoryName[$InputFileName]<>"/../vvstar/constants.wl"];
+Print[Last[red]]; Print[Last[nr]];
+names=Append[files,"VVR"];
+Put[AssociationThread[names,red],"series.wl"];
+Put[AssociationThread[names,nr],"numeric.wl"];

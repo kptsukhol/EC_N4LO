@@ -1,0 +1,2917 @@
+{
+ "algebra": {
+  "dF4_dA4_per_NF": [
+   "((-1 + n)*(1 + n)*(6 + n^2))/48",
+   "((-2 + n)*(-1 + n)*(22 - 7*n + n^2))/48"
+  ],
+  "dF4_dF4_per_NF": [
+   "((-1 + n)*(1 + n)*(18 - 6*n^2 + n^4))/(96*n^3)",
+   "((-1 + n)*(4 - n + n^2))/48"
+  ],
+  "ranks": [
+   4,
+   4,
+   5
+  ],
+  "relations": 155,
+  "universal_rank": 105,
+  "words": {
+   "aabbccdd": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "aabbcdcd": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "aabbcddc": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "aabcbcdd": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "aabcbdcd": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "aabcbddc": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "aabccbdd": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "aabccdbd": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "aabccddb": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "aabcdbcd": [
+    "1",
+    "-3/2",
+    "1/2",
+    "0",
+    "0"
+   ],
+   "aabcdbdc": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "aabcdcbd": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "aabcdcdb": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "aabcddbc": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "aabcddcb": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "ababccdd": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "ababcdcd": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "ababcddc": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abacbcdd": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abacbdcd": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ],
+   "abacbddc": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abaccbdd": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abaccdbd": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abaccddb": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abacdbcd": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ],
+   "abacdbdc": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ],
+   "abacdcbd": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ],
+   "abacdcdb": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abacddbc": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abacddcb": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abbaccdd": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "abbacdcd": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abbacddc": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "abbcacdd": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abbcadcd": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abbcaddc": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abbccadd": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "abbccdad": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abbccdda": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "abbcdacd": [
+    "1",
+    "-3/2",
+    "1/2",
+    "0",
+    "0"
+   ],
+   "abbcdadc": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abbcdcad": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abbcdcda": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abbcddac": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abbcddca": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "abcabcdd": [
+    "1",
+    "-3/2",
+    "1/2",
+    "0",
+    "0"
+   ],
+   "abcabdcd": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ],
+   "abcabddc": [
+    "1",
+    "-3/2",
+    "1/2",
+    "0",
+    "0"
+   ],
+   "abcacbdd": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abcacdbd": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ],
+   "abcacddb": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abcadbcd": [
+    "1",
+    "-5/2",
+    "2",
+    "-13/24",
+    "1"
+   ],
+   "abcadbdc": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ],
+   "abcadcbd": [
+    "1",
+    "-2",
+    "3/2",
+    "-5/12",
+    "1"
+   ],
+   "abcadcdb": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ],
+   "abcaddbc": [
+    "1",
+    "-3/2",
+    "1/2",
+    "0",
+    "0"
+   ],
+   "abcaddcb": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abcbacdd": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abcbadcd": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ],
+   "abcbaddc": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abcbcadd": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abcbcdad": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abcbcdda": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abcbdacd": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ],
+   "abcbdadc": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ],
+   "abcbdcad": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ],
+   "abcbdcda": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abcbddac": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abcbddca": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abccabdd": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abccadbd": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abccaddb": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abccbadd": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "abccbdad": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abccbdda": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "abccdabd": [
+    "1",
+    "-3/2",
+    "1/2",
+    "0",
+    "0"
+   ],
+   "abccdadb": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abccdbad": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abccdbda": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abccddab": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abccddba": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "abcdabcd": [
+    "1",
+    "-3",
+    "11/4",
+    "-19/24",
+    "1"
+   ],
+   "abcdabdc": [
+    "1",
+    "-5/2",
+    "2",
+    "-13/24",
+    "1"
+   ],
+   "abcdacbd": [
+    "1",
+    "-5/2",
+    "2",
+    "-13/24",
+    "1"
+   ],
+   "abcdacdb": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ],
+   "abcdadbc": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ],
+   "abcdadcb": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ],
+   "abcdbacd": [
+    "1",
+    "-5/2",
+    "2",
+    "-13/24",
+    "1"
+   ],
+   "abcdbadc": [
+    "1",
+    "-2",
+    "3/2",
+    "-5/12",
+    "1"
+   ],
+   "abcdbcad": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ],
+   "abcdbcda": [
+    "1",
+    "-3/2",
+    "1/2",
+    "0",
+    "0"
+   ],
+   "abcdbdac": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ],
+   "abcdbdca": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abcdcabd": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ],
+   "abcdcadb": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ],
+   "abcdcbad": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ],
+   "abcdcbda": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abcdcdab": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abcdcdba": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abcddabc": [
+    "1",
+    "-3/2",
+    "1/2",
+    "0",
+    "0"
+   ],
+   "abcddacb": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abcddbac": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "abcddbca": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abcddcab": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "abcddcba": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  }
+ },
+ "basis": [
+  "CF^4",
+  "CF^3 CA",
+  "CF^2 CA^2",
+  "CF CA^3",
+  "dF4.dA4/NF"
+ ],
+ "by_rank": {
+  "0": {
+   "mixed_group_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "nonzero_marks": [
+    5478,
+    4554,
+    2970,
+    1188,
+    308
+   ],
+   "nonzero_reps": [
+    1431,
+    1178,
+    766,
+    306,
+    84
+   ]
+  },
+  "1": {
+   "mixed_group_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ],
+   "nonzero_marks": [
+    2200,
+    1144,
+    352,
+    0,
+    0
+   ],
+   "nonzero_reps": [
+    550,
+    286,
+    88,
+    0,
+    0
+   ]
+  },
+  "2": {
+   "mixed_group_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229
+   ],
+   "nonzero_marks": [
+    2904,
+    2310,
+    396,
+    0,
+    0
+   ],
+   "nonzero_reps": [
+    747,
+    592,
+    100,
+    0,
+    0
+   ]
+  },
+  "3": {
+   "mixed_group_ids": [],
+   "nonzero_marks": [
+    4752,
+    4576,
+    3520,
+    0,
+    0
+   ],
+   "nonzero_reps": [
+    1196,
+    1152,
+    888,
+    0,
+    0
+   ]
+  },
+  "4": {
+   "mixed_group_ids": [],
+   "nonzero_marks": [
+    5456,
+    5434,
+    5236,
+    4158,
+    1078
+   ],
+   "nonzero_reps": [
+    1415,
+    1408,
+    1354,
+    1081,
+    288
+   ]
+  }
+ },
+ "four": {
+  "F4_J2_P020": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J2_P023": {
+   "base": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ]
+  },
+  "F4_J2_P024": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J2_P026": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J2_P035": {
+   "base": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ]
+  },
+  "F4_J2_P038": {
+   "base": [
+    "1",
+    "-5/2",
+    "2",
+    "-13/24",
+    "1"
+   ],
+   "correction_input": "chord_F4_J2_P038.in",
+   "delta": [
+    "0",
+    "-1/2",
+    "3/4",
+    "-1/4",
+    "0"
+   ]
+  },
+  "F4_J2_P039": {
+   "base": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ]
+  },
+  "F4_J2_P040": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J2_P041": {
+   "base": [
+    "1",
+    "-2",
+    "3/2",
+    "-5/12",
+    "1"
+   ]
+  },
+  "F4_J2_P044": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J2_P050": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J2_P054": {
+   "base": [
+    "1",
+    "-5/2",
+    "2",
+    "-13/24",
+    "1"
+   ]
+  },
+  "F4_J2_P057": {
+   "base": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ]
+  },
+  "F4_J2_P059": {
+   "base": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ]
+  },
+  "F4_J2_P060": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J3_P020": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J3_P023": {
+   "base": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ]
+  },
+  "F4_J3_P024": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J3_P035": {
+   "base": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ]
+  },
+  "F4_J3_P038": {
+   "base": [
+    "1",
+    "-5/2",
+    "2",
+    "-13/24",
+    "1"
+   ]
+  },
+  "F4_J3_P039": {
+   "base": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ]
+  },
+  "F4_J3_P040": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J3_P041": {
+   "base": [
+    "1",
+    "-2",
+    "3/2",
+    "-5/12",
+    "1"
+   ]
+  },
+  "F4_J3_P047": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J3_P050": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J3_P053": {
+   "base": [
+    "1",
+    "-5/2",
+    "2",
+    "-13/24",
+    "1"
+   ],
+   "correction_input": "chord_F4_J3_P053.in",
+   "delta": [
+    "0",
+    "-1/2",
+    "3/4",
+    "-1/4",
+    "0"
+   ]
+  },
+  "F4_J3_P062": {
+   "base": [
+    "1",
+    "-3/2",
+    "1/2",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J3_P063": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J3_P065": {
+   "base": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ]
+  },
+  "F4_J3_P066": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J3_P069": {
+   "base": [
+    "1",
+    "-2",
+    "3/2",
+    "-5/12",
+    "1"
+   ]
+  },
+  "F4_J3_P077": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J3_P079": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J3_P080": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J4_P020": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J4_P023": {
+   "base": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ]
+  },
+  "F4_J4_P024": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J4_P038": {
+   "base": [
+    "1",
+    "-5/2",
+    "2",
+    "-13/24",
+    "1"
+   ],
+   "correction_input": "chord_F4_J4_P038.in",
+   "delta": [
+    "0",
+    "-1/2",
+    "3/4",
+    "-1/4",
+    "0"
+   ]
+  },
+  "F4_J4_P040": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J4_P044": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J4_P050": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J4_P055": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J4_P059": {
+   "base": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ]
+  },
+  "F4_J4_P070": {
+   "base": [
+    "1",
+    "-3/2",
+    "1/2",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J4_P073": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J4_P074": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J4_P079": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J4_P082": {
+   "base": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J4_P085": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J4_P086": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J4_P100": {
+   "base": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J5_P020": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J5_P025": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J5_P029": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J5_P053": {
+   "base": [
+    "1",
+    "-5/2",
+    "2",
+    "-13/24",
+    "1"
+   ],
+   "correction_input": "chord_F4_J5_P053.in",
+   "delta": [
+    "0",
+    "-1/2",
+    "3/4",
+    "-1/4",
+    "0"
+   ]
+  },
+  "F4_J5_P056": {
+   "base": [
+    "1",
+    "-5/2",
+    "2",
+    "-13/24",
+    "1"
+   ]
+  },
+  "F4_J5_P069": {
+   "base": [
+    "1",
+    "-2",
+    "3/2",
+    "-5/12",
+    "1"
+   ]
+  },
+  "F4_J5_P074": {
+   "base": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  "F4_J5_P075": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J5_P089": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J5_P090": {
+   "base": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J5_P102": {
+   "base": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  "F4_J5_P105": {
+   "base": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  }
+ },
+ "four_counts": {
+  "mixed_families": [
+   0,
+   4,
+   4,
+   4,
+   0
+  ],
+  "nonzero_families": [
+   63,
+   62,
+   58,
+   44,
+   11
+  ]
+ },
+ "hist": [
+  {
+   "parents": 126,
+   "weights": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "parents": 252,
+   "weights": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "parents": 252,
+   "weights": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "parents": 108,
+   "weights": [
+    "1",
+    "-3/2",
+    "3/4",
+    "-1/8",
+    "0"
+   ]
+  },
+  {
+   "parents": 72,
+   "weights": [
+    "1",
+    "-3/2",
+    "1/2",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "parents": 18,
+   "weights": [
+    "1",
+    "-2",
+    "3/2",
+    "-5/12",
+    "1"
+   ]
+  },
+  {
+   "parents": 72,
+   "weights": [
+    "1",
+    "-2",
+    "5/4",
+    "-1/4",
+    "0"
+   ]
+  },
+  {
+   "parents": 36,
+   "weights": [
+    "1",
+    "-5/2",
+    "2",
+    "-13/24",
+    "1"
+   ]
+  },
+  {
+   "parents": 9,
+   "weights": [
+    "1",
+    "-3",
+    "11/4",
+    "-19/24",
+    "1"
+   ]
+  }
+ ],
+ "inputs": {
+  "census/feynman.json": "785cf6eb3b55d0d0e37d33ca0920e470dc383717beaa9ccf8750ab27da99b783",
+  "census/registry.json": "0188ae148fad2acf5249502b93b79370fd3f34ab724e014fc86ab5c5e2b95296",
+  "dressed/skeleton.json": "2d60efd412e6712be7faeff41839f81ae630002f58a27861f18c2851b3302945",
+  "dressed3/00.json": "17822a4865e147dfcf1229de109a5d3f118e5d22abb788bbdab8aa2f7ddd5337",
+  "dressed3/04.json": "64c94926d6a05551082a80ee58e81f90c50bf1f37efedbd3573666d01a98f4bd",
+  "dressed3/fold11.json": "2a83ad153afd386450613302e273a69461de39a1716897e30cff764dac89a868",
+  "dressed3/fold3.json": "874eb9a33f3176f3509205d5f4e828a3d08349dbc67d63ec032958775bb6be3f",
+  "dressed3/fold4.json": "474ab8aff6628e1b0ba96f809d5793564399feb4a2e40f8ec89830de562a495b",
+  "dressed3/fold44.json": "506b29145fa835e83f99364c1ffb7de944ef2150506e15d5fed5e93fbd686345",
+  "dressed3/fold5.json": "8df5b37cd4b6b97581f7288e54b9894084890e86e44ea4c892954bcb6876d4d7",
+  "dressed3/fold7.json": "a3061bafbccc4ce0f5a0faf4aece899ac531b06cc18f54053099f0eed5445d74",
+  "dressed3/fold829.json": "ecd4500760756e17204ae1db27fb8f38ebb7644953fa91064145f0fa2ac0c015",
+  "dressed3/foldR.json": "7cd28c99caac5eba47b38690cb2cd9c98e760458a5c6224f6fd365ba5d8b3542",
+  "dressed3/foldS.json": "0196310662f87003bac6d980c2cbe0da34e9fb781fde9ff7842a94c80b44b632",
+  "dressed3/foldT.json": "2783a613eb2b432284b93ed71674141179b983744113c0a2fc0cd2753914982e",
+  "dressed3/foldW.json": "00ae55fb3235e66a56dbc9e7ae3d6b4cd60a20812ba2f6b49b409d95d73ecb3b",
+  "dressed3/foldX.json": "d01e42b268c3648219c86199af6b5ddc66e459e464aca8877dac895475304dc9",
+  "dressed3/foldY.json": "a063a3a3f2fb52af4d2aeb5aa28f3fcaf1eb2b46094c3bded62792773090dc85",
+  "dressed3/foldZ.json": "f1cfa9041fadd787ca6a5047cd1f8c9259d9cd059bc6d58cc5f4b7f71b6a77c6",
+  "dressed3/subset.json": "03de15d77977647b12309803a2f4ecefe84c0a4fc210f08edb79de9212d7d269",
+  "families/registry.json": "a21bafe7fb3d7bbabf97edd5f32913a04aa9de95bab50b716ce4c52b0322690a",
+  "reuse/chord.json": "d2dde81e3bae55316ddc9757077ffce5f00076610923b58d3c2395a808e14e3b"
+ },
+ "parent_word": {
+  "F4_J1_P001": "aabbccdd",
+  "F4_J1_P002": "aabbcdcd",
+  "F4_J1_P003": "aabbcddc",
+  "F4_J1_P004": "aabcbcdd",
+  "F4_J1_P005": "aabcbdcd",
+  "F4_J1_P006": "aabcbddc",
+  "F4_J1_P007": "aabccbdd",
+  "F4_J1_P008": "aabcdbcd",
+  "F4_J1_P009": "aabcdbdc",
+  "F4_J1_P010": "aabccdbd",
+  "F4_J1_P011": "aabcdcbd",
+  "F4_J1_P012": "aabcddbc",
+  "F4_J1_P013": "aabccddb",
+  "F4_J1_P014": "aabcdcdb",
+  "F4_J1_P015": "aabcddcb",
+  "F4_J1_P016": "ababccdd",
+  "F4_J1_P017": "ababcdcd",
+  "F4_J1_P018": "ababcddc",
+  "F4_J1_P019": "abacbcdd",
+  "F4_J1_P020": "abacbdcd",
+  "F4_J1_P021": "abacbddc",
+  "F4_J1_P022": "abaccbdd",
+  "F4_J1_P023": "abacdbcd",
+  "F4_J1_P024": "abacdbdc",
+  "F4_J1_P025": "abaccdbd",
+  "F4_J1_P026": "abacdcbd",
+  "F4_J1_P027": "abacddbc",
+  "F4_J1_P028": "abaccddb",
+  "F4_J1_P029": "abacdcdb",
+  "F4_J1_P030": "abacddcb",
+  "F4_J1_P031": "abbaccdd",
+  "F4_J1_P032": "abbacdcd",
+  "F4_J1_P033": "abbacddc",
+  "F4_J1_P034": "abcabcdd",
+  "F4_J1_P035": "abcabdcd",
+  "F4_J1_P036": "abcabddc",
+  "F4_J1_P037": "abcacbdd",
+  "F4_J1_P038": "abcadbcd",
+  "F4_J1_P039": "abcadbdc",
+  "F4_J1_P040": "abcacdbd",
+  "F4_J1_P041": "abcadcbd",
+  "F4_J1_P042": "abcaddbc",
+  "F4_J1_P043": "abcacddb",
+  "F4_J1_P044": "abcadcdb",
+  "F4_J1_P045": "abcaddcb",
+  "F4_J1_P046": "abbcacdd",
+  "F4_J1_P047": "abbcadcd",
+  "F4_J1_P048": "abbcaddc",
+  "F4_J1_P049": "abcbacdd",
+  "F4_J1_P050": "abcbadcd",
+  "F4_J1_P051": "abcbaddc",
+  "F4_J1_P052": "abccabdd",
+  "F4_J1_P053": "abcdabcd",
+  "F4_J1_P054": "abcdabdc",
+  "F4_J1_P055": "abccadbd",
+  "F4_J1_P056": "abcdacbd",
+  "F4_J1_P057": "abcdadbc",
+  "F4_J1_P058": "abccaddb",
+  "F4_J1_P059": "abcdacdb",
+  "F4_J1_P060": "abcdadcb",
+  "F4_J1_P061": "abbccadd",
+  "F4_J1_P062": "abbcdacd",
+  "F4_J1_P063": "abbcdadc",
+  "F4_J1_P064": "abcbcadd",
+  "F4_J1_P065": "abcbdacd",
+  "F4_J1_P066": "abcbdadc",
+  "F4_J1_P067": "abccbadd",
+  "F4_J1_P068": "abcdbacd",
+  "F4_J1_P069": "abcdbadc",
+  "F4_J1_P070": "abccdabd",
+  "F4_J1_P071": "abcdcabd",
+  "F4_J1_P072": "abcddabc",
+  "F4_J1_P073": "abccdadb",
+  "F4_J1_P074": "abcdcadb",
+  "F4_J1_P075": "abcddacb",
+  "F4_J1_P076": "abbccdad",
+  "F4_J1_P077": "abbcdcad",
+  "F4_J1_P078": "abbcddac",
+  "F4_J1_P079": "abcbcdad",
+  "F4_J1_P080": "abcbdcad",
+  "F4_J1_P081": "abcbddac",
+  "F4_J1_P082": "abccbdad",
+  "F4_J1_P083": "abcdbcad",
+  "F4_J1_P084": "abcdbdac",
+  "F4_J1_P085": "abccdbad",
+  "F4_J1_P086": "abcdcbad",
+  "F4_J1_P087": "abcddbac",
+  "F4_J1_P088": "abccddab",
+  "F4_J1_P089": "abcdcdab",
+  "F4_J1_P090": "abcddcab",
+  "F4_J1_P091": "abbccdda",
+  "F4_J1_P092": "abbcdcda",
+  "F4_J1_P093": "abbcddca",
+  "F4_J1_P094": "abcbcdda",
+  "F4_J1_P095": "abcbdcda",
+  "F4_J1_P096": "abcbddca",
+  "F4_J1_P097": "abccbdda",
+  "F4_J1_P098": "abcdbcda",
+  "F4_J1_P099": "abcdbdca",
+  "F4_J1_P100": "abccdbda",
+  "F4_J1_P101": "abcdcbda",
+  "F4_J1_P102": "abcddbca",
+  "F4_J1_P103": "abccddba",
+  "F4_J1_P104": "abcdcdba",
+  "F4_J1_P105": "abcddcba",
+  "F4_J2_P001": "aabbccdd",
+  "F4_J2_P002": "aabbcdcd",
+  "F4_J2_P003": "aabbcddc",
+  "F4_J2_P004": "aabcbcdd",
+  "F4_J2_P005": "aabcbdcd",
+  "F4_J2_P006": "aabcbddc",
+  "F4_J2_P007": "aabccbdd",
+  "F4_J2_P008": "aabcdbcd",
+  "F4_J2_P009": "aabcdbdc",
+  "F4_J2_P010": "aabccdbd",
+  "F4_J2_P011": "aabcdcbd",
+  "F4_J2_P012": "aabcddbc",
+  "F4_J2_P013": "aabccddb",
+  "F4_J2_P014": "aabcdcdb",
+  "F4_J2_P015": "aabcddcb",
+  "F4_J2_P016": "ababccdd",
+  "F4_J2_P017": "ababcdcd",
+  "F4_J2_P018": "ababcddc",
+  "F4_J2_P019": "abacbcdd",
+  "F4_J2_P020": "abacbdcd",
+  "F4_J2_P021": "abacbddc",
+  "F4_J2_P022": "abaccbdd",
+  "F4_J2_P023": "abacdbcd",
+  "F4_J2_P024": "abacdbdc",
+  "F4_J2_P025": "abaccdbd",
+  "F4_J2_P026": "abacdcbd",
+  "F4_J2_P027": "abacddbc",
+  "F4_J2_P028": "abaccddb",
+  "F4_J2_P029": "abacdcdb",
+  "F4_J2_P030": "abacddcb",
+  "F4_J2_P031": "abbaccdd",
+  "F4_J2_P032": "abbacdcd",
+  "F4_J2_P033": "abbacddc",
+  "F4_J2_P034": "abcabcdd",
+  "F4_J2_P035": "abcabdcd",
+  "F4_J2_P036": "abcabddc",
+  "F4_J2_P037": "abcacbdd",
+  "F4_J2_P038": "abcadbcd",
+  "F4_J2_P039": "abcadbdc",
+  "F4_J2_P040": "abcacdbd",
+  "F4_J2_P041": "abcadcbd",
+  "F4_J2_P042": "abcaddbc",
+  "F4_J2_P043": "abcacddb",
+  "F4_J2_P044": "abcadcdb",
+  "F4_J2_P045": "abcaddcb",
+  "F4_J2_P046": "abbcacdd",
+  "F4_J2_P047": "abbcadcd",
+  "F4_J2_P048": "abbcaddc",
+  "F4_J2_P049": "abcbacdd",
+  "F4_J2_P050": "abcbadcd",
+  "F4_J2_P051": "abcbaddc",
+  "F4_J2_P052": "abccabdd",
+  "F4_J2_P053": "abcdabcd",
+  "F4_J2_P054": "abcdabdc",
+  "F4_J2_P055": "abccadbd",
+  "F4_J2_P056": "abcdacbd",
+  "F4_J2_P057": "abcdadbc",
+  "F4_J2_P058": "abccaddb",
+  "F4_J2_P059": "abcdacdb",
+  "F4_J2_P060": "abcdadcb",
+  "F4_J2_P061": "abbccadd",
+  "F4_J2_P062": "abbcdacd",
+  "F4_J2_P063": "abbcdadc",
+  "F4_J2_P064": "abcbcadd",
+  "F4_J2_P065": "abcbdacd",
+  "F4_J2_P066": "abcbdadc",
+  "F4_J2_P067": "abccbadd",
+  "F4_J2_P068": "abcdbacd",
+  "F4_J2_P069": "abcdbadc",
+  "F4_J2_P070": "abccdabd",
+  "F4_J2_P071": "abcdcabd",
+  "F4_J2_P072": "abcddabc",
+  "F4_J2_P073": "abccdadb",
+  "F4_J2_P074": "abcdcadb",
+  "F4_J2_P075": "abcddacb",
+  "F4_J2_P076": "abbccdad",
+  "F4_J2_P077": "abbcdcad",
+  "F4_J2_P078": "abbcddac",
+  "F4_J2_P079": "abcbcdad",
+  "F4_J2_P080": "abcbdcad",
+  "F4_J2_P081": "abcbddac",
+  "F4_J2_P082": "abccbdad",
+  "F4_J2_P083": "abcdbcad",
+  "F4_J2_P084": "abcdbdac",
+  "F4_J2_P085": "abccdbad",
+  "F4_J2_P086": "abcdcbad",
+  "F4_J2_P087": "abcddbac",
+  "F4_J2_P088": "abccddab",
+  "F4_J2_P089": "abcdcdab",
+  "F4_J2_P090": "abcddcab",
+  "F4_J2_P091": "abbccdda",
+  "F4_J2_P092": "abbcdcda",
+  "F4_J2_P093": "abbcddca",
+  "F4_J2_P094": "abcbcdda",
+  "F4_J2_P095": "abcbdcda",
+  "F4_J2_P096": "abcbddca",
+  "F4_J2_P097": "abccbdda",
+  "F4_J2_P098": "abcdbcda",
+  "F4_J2_P099": "abcdbdca",
+  "F4_J2_P100": "abccdbda",
+  "F4_J2_P101": "abcdcbda",
+  "F4_J2_P102": "abcddbca",
+  "F4_J2_P103": "abccddba",
+  "F4_J2_P104": "abcdcdba",
+  "F4_J2_P105": "abcddcba",
+  "F4_J3_P001": "aabbccdd",
+  "F4_J3_P002": "aabbcdcd",
+  "F4_J3_P003": "aabbcddc",
+  "F4_J3_P004": "aabcbcdd",
+  "F4_J3_P005": "aabcbdcd",
+  "F4_J3_P006": "aabcbddc",
+  "F4_J3_P007": "aabccbdd",
+  "F4_J3_P008": "aabcdbcd",
+  "F4_J3_P009": "aabcdbdc",
+  "F4_J3_P010": "aabccdbd",
+  "F4_J3_P011": "aabcdcbd",
+  "F4_J3_P012": "aabcddbc",
+  "F4_J3_P013": "aabccddb",
+  "F4_J3_P014": "aabcdcdb",
+  "F4_J3_P015": "aabcddcb",
+  "F4_J3_P016": "ababccdd",
+  "F4_J3_P017": "ababcdcd",
+  "F4_J3_P018": "ababcddc",
+  "F4_J3_P019": "abacbcdd",
+  "F4_J3_P020": "abacbdcd",
+  "F4_J3_P021": "abacbddc",
+  "F4_J3_P022": "abaccbdd",
+  "F4_J3_P023": "abacdbcd",
+  "F4_J3_P024": "abacdbdc",
+  "F4_J3_P025": "abaccdbd",
+  "F4_J3_P026": "abacdcbd",
+  "F4_J3_P027": "abacddbc",
+  "F4_J3_P028": "abaccddb",
+  "F4_J3_P029": "abacdcdb",
+  "F4_J3_P030": "abacddcb",
+  "F4_J3_P031": "abbaccdd",
+  "F4_J3_P032": "abbacdcd",
+  "F4_J3_P033": "abbacddc",
+  "F4_J3_P034": "abcabcdd",
+  "F4_J3_P035": "abcabdcd",
+  "F4_J3_P036": "abcabddc",
+  "F4_J3_P037": "abcacbdd",
+  "F4_J3_P038": "abcadbcd",
+  "F4_J3_P039": "abcadbdc",
+  "F4_J3_P040": "abcacdbd",
+  "F4_J3_P041": "abcadcbd",
+  "F4_J3_P042": "abcaddbc",
+  "F4_J3_P043": "abcacddb",
+  "F4_J3_P044": "abcadcdb",
+  "F4_J3_P045": "abcaddcb",
+  "F4_J3_P046": "abbcacdd",
+  "F4_J3_P047": "abbcadcd",
+  "F4_J3_P048": "abbcaddc",
+  "F4_J3_P049": "abcbacdd",
+  "F4_J3_P050": "abcbadcd",
+  "F4_J3_P051": "abcbaddc",
+  "F4_J3_P052": "abccabdd",
+  "F4_J3_P053": "abcdabcd",
+  "F4_J3_P054": "abcdabdc",
+  "F4_J3_P055": "abccadbd",
+  "F4_J3_P056": "abcdacbd",
+  "F4_J3_P057": "abcdadbc",
+  "F4_J3_P058": "abccaddb",
+  "F4_J3_P059": "abcdacdb",
+  "F4_J3_P060": "abcdadcb",
+  "F4_J3_P061": "abbccadd",
+  "F4_J3_P062": "abbcdacd",
+  "F4_J3_P063": "abbcdadc",
+  "F4_J3_P064": "abcbcadd",
+  "F4_J3_P065": "abcbdacd",
+  "F4_J3_P066": "abcbdadc",
+  "F4_J3_P067": "abccbadd",
+  "F4_J3_P068": "abcdbacd",
+  "F4_J3_P069": "abcdbadc",
+  "F4_J3_P070": "abccdabd",
+  "F4_J3_P071": "abcdcabd",
+  "F4_J3_P072": "abcddabc",
+  "F4_J3_P073": "abccdadb",
+  "F4_J3_P074": "abcdcadb",
+  "F4_J3_P075": "abcddacb",
+  "F4_J3_P076": "abbccdad",
+  "F4_J3_P077": "abbcdcad",
+  "F4_J3_P078": "abbcddac",
+  "F4_J3_P079": "abcbcdad",
+  "F4_J3_P080": "abcbdcad",
+  "F4_J3_P081": "abcbddac",
+  "F4_J3_P082": "abccbdad",
+  "F4_J3_P083": "abcdbcad",
+  "F4_J3_P084": "abcdbdac",
+  "F4_J3_P085": "abccdbad",
+  "F4_J3_P086": "abcdcbad",
+  "F4_J3_P087": "abcddbac",
+  "F4_J3_P088": "abccddab",
+  "F4_J3_P089": "abcdcdab",
+  "F4_J3_P090": "abcddcab",
+  "F4_J3_P091": "abbccdda",
+  "F4_J3_P092": "abbcdcda",
+  "F4_J3_P093": "abbcddca",
+  "F4_J3_P094": "abcbcdda",
+  "F4_J3_P095": "abcbdcda",
+  "F4_J3_P096": "abcbddca",
+  "F4_J3_P097": "abccbdda",
+  "F4_J3_P098": "abcdbcda",
+  "F4_J3_P099": "abcdbdca",
+  "F4_J3_P100": "abccdbda",
+  "F4_J3_P101": "abcdcbda",
+  "F4_J3_P102": "abcddbca",
+  "F4_J3_P103": "abccddba",
+  "F4_J3_P104": "abcdcdba",
+  "F4_J3_P105": "abcddcba",
+  "F4_J4_P001": "aabbccdd",
+  "F4_J4_P002": "aabbcdcd",
+  "F4_J4_P003": "aabbcddc",
+  "F4_J4_P004": "aabcbcdd",
+  "F4_J4_P005": "aabcbdcd",
+  "F4_J4_P006": "aabcbddc",
+  "F4_J4_P007": "aabccbdd",
+  "F4_J4_P008": "aabcdbcd",
+  "F4_J4_P009": "aabcdbdc",
+  "F4_J4_P010": "aabccdbd",
+  "F4_J4_P011": "aabcdcbd",
+  "F4_J4_P012": "aabcddbc",
+  "F4_J4_P013": "aabccddb",
+  "F4_J4_P014": "aabcdcdb",
+  "F4_J4_P015": "aabcddcb",
+  "F4_J4_P016": "ababccdd",
+  "F4_J4_P017": "ababcdcd",
+  "F4_J4_P018": "ababcddc",
+  "F4_J4_P019": "abacbcdd",
+  "F4_J4_P020": "abacbdcd",
+  "F4_J4_P021": "abacbddc",
+  "F4_J4_P022": "abaccbdd",
+  "F4_J4_P023": "abacdbcd",
+  "F4_J4_P024": "abacdbdc",
+  "F4_J4_P025": "abaccdbd",
+  "F4_J4_P026": "abacdcbd",
+  "F4_J4_P027": "abacddbc",
+  "F4_J4_P028": "abaccddb",
+  "F4_J4_P029": "abacdcdb",
+  "F4_J4_P030": "abacddcb",
+  "F4_J4_P031": "abbaccdd",
+  "F4_J4_P032": "abbacdcd",
+  "F4_J4_P033": "abbacddc",
+  "F4_J4_P034": "abcabcdd",
+  "F4_J4_P035": "abcabdcd",
+  "F4_J4_P036": "abcabddc",
+  "F4_J4_P037": "abcacbdd",
+  "F4_J4_P038": "abcadbcd",
+  "F4_J4_P039": "abcadbdc",
+  "F4_J4_P040": "abcacdbd",
+  "F4_J4_P041": "abcadcbd",
+  "F4_J4_P042": "abcaddbc",
+  "F4_J4_P043": "abcacddb",
+  "F4_J4_P044": "abcadcdb",
+  "F4_J4_P045": "abcaddcb",
+  "F4_J4_P046": "abbcacdd",
+  "F4_J4_P047": "abbcadcd",
+  "F4_J4_P048": "abbcaddc",
+  "F4_J4_P049": "abcbacdd",
+  "F4_J4_P050": "abcbadcd",
+  "F4_J4_P051": "abcbaddc",
+  "F4_J4_P052": "abccabdd",
+  "F4_J4_P053": "abcdabcd",
+  "F4_J4_P054": "abcdabdc",
+  "F4_J4_P055": "abccadbd",
+  "F4_J4_P056": "abcdacbd",
+  "F4_J4_P057": "abcdadbc",
+  "F4_J4_P058": "abccaddb",
+  "F4_J4_P059": "abcdacdb",
+  "F4_J4_P060": "abcdadcb",
+  "F4_J4_P061": "abbccadd",
+  "F4_J4_P062": "abbcdacd",
+  "F4_J4_P063": "abbcdadc",
+  "F4_J4_P064": "abcbcadd",
+  "F4_J4_P065": "abcbdacd",
+  "F4_J4_P066": "abcbdadc",
+  "F4_J4_P067": "abccbadd",
+  "F4_J4_P068": "abcdbacd",
+  "F4_J4_P069": "abcdbadc",
+  "F4_J4_P070": "abccdabd",
+  "F4_J4_P071": "abcdcabd",
+  "F4_J4_P072": "abcddabc",
+  "F4_J4_P073": "abccdadb",
+  "F4_J4_P074": "abcdcadb",
+  "F4_J4_P075": "abcddacb",
+  "F4_J4_P076": "abbccdad",
+  "F4_J4_P077": "abbcdcad",
+  "F4_J4_P078": "abbcddac",
+  "F4_J4_P079": "abcbcdad",
+  "F4_J4_P080": "abcbdcad",
+  "F4_J4_P081": "abcbddac",
+  "F4_J4_P082": "abccbdad",
+  "F4_J4_P083": "abcdbcad",
+  "F4_J4_P084": "abcdbdac",
+  "F4_J4_P085": "abccdbad",
+  "F4_J4_P086": "abcdcbad",
+  "F4_J4_P087": "abcddbac",
+  "F4_J4_P088": "abccddab",
+  "F4_J4_P089": "abcdcdab",
+  "F4_J4_P090": "abcddcab",
+  "F4_J4_P091": "abbccdda",
+  "F4_J4_P092": "abbcdcda",
+  "F4_J4_P093": "abbcddca",
+  "F4_J4_P094": "abcbcdda",
+  "F4_J4_P095": "abcbdcda",
+  "F4_J4_P096": "abcbddca",
+  "F4_J4_P097": "abccbdda",
+  "F4_J4_P098": "abcdbcda",
+  "F4_J4_P099": "abcdbdca",
+  "F4_J4_P100": "abccdbda",
+  "F4_J4_P101": "abcdcbda",
+  "F4_J4_P102": "abcddbca",
+  "F4_J4_P103": "abccddba",
+  "F4_J4_P104": "abcdcdba",
+  "F4_J4_P105": "abcddcba",
+  "F4_J5_P001": "aabbccdd",
+  "F4_J5_P002": "aabbcdcd",
+  "F4_J5_P003": "aabbcddc",
+  "F4_J5_P004": "aabcbcdd",
+  "F4_J5_P005": "aabcbdcd",
+  "F4_J5_P006": "aabcbddc",
+  "F4_J5_P007": "aabccbdd",
+  "F4_J5_P008": "aabcdbcd",
+  "F4_J5_P009": "aabcdbdc",
+  "F4_J5_P010": "aabccdbd",
+  "F4_J5_P011": "aabcdcbd",
+  "F4_J5_P012": "aabcddbc",
+  "F4_J5_P013": "aabccddb",
+  "F4_J5_P014": "aabcdcdb",
+  "F4_J5_P015": "aabcddcb",
+  "F4_J5_P016": "ababccdd",
+  "F4_J5_P017": "ababcdcd",
+  "F4_J5_P018": "ababcddc",
+  "F4_J5_P019": "abacbcdd",
+  "F4_J5_P020": "abacbdcd",
+  "F4_J5_P021": "abacbddc",
+  "F4_J5_P022": "abaccbdd",
+  "F4_J5_P023": "abacdbcd",
+  "F4_J5_P024": "abacdbdc",
+  "F4_J5_P025": "abaccdbd",
+  "F4_J5_P026": "abacdcbd",
+  "F4_J5_P027": "abacddbc",
+  "F4_J5_P028": "abaccddb",
+  "F4_J5_P029": "abacdcdb",
+  "F4_J5_P030": "abacddcb",
+  "F4_J5_P031": "abbaccdd",
+  "F4_J5_P032": "abbacdcd",
+  "F4_J5_P033": "abbacddc",
+  "F4_J5_P034": "abcabcdd",
+  "F4_J5_P035": "abcabdcd",
+  "F4_J5_P036": "abcabddc",
+  "F4_J5_P037": "abcacbdd",
+  "F4_J5_P038": "abcadbcd",
+  "F4_J5_P039": "abcadbdc",
+  "F4_J5_P040": "abcacdbd",
+  "F4_J5_P041": "abcadcbd",
+  "F4_J5_P042": "abcaddbc",
+  "F4_J5_P043": "abcacddb",
+  "F4_J5_P044": "abcadcdb",
+  "F4_J5_P045": "abcaddcb",
+  "F4_J5_P046": "abbcacdd",
+  "F4_J5_P047": "abbcadcd",
+  "F4_J5_P048": "abbcaddc",
+  "F4_J5_P049": "abcbacdd",
+  "F4_J5_P050": "abcbadcd",
+  "F4_J5_P051": "abcbaddc",
+  "F4_J5_P052": "abccabdd",
+  "F4_J5_P053": "abcdabcd",
+  "F4_J5_P054": "abcdabdc",
+  "F4_J5_P055": "abccadbd",
+  "F4_J5_P056": "abcdacbd",
+  "F4_J5_P057": "abcdadbc",
+  "F4_J5_P058": "abccaddb",
+  "F4_J5_P059": "abcdacdb",
+  "F4_J5_P060": "abcdadcb",
+  "F4_J5_P061": "abbccadd",
+  "F4_J5_P062": "abbcdacd",
+  "F4_J5_P063": "abbcdadc",
+  "F4_J5_P064": "abcbcadd",
+  "F4_J5_P065": "abcbdacd",
+  "F4_J5_P066": "abcbdadc",
+  "F4_J5_P067": "abccbadd",
+  "F4_J5_P068": "abcdbacd",
+  "F4_J5_P069": "abcdbadc",
+  "F4_J5_P070": "abccdabd",
+  "F4_J5_P071": "abcdcabd",
+  "F4_J5_P072": "abcddabc",
+  "F4_J5_P073": "abccdadb",
+  "F4_J5_P074": "abcdcadb",
+  "F4_J5_P075": "abcddacb",
+  "F4_J5_P076": "abbccdad",
+  "F4_J5_P077": "abbcdcad",
+  "F4_J5_P078": "abbcddac",
+  "F4_J5_P079": "abcbcdad",
+  "F4_J5_P080": "abcbdcad",
+  "F4_J5_P081": "abcbddac",
+  "F4_J5_P082": "abccbdad",
+  "F4_J5_P083": "abcdbcad",
+  "F4_J5_P084": "abcdbdac",
+  "F4_J5_P085": "abccdbad",
+  "F4_J5_P086": "abcdcbad",
+  "F4_J5_P087": "abcddbac",
+  "F4_J5_P088": "abccddab",
+  "F4_J5_P089": "abcdcdab",
+  "F4_J5_P090": "abcddcab",
+  "F4_J5_P091": "abbccdda",
+  "F4_J5_P092": "abbcdcda",
+  "F4_J5_P093": "abbcddca",
+  "F4_J5_P094": "abcbcdda",
+  "F4_J5_P095": "abcbdcda",
+  "F4_J5_P096": "abcbddca",
+  "F4_J5_P097": "abccbdda",
+  "F4_J5_P098": "abcdbcda",
+  "F4_J5_P099": "abcdbdca",
+  "F4_J5_P100": "abccdbda",
+  "F4_J5_P101": "abcdcbda",
+  "F4_J5_P102": "abcddbca",
+  "F4_J5_P103": "abccddba",
+  "F4_J5_P104": "abcdcdba",
+  "F4_J5_P105": "abcddcba",
+  "F4_J6_P001": "aabbccdd",
+  "F4_J6_P002": "aabbcdcd",
+  "F4_J6_P003": "aabbcddc",
+  "F4_J6_P004": "aabcbcdd",
+  "F4_J6_P005": "aabcbdcd",
+  "F4_J6_P006": "aabcbddc",
+  "F4_J6_P007": "aabccbdd",
+  "F4_J6_P008": "aabcdbcd",
+  "F4_J6_P009": "aabcdbdc",
+  "F4_J6_P010": "aabccdbd",
+  "F4_J6_P011": "aabcdcbd",
+  "F4_J6_P012": "aabcddbc",
+  "F4_J6_P013": "aabccddb",
+  "F4_J6_P014": "aabcdcdb",
+  "F4_J6_P015": "aabcddcb",
+  "F4_J6_P016": "ababccdd",
+  "F4_J6_P017": "ababcdcd",
+  "F4_J6_P018": "ababcddc",
+  "F4_J6_P019": "abacbcdd",
+  "F4_J6_P020": "abacbdcd",
+  "F4_J6_P021": "abacbddc",
+  "F4_J6_P022": "abaccbdd",
+  "F4_J6_P023": "abacdbcd",
+  "F4_J6_P024": "abacdbdc",
+  "F4_J6_P025": "abaccdbd",
+  "F4_J6_P026": "abacdcbd",
+  "F4_J6_P027": "abacddbc",
+  "F4_J6_P028": "abaccddb",
+  "F4_J6_P029": "abacdcdb",
+  "F4_J6_P030": "abacddcb",
+  "F4_J6_P031": "abbaccdd",
+  "F4_J6_P032": "abbacdcd",
+  "F4_J6_P033": "abbacddc",
+  "F4_J6_P034": "abcabcdd",
+  "F4_J6_P035": "abcabdcd",
+  "F4_J6_P036": "abcabddc",
+  "F4_J6_P037": "abcacbdd",
+  "F4_J6_P038": "abcadbcd",
+  "F4_J6_P039": "abcadbdc",
+  "F4_J6_P040": "abcacdbd",
+  "F4_J6_P041": "abcadcbd",
+  "F4_J6_P042": "abcaddbc",
+  "F4_J6_P043": "abcacddb",
+  "F4_J6_P044": "abcadcdb",
+  "F4_J6_P045": "abcaddcb",
+  "F4_J6_P046": "abbcacdd",
+  "F4_J6_P047": "abbcadcd",
+  "F4_J6_P048": "abbcaddc",
+  "F4_J6_P049": "abcbacdd",
+  "F4_J6_P050": "abcbadcd",
+  "F4_J6_P051": "abcbaddc",
+  "F4_J6_P052": "abccabdd",
+  "F4_J6_P053": "abcdabcd",
+  "F4_J6_P054": "abcdabdc",
+  "F4_J6_P055": "abccadbd",
+  "F4_J6_P056": "abcdacbd",
+  "F4_J6_P057": "abcdadbc",
+  "F4_J6_P058": "abccaddb",
+  "F4_J6_P059": "abcdacdb",
+  "F4_J6_P060": "abcdadcb",
+  "F4_J6_P061": "abbccadd",
+  "F4_J6_P062": "abbcdacd",
+  "F4_J6_P063": "abbcdadc",
+  "F4_J6_P064": "abcbcadd",
+  "F4_J6_P065": "abcbdacd",
+  "F4_J6_P066": "abcbdadc",
+  "F4_J6_P067": "abccbadd",
+  "F4_J6_P068": "abcdbacd",
+  "F4_J6_P069": "abcdbadc",
+  "F4_J6_P070": "abccdabd",
+  "F4_J6_P071": "abcdcabd",
+  "F4_J6_P072": "abcddabc",
+  "F4_J6_P073": "abccdadb",
+  "F4_J6_P074": "abcdcadb",
+  "F4_J6_P075": "abcddacb",
+  "F4_J6_P076": "abbccdad",
+  "F4_J6_P077": "abbcdcad",
+  "F4_J6_P078": "abbcddac",
+  "F4_J6_P079": "abcbcdad",
+  "F4_J6_P080": "abcbdcad",
+  "F4_J6_P081": "abcbddac",
+  "F4_J6_P082": "abccbdad",
+  "F4_J6_P083": "abcdbcad",
+  "F4_J6_P084": "abcdbdac",
+  "F4_J6_P085": "abccdbad",
+  "F4_J6_P086": "abcdcbad",
+  "F4_J6_P087": "abcddbac",
+  "F4_J6_P088": "abccddab",
+  "F4_J6_P089": "abcdcdab",
+  "F4_J6_P090": "abcddcab",
+  "F4_J6_P091": "abbccdda",
+  "F4_J6_P092": "abbcdcda",
+  "F4_J6_P093": "abbcddca",
+  "F4_J6_P094": "abcbcdda",
+  "F4_J6_P095": "abcbdcda",
+  "F4_J6_P096": "abcbddca",
+  "F4_J6_P097": "abccbdda",
+  "F4_J6_P098": "abcdbcda",
+  "F4_J6_P099": "abcdbdca",
+  "F4_J6_P100": "abccdbda",
+  "F4_J6_P101": "abcdcbda",
+  "F4_J6_P102": "abcddbca",
+  "F4_J6_P103": "abccddba",
+  "F4_J6_P104": "abcdcdba",
+  "F4_J6_P105": "abcddcba",
+  "F4_J7_P001": "aabbccdd",
+  "F4_J7_P002": "aabbcdcd",
+  "F4_J7_P003": "aabbcddc",
+  "F4_J7_P004": "aabcbcdd",
+  "F4_J7_P005": "aabcbdcd",
+  "F4_J7_P006": "aabcbddc",
+  "F4_J7_P007": "aabccbdd",
+  "F4_J7_P008": "aabcdbcd",
+  "F4_J7_P009": "aabcdbdc",
+  "F4_J7_P010": "aabccdbd",
+  "F4_J7_P011": "aabcdcbd",
+  "F4_J7_P012": "aabcddbc",
+  "F4_J7_P013": "aabccddb",
+  "F4_J7_P014": "aabcdcdb",
+  "F4_J7_P015": "aabcddcb",
+  "F4_J7_P016": "ababccdd",
+  "F4_J7_P017": "ababcdcd",
+  "F4_J7_P018": "ababcddc",
+  "F4_J7_P019": "abacbcdd",
+  "F4_J7_P020": "abacbdcd",
+  "F4_J7_P021": "abacbddc",
+  "F4_J7_P022": "abaccbdd",
+  "F4_J7_P023": "abacdbcd",
+  "F4_J7_P024": "abacdbdc",
+  "F4_J7_P025": "abaccdbd",
+  "F4_J7_P026": "abacdcbd",
+  "F4_J7_P027": "abacddbc",
+  "F4_J7_P028": "abaccddb",
+  "F4_J7_P029": "abacdcdb",
+  "F4_J7_P030": "abacddcb",
+  "F4_J7_P031": "abbaccdd",
+  "F4_J7_P032": "abbacdcd",
+  "F4_J7_P033": "abbacddc",
+  "F4_J7_P034": "abcabcdd",
+  "F4_J7_P035": "abcabdcd",
+  "F4_J7_P036": "abcabddc",
+  "F4_J7_P037": "abcacbdd",
+  "F4_J7_P038": "abcadbcd",
+  "F4_J7_P039": "abcadbdc",
+  "F4_J7_P040": "abcacdbd",
+  "F4_J7_P041": "abcadcbd",
+  "F4_J7_P042": "abcaddbc",
+  "F4_J7_P043": "abcacddb",
+  "F4_J7_P044": "abcadcdb",
+  "F4_J7_P045": "abcaddcb",
+  "F4_J7_P046": "abbcacdd",
+  "F4_J7_P047": "abbcadcd",
+  "F4_J7_P048": "abbcaddc",
+  "F4_J7_P049": "abcbacdd",
+  "F4_J7_P050": "abcbadcd",
+  "F4_J7_P051": "abcbaddc",
+  "F4_J7_P052": "abccabdd",
+  "F4_J7_P053": "abcdabcd",
+  "F4_J7_P054": "abcdabdc",
+  "F4_J7_P055": "abccadbd",
+  "F4_J7_P056": "abcdacbd",
+  "F4_J7_P057": "abcdadbc",
+  "F4_J7_P058": "abccaddb",
+  "F4_J7_P059": "abcdacdb",
+  "F4_J7_P060": "abcdadcb",
+  "F4_J7_P061": "abbccadd",
+  "F4_J7_P062": "abbcdacd",
+  "F4_J7_P063": "abbcdadc",
+  "F4_J7_P064": "abcbcadd",
+  "F4_J7_P065": "abcbdacd",
+  "F4_J7_P066": "abcbdadc",
+  "F4_J7_P067": "abccbadd",
+  "F4_J7_P068": "abcdbacd",
+  "F4_J7_P069": "abcdbadc",
+  "F4_J7_P070": "abccdabd",
+  "F4_J7_P071": "abcdcabd",
+  "F4_J7_P072": "abcddabc",
+  "F4_J7_P073": "abccdadb",
+  "F4_J7_P074": "abcdcadb",
+  "F4_J7_P075": "abcddacb",
+  "F4_J7_P076": "abbccdad",
+  "F4_J7_P077": "abbcdcad",
+  "F4_J7_P078": "abbcddac",
+  "F4_J7_P079": "abcbcdad",
+  "F4_J7_P080": "abcbdcad",
+  "F4_J7_P081": "abcbddac",
+  "F4_J7_P082": "abccbdad",
+  "F4_J7_P083": "abcdbcad",
+  "F4_J7_P084": "abcdbdac",
+  "F4_J7_P085": "abccdbad",
+  "F4_J7_P086": "abcdcbad",
+  "F4_J7_P087": "abcddbac",
+  "F4_J7_P088": "abccddab",
+  "F4_J7_P089": "abcdcdab",
+  "F4_J7_P090": "abcddcab",
+  "F4_J7_P091": "abbccdda",
+  "F4_J7_P092": "abbcdcda",
+  "F4_J7_P093": "abbcddca",
+  "F4_J7_P094": "abcbcdda",
+  "F4_J7_P095": "abcbdcda",
+  "F4_J7_P096": "abcbddca",
+  "F4_J7_P097": "abccbdda",
+  "F4_J7_P098": "abcdbcda",
+  "F4_J7_P099": "abcdbdca",
+  "F4_J7_P100": "abccdbda",
+  "F4_J7_P101": "abcdcbda",
+  "F4_J7_P102": "abcddbca",
+  "F4_J7_P103": "abccddba",
+  "F4_J7_P104": "abcdcdba",
+  "F4_J7_P105": "abcddcba",
+  "F4_J8_P001": "aabbccdd",
+  "F4_J8_P002": "aabbcdcd",
+  "F4_J8_P003": "aabbcddc",
+  "F4_J8_P004": "aabcbcdd",
+  "F4_J8_P005": "aabcbdcd",
+  "F4_J8_P006": "aabcbddc",
+  "F4_J8_P007": "aabccbdd",
+  "F4_J8_P008": "aabcdbcd",
+  "F4_J8_P009": "aabcdbdc",
+  "F4_J8_P010": "aabccdbd",
+  "F4_J8_P011": "aabcdcbd",
+  "F4_J8_P012": "aabcddbc",
+  "F4_J8_P013": "aabccddb",
+  "F4_J8_P014": "aabcdcdb",
+  "F4_J8_P015": "aabcddcb",
+  "F4_J8_P016": "ababccdd",
+  "F4_J8_P017": "ababcdcd",
+  "F4_J8_P018": "ababcddc",
+  "F4_J8_P019": "abacbcdd",
+  "F4_J8_P020": "abacbdcd",
+  "F4_J8_P021": "abacbddc",
+  "F4_J8_P022": "abaccbdd",
+  "F4_J8_P023": "abacdbcd",
+  "F4_J8_P024": "abacdbdc",
+  "F4_J8_P025": "abaccdbd",
+  "F4_J8_P026": "abacdcbd",
+  "F4_J8_P027": "abacddbc",
+  "F4_J8_P028": "abaccddb",
+  "F4_J8_P029": "abacdcdb",
+  "F4_J8_P030": "abacddcb",
+  "F4_J8_P031": "abbaccdd",
+  "F4_J8_P032": "abbacdcd",
+  "F4_J8_P033": "abbacddc",
+  "F4_J8_P034": "abcabcdd",
+  "F4_J8_P035": "abcabdcd",
+  "F4_J8_P036": "abcabddc",
+  "F4_J8_P037": "abcacbdd",
+  "F4_J8_P038": "abcadbcd",
+  "F4_J8_P039": "abcadbdc",
+  "F4_J8_P040": "abcacdbd",
+  "F4_J8_P041": "abcadcbd",
+  "F4_J8_P042": "abcaddbc",
+  "F4_J8_P043": "abcacddb",
+  "F4_J8_P044": "abcadcdb",
+  "F4_J8_P045": "abcaddcb",
+  "F4_J8_P046": "abbcacdd",
+  "F4_J8_P047": "abbcadcd",
+  "F4_J8_P048": "abbcaddc",
+  "F4_J8_P049": "abcbacdd",
+  "F4_J8_P050": "abcbadcd",
+  "F4_J8_P051": "abcbaddc",
+  "F4_J8_P052": "abccabdd",
+  "F4_J8_P053": "abcdabcd",
+  "F4_J8_P054": "abcdabdc",
+  "F4_J8_P055": "abccadbd",
+  "F4_J8_P056": "abcdacbd",
+  "F4_J8_P057": "abcdadbc",
+  "F4_J8_P058": "abccaddb",
+  "F4_J8_P059": "abcdacdb",
+  "F4_J8_P060": "abcdadcb",
+  "F4_J8_P061": "abbccadd",
+  "F4_J8_P062": "abbcdacd",
+  "F4_J8_P063": "abbcdadc",
+  "F4_J8_P064": "abcbcadd",
+  "F4_J8_P065": "abcbdacd",
+  "F4_J8_P066": "abcbdadc",
+  "F4_J8_P067": "abccbadd",
+  "F4_J8_P068": "abcdbacd",
+  "F4_J8_P069": "abcdbadc",
+  "F4_J8_P070": "abccdabd",
+  "F4_J8_P071": "abcdcabd",
+  "F4_J8_P072": "abcddabc",
+  "F4_J8_P073": "abccdadb",
+  "F4_J8_P074": "abcdcadb",
+  "F4_J8_P075": "abcddacb",
+  "F4_J8_P076": "abbccdad",
+  "F4_J8_P077": "abbcdcad",
+  "F4_J8_P078": "abbcddac",
+  "F4_J8_P079": "abcbcdad",
+  "F4_J8_P080": "abcbdcad",
+  "F4_J8_P081": "abcbddac",
+  "F4_J8_P082": "abccbdad",
+  "F4_J8_P083": "abcdbcad",
+  "F4_J8_P084": "abcdbdac",
+  "F4_J8_P085": "abccdbad",
+  "F4_J8_P086": "abcdcbad",
+  "F4_J8_P087": "abcddbac",
+  "F4_J8_P088": "abccddab",
+  "F4_J8_P089": "abcdcdab",
+  "F4_J8_P090": "abcddcab",
+  "F4_J8_P091": "abbccdda",
+  "F4_J8_P092": "abbcdcda",
+  "F4_J8_P093": "abbcddca",
+  "F4_J8_P094": "abcbcdda",
+  "F4_J8_P095": "abcbdcda",
+  "F4_J8_P096": "abcbddca",
+  "F4_J8_P097": "abccbdda",
+  "F4_J8_P098": "abcdbcda",
+  "F4_J8_P099": "abcdbdca",
+  "F4_J8_P100": "abccdbda",
+  "F4_J8_P101": "abcdcbda",
+  "F4_J8_P102": "abcddbca",
+  "F4_J8_P103": "abccddba",
+  "F4_J8_P104": "abcdcdba",
+  "F4_J8_P105": "abcddcba",
+  "F4_J9_P001": "aabbccdd",
+  "F4_J9_P002": "aabbcdcd",
+  "F4_J9_P003": "aabbcddc",
+  "F4_J9_P004": "aabcbcdd",
+  "F4_J9_P005": "aabcbdcd",
+  "F4_J9_P006": "aabcbddc",
+  "F4_J9_P007": "aabccbdd",
+  "F4_J9_P008": "aabcdbcd",
+  "F4_J9_P009": "aabcdbdc",
+  "F4_J9_P010": "aabccdbd",
+  "F4_J9_P011": "aabcdcbd",
+  "F4_J9_P012": "aabcddbc",
+  "F4_J9_P013": "aabccddb",
+  "F4_J9_P014": "aabcdcdb",
+  "F4_J9_P015": "aabcddcb",
+  "F4_J9_P016": "ababccdd",
+  "F4_J9_P017": "ababcdcd",
+  "F4_J9_P018": "ababcddc",
+  "F4_J9_P019": "abacbcdd",
+  "F4_J9_P020": "abacbdcd",
+  "F4_J9_P021": "abacbddc",
+  "F4_J9_P022": "abaccbdd",
+  "F4_J9_P023": "abacdbcd",
+  "F4_J9_P024": "abacdbdc",
+  "F4_J9_P025": "abaccdbd",
+  "F4_J9_P026": "abacdcbd",
+  "F4_J9_P027": "abacddbc",
+  "F4_J9_P028": "abaccddb",
+  "F4_J9_P029": "abacdcdb",
+  "F4_J9_P030": "abacddcb",
+  "F4_J9_P031": "abbaccdd",
+  "F4_J9_P032": "abbacdcd",
+  "F4_J9_P033": "abbacddc",
+  "F4_J9_P034": "abcabcdd",
+  "F4_J9_P035": "abcabdcd",
+  "F4_J9_P036": "abcabddc",
+  "F4_J9_P037": "abcacbdd",
+  "F4_J9_P038": "abcadbcd",
+  "F4_J9_P039": "abcadbdc",
+  "F4_J9_P040": "abcacdbd",
+  "F4_J9_P041": "abcadcbd",
+  "F4_J9_P042": "abcaddbc",
+  "F4_J9_P043": "abcacddb",
+  "F4_J9_P044": "abcadcdb",
+  "F4_J9_P045": "abcaddcb",
+  "F4_J9_P046": "abbcacdd",
+  "F4_J9_P047": "abbcadcd",
+  "F4_J9_P048": "abbcaddc",
+  "F4_J9_P049": "abcbacdd",
+  "F4_J9_P050": "abcbadcd",
+  "F4_J9_P051": "abcbaddc",
+  "F4_J9_P052": "abccabdd",
+  "F4_J9_P053": "abcdabcd",
+  "F4_J9_P054": "abcdabdc",
+  "F4_J9_P055": "abccadbd",
+  "F4_J9_P056": "abcdacbd",
+  "F4_J9_P057": "abcdadbc",
+  "F4_J9_P058": "abccaddb",
+  "F4_J9_P059": "abcdacdb",
+  "F4_J9_P060": "abcdadcb",
+  "F4_J9_P061": "abbccadd",
+  "F4_J9_P062": "abbcdacd",
+  "F4_J9_P063": "abbcdadc",
+  "F4_J9_P064": "abcbcadd",
+  "F4_J9_P065": "abcbdacd",
+  "F4_J9_P066": "abcbdadc",
+  "F4_J9_P067": "abccbadd",
+  "F4_J9_P068": "abcdbacd",
+  "F4_J9_P069": "abcdbadc",
+  "F4_J9_P070": "abccdabd",
+  "F4_J9_P071": "abcdcabd",
+  "F4_J9_P072": "abcddabc",
+  "F4_J9_P073": "abccdadb",
+  "F4_J9_P074": "abcdcadb",
+  "F4_J9_P075": "abcddacb",
+  "F4_J9_P076": "abbccdad",
+  "F4_J9_P077": "abbcdcad",
+  "F4_J9_P078": "abbcddac",
+  "F4_J9_P079": "abcbcdad",
+  "F4_J9_P080": "abcbdcad",
+  "F4_J9_P081": "abcbddac",
+  "F4_J9_P082": "abccbdad",
+  "F4_J9_P083": "abcdbcad",
+  "F4_J9_P084": "abcdbdac",
+  "F4_J9_P085": "abccdbad",
+  "F4_J9_P086": "abcdcbad",
+  "F4_J9_P087": "abcddbac",
+  "F4_J9_P088": "abccddab",
+  "F4_J9_P089": "abcdcdab",
+  "F4_J9_P090": "abcddcab",
+  "F4_J9_P091": "abbccdda",
+  "F4_J9_P092": "abbcdcda",
+  "F4_J9_P093": "abbcddca",
+  "F4_J9_P094": "abcbcdda",
+  "F4_J9_P095": "abcbdcda",
+  "F4_J9_P096": "abcbddca",
+  "F4_J9_P097": "abccbdda",
+  "F4_J9_P098": "abcdbcda",
+  "F4_J9_P099": "abcdbdca",
+  "F4_J9_P100": "abccdbda",
+  "F4_J9_P101": "abcdcbda",
+  "F4_J9_P102": "abcddbca",
+  "F4_J9_P103": "abccddba",
+  "F4_J9_P104": "abcdcdba",
+  "F4_J9_P105": "abcddcba"
+ },
+ "scope": "Bare nonsinglet four-exchange term. Multiply signed source sums with existing multiplicities by these weights. No other topologies included.",
+ "three": {
+  "00": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "delta": {}
+  },
+  "04": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "delta": {}
+  },
+  "fold11": {
+   "base": [
+    "1",
+    "-3/2",
+    "1/2",
+    "0",
+    "0"
+   ],
+   "delta": {}
+  },
+  "fold3": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "delta": {}
+  },
+  "fold4": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "delta": {
+    "09": [
+     "0",
+     "-1/2",
+     "1/4",
+     "0",
+     "0"
+    ]
+   }
+  },
+  "fold44": {
+   "base": [
+    "1",
+    "-3/2",
+    "1/2",
+    "0",
+    "0"
+   ],
+   "delta": {}
+  },
+  "fold5": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "delta": {}
+  },
+  "fold7": {
+   "base": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "delta": {
+    "54": [
+     "0",
+     "1/2",
+     "0",
+     "0",
+     "0"
+    ],
+    "55": [
+     "0",
+     "1/2",
+     "0",
+     "0",
+     "0"
+    ]
+   }
+  },
+  "fold829": {
+   "base": [
+    "1",
+    "-1/2",
+    "0",
+    "0",
+    "0"
+   ],
+   "delta": {
+    "08": [
+     "0",
+     "-1",
+     "1/2",
+     "0",
+     "0"
+    ]
+   }
+  },
+  "foldR": {
+   "base": [
+    "1",
+    "-3/2",
+    "1/2",
+    "0",
+    "0"
+   ],
+   "delta": {
+    "20": [
+     "0",
+     "1/2",
+     "-1/4",
+     "0",
+     "0"
+    ],
+    "46": [
+     "0",
+     "1/2",
+     "-1/4",
+     "0",
+     "0"
+    ],
+    "51": [
+     "0",
+     "1",
+     "-1/2",
+     "0",
+     "0"
+    ]
+   }
+  },
+  "foldS": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "delta": {
+    "26": [
+     "0",
+     "-1/2",
+     "1/4",
+     "0",
+     "0"
+    ],
+    "50": [
+     "0",
+     "1/2",
+     "-1/4",
+     "0",
+     "0"
+    ]
+   }
+  },
+  "foldT": {
+   "base": [
+    "1",
+    "-3/2",
+    "1/2",
+    "0",
+    "0"
+   ],
+   "delta": {
+    "48": [
+     "0",
+     "1/2",
+     "-1/4",
+     "0",
+     "0"
+    ]
+   }
+  },
+  "foldW": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "delta": {}
+  },
+  "foldX": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "delta": {
+    "10": [
+     "0",
+     "-1/2",
+     "1/4",
+     "0",
+     "0"
+    ],
+    "31": [
+     "0",
+     "1/2",
+     "-1/4",
+     "0",
+     "0"
+    ]
+   }
+  },
+  "foldY": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "delta": {
+    "52": [
+     "0",
+     "1/2",
+     "-1/4",
+     "0",
+     "0"
+    ]
+   }
+  },
+  "foldZ": {
+   "base": [
+    "1",
+    "-1",
+    "1/4",
+    "0",
+    "0"
+   ],
+   "delta": {
+    "25": [
+     "0",
+     "-1/2",
+     "1/4",
+     "0",
+     "0"
+    ],
+    "53": [
+     "0",
+     "1/2",
+     "-1/4",
+     "0",
+     "0"
+    ]
+   }
+  }
+ }
+}

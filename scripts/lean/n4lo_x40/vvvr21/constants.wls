@@ -1,0 +1,14 @@
+dir=DirectoryName[$InputFileName]<>"/../../n4lo_x31/vvstar/";
+SetDirectory[Environment["X31VVR"]];
+files=StringSplit[Environment["FAMILIES"]];
+values=Get[#<>".value"]&/@files;
+start=Min[First/@values];
+If[!And@@(Length[Last[#]]===1-First[#]&/@values),Exit[1]];
+raw=PadLeft[Last[#],1-start]&/@values;
+AppendTo[raw,Total[raw]];
+Get[dir<>"constants.wl"];
+Print[Last[red]]; Print[Last[nr]];
+prefix=If[files==={"V"},"vertex","series"];
+If[files==={"V"},check[Take[Last[red],3]==={0,0,-8}]];
+Put[AssociationThread[Range[start,0],Last[red]],prefix<>".wl"];
+Put[AssociationThread[Range[start,0],Last[nr]],prefix<>".numeric.wl"];

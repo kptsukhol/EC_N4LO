@@ -1,0 +1,42 @@
+{
+  "input_parts": [
+    "c43a9129b3d651f784e23b5aa0c23e6a71327de4bc360c9fbc10ae8299f2ee1c",
+    "e17f874e0d03a1e6d774a9c616929e9751776ce88ceb39750b96804b2657bd41",
+    "162eb76ae519031559f4f8ee4b8d1dae712f74d7463460a5a6bfc02f5225d1ab",
+    "309f360d0f8ad401edfadc4c272130bcbdba6e7f2fc81d59fd61ae17668c4adf"
+  ],
+  "by_masses": {
+    "4": {
+      "nonzero": 10,
+      "empty": 1
+    },
+    "5": {
+      "nonzero": 46,
+      "empty": 8
+    },
+    "6": {
+      "nonzero": 193,
+      "empty": 44
+    },
+    "7": {
+      "nonzero": 736,
+      "empty": 192
+    },
+    "8": {
+      "nonzero": 2130,
+      "empty": 596
+    }
+  },
+  "distinct": 2130,
+  "dependent": 112,
+  "rank": {
+    "-1": 688,
+    "2": 2,
+    "3": 2,
+    "4": 15,
+    "5": 20,
+    "6": 1291
+  },
+  "monomials": 81121,
+  "sha256": "7a7aa85186c7fc476b185a094d449197f40c6907e1272797e9b9f3c65d894676"
+}

@@ -1,0 +1,15 @@
+integralfamilies:
+  - name: "square"
+    loop_momenta: [k1, k2, k3]
+    top_level_sectors: [255]
+    propagators:
+      - [ "k1^2", 0 ]
+      - [ "k2^2", 0 ]
+      - [ "k3^2", 0 ]
+      - [ "(-k1 - k2 - k3 + q)^2", 0 ]
+      - [ "(k1 + k2)^2", 0 ]
+      - [ "(k1 + k3)^2", 0 ]
+      - [ "(-k1 - k3 + q)^2", 0 ]
+      - [ "(-k1 - k2 + q)^2", 0 ]
+      - [ "(k2 + k3)^2", 0 ]
+    cut_propagators: [1, 2, 3, 4]

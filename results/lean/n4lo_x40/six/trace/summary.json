@@ -1,0 +1,38 @@
+{
+  "groups": 3956,
+  "words": 6054,
+  "nonzero": 3115,
+  "fractional_groups": 5,
+  "FORM_direct": 67,
+  "spin": {
+    "checked": 56,
+    "nonzero": 56
+  },
+  "map_hashes": [
+    "74c6442aef105e28041eeabae578154cebe13b3aca578c57fade8ad887e10a4e",
+    "8df566a8e514efc7c49484044f7f370361405b6a192851e99e2451b8c8b9eb48",
+    "7d47dabe4f6fc3a4e877d70676c57885c5779951dbfcece2c9e8124a84c85549"
+  ],
+  "parts": [
+    {
+      "file": "part0.json.gz",
+      "sha256": "c43a9129b3d651f784e23b5aa0c23e6a71327de4bc360c9fbc10ae8299f2ee1c",
+      "bytes": 35449459
+    },
+    {
+      "file": "part1.json.gz",
+      "sha256": "e17f874e0d03a1e6d774a9c616929e9751776ce88ceb39750b96804b2657bd41",
+      "bytes": 35473043
+    },
+    {
+      "file": "part2.json.gz",
+      "sha256": "162eb76ae519031559f4f8ee4b8d1dae712f74d7463460a5a6bfc02f5225d1ab",
+      "bytes": 34550090
+    },
+    {
+      "file": "part3.json.gz",
+      "sha256": "309f360d0f8ad401edfadc4c272130bcbdba6e7f2fc81d59fd61ae17668c4adf",
+      "bytes": 34739038
+    }
+  ]
+}

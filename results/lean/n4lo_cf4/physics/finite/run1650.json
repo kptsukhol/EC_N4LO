@@ -1,0 +1,24 @@
+{
+  "U4": "-186768*zeta(5) - 568488*zeta(3)/5 - 4896*zeta(3)**2/5 + 158393/20 + 1607508*zeta(7)/5",
+  "aE4": "-803754*zeta(7)/5 - 57303/16 + 2448*zeta(3)**2/5 + 297372*zeta(3)/5 + 90072*zeta(5)",
+  "aE4_alpha_over_pi": "-401877*zeta(7)/640 - 57303/4096 + 153*zeta(3)**2/80 + 74343*zeta(3)/320 + 11259*zeta(5)/32",
+  "convention": "a=alpha_s/(4 pi), d=4-2 ep, mu^2=P^2",
+  "forecast": {
+    "1": 650006034,
+    "zeta(3)": 399885142,
+    "zeta(3)**2": 799996700,
+    "zeta(5)": 999810331,
+    "zeta(7)": 600319761
+  },
+  "inputs": [
+    "dc00a9d7df66e49ea95fbb0a0d42ef2d06afe1f52a617d76c5582ca6b60722fb",
+    "3458f67b68028fca6ceb21b1978d6a8ee48a47d2e7a40f7102811e15e4b95dc3"
+  ],
+  "rho4": "-180144*zeta(5) - 594744*zeta(3)/5 - 4896*zeta(3)**2/5 + 57303/8 + 1607508*zeta(7)/5",
+  "scope": "Two-prime finite-sum prediction only. No feedback to reduction or lifting.",
+  "test_prime": 999997099,
+  "trained": [
+    998244353,
+    1000000097
+  ]
+}

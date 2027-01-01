@@ -1,0 +1,41 @@
+{
+  "G": {
+    "tagged": 9216,
+    "nilpotent": 1720,
+    "groups": 1889,
+    "nonzero": 1473,
+    "families": 2267,
+    "sizes": {
+      "7": 89,
+      "8": 335,
+      "9": 595,
+      "10": 689,
+      "11": 559
+    },
+    "terms": 35467364,
+    "sha256": {
+      "routing": "eca02eb545b27e91d1499ed5db064b17c7332c75b14be189f7ee4d1317bd06eb",
+      "projected": "208b889c89299ec7639fb86bfc2e95afb2432c323aaf7d0721e34c7786457cda",
+      "families": "a11fdbaca6f4982ded57396c1609b1c703e58e0921b925638d0b8a1fe6edf6a5"
+    }
+  },
+  "E": {
+    "tagged": 1024,
+    "nilpotent": 295,
+    "groups": 906,
+    "nonzero": 647,
+    "families": 696,
+    "sizes": {
+      "8": 2,
+      "9": 47,
+      "10": 248,
+      "11": 399
+    },
+    "terms": 18591243,
+    "sha256": {
+      "routing": "9f54867eaae2291be84bb2b78c538eb9e9845de4499d91eb755746341ed89856",
+      "projected": "189f936d814f6e6b49f43bff06f141a7ede3870db3bd150ecd203af87669b552",
+      "families": "9ce53d05fe24379cb40b34de9661a119515e83bb5b621844aa6bd20bf9f28b04"
+    }
+  }
+}
