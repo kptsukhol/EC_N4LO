@@ -1,0 +1,92 @@
+# Connected parity-odd three-particle cut with a fermion loop
+
+The file VVR.json contains the bare two-loop times tree VA charge
+dipole in the FFf and FAf channels at a³. Use a = αs/(4π), F = CF,
+A = CA, f = TF nf, μ = Q, d = 4 − 2ε and zₖ = ζ(k). Each coefficient
+is divided by the dimensional VA Born trace. The eight entries of
+each series.wl VVR row span ε⁻⁶ through ε¹. The cut starts at ε⁻⁵.
+Other multiplicities, coupling renormalization and the nonsinglet axial
+renormalization are separate. No inclusive rate division is applied.
+
+## Projection
+
+Use massless outgoing q₁, antiquark₂, g₃ with q = p₁+p₂+p₃ and q² = 1.
+The connected flavor trace selects primary tags with charges (+1,−1).
+Use the signed dipole insertion divided by q·pᵢ on each tag. With
+unit-weight antisymmetrization, put
+
+    Tᵢ^μ = Γ[q,μ,pᵢ]
+         = slash(q) γ^μ slash(pᵢ) − q^μ slash(pᵢ)
+           + (q·pᵢ) γ^μ − pᵢ^μ slash(q).
+
+VA denotes a vector two-loop amplitude times the conjugated axial
+tree. In the trace its right insertion is −Tᵢ. AV uses Tᵢ on the left
+and an ordinary vector on the right. Both two-particle Born projections
+give 4(d−2) at unit scale. The real gluon has spin sum −g. The source
+retains both GJ and JG tree orders, both tags and both placements of Tᵢ.
+An on-shell zero for an energy longitudinal tag need not vanish here.
+
+The standard three-body scalar assembly supplies 1/[(d−2)xᵢ] with
+xᵢ = 2q·pᵢ and twice the real part. The desired Born divisor and dipole
+instead give 1/[2(d−2)xᵢ] per placement with the two placements summed.
+Accordingly each stored color weight is one fourth of the energy
+graph weight in the original integer units of 1/8. One half accounts
+for the Born normalization and one half averages the placements in
+the twice-real-part convention. The dipole sign is in the numerator.
+
+## Coverage and checks
+
+The fermion source in scripts/lean/n4lo_x31/vvr_color/graphs.py supplies
+eight bubble-dressed single-exchange words and the three orders of the
+merging virtual gluons, with a bubble on either leg or the fermion
+triangle. There are 17 graphs and 136 nonzero interference rows. This
+includes all positions of J. External on-shell self energies vanish
+in dimensional regularization. Routes use the basis (p₁,p₂,p₃,k,l),
+positive squared momenta with repetition and the same momentum maps
+for numerator and denominator. The compressed manifest retains every
+ID, original denominator, external and loop map, mapped family, tag
+denominator, stripped color weights and both numerator digests.
+
+* The two-channel FORM traces agree with explicit Minkowski gamma
+  matrices with six-term antisymmetrization and direct Dirac conjugation.
+  The maximum scaled residuals are 1.63 × 10⁻¹³ at d = 4 and 1.20 × 10⁻¹¹
+  at d = 6. The two orientations agree at d = 4 and differ at d = 6.
+  These checks share the graph routings and color factors.
+* The finite-field map test compares all 136 rows before and after
+  mapping. The FFf and FAf reductions require 1,087 and 1,668 targets,
+  respectively. Of 1,946 unique integrals, 1,440 reuse existing rules.
+  Kira reduced the remaining 506 and two additional right-hand sides.
+  Direct substitution reproduces all 55 Kira master coefficients at
+  (d,y,z) = (29/7,5/23,7/23) and (33/8,4/19,9/19) for each color.
+* The master basis change is inverted and checked exactly. The rows
+  contain four PA and two NA entries for FFf and eight PA and two NA
+  entries for FAf. NB and PE vanish. External permutations preserve the
+  phase integral. Interpret the final rows under that integration.
+* The integration uses scripts/lean/n4lo_x31/vvr_color_integration,
+  including the cosine of 2πε. The rational orders after inner
+  reduction are 1 and 2 and canonical boundaries start at −4 and −5
+  for PA and NA. Both require relative order six to reach ε¹.
+  The alternating sums agree with direct numerical evaluation to better
+  than 10⁻⁴³. The VVR totals reduce to z₂, z₃, z₅ and their products.
+* As a normalization check, FFf has leading pole coefficients 16/3
+  and 296/9. They agree with the unresolved product of the NLO real
+  poles (4,6) and the two-loop Ff vertex poles (4/3,56/9) in odd_x22.
+  This comparison follows integration.
+
+## Replay
+
+Run from a writable scratch directory. The scripts expect EC_HOME
+(default ~/EC_N4LO), EC_BASE (default /tmp/x31-vvr) and EC_COLOR
+(default /tmp/x31-vvrcolor). The phase replay uses the stored canonical
+boundaries and relations from EC_COLOR and Wolfram 15. The full replay
+also uses the n4lo_x31 fixed, close1 and basis tables in EC_BASE, the
+fs, fsclose, gl and glclose tables in EC_COLOR, Python with NumPy,
+FORM, Kira 3.1 and Fermat. The Linux launcher applies the repository's
+20/5 GiB memory guard and limits the group to two logical CPUs.
+
+    bash /path/to/odd_vvr/run.sh phase
+    bash /path/to/odd_vvr/run.sh all
+
+Each invocation creates a fresh subdirectory and compares the analytic
+rows to the stored files. The full replay also checks the source manifest
+and all projected master rows.

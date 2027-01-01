@@ -33,7 +33,7 @@ def report(tables, m):
                 elif isinstance(ids[0], int):
                     i = ids[0]
                     order = 1 + val(D(d)) - val(p(d))
-                    supplied = 7 if i == 71 else tagged.table().get(i, {}).get('depth')
+                    supplied = 9 if i == 71 else tagged.table().get(i, {}).get('depth')
                     if supplied is None or order > supplied:
                         needed[i] = max(needed.get(i, order), order)
     if missing:

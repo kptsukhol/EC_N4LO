@@ -4,8 +4,11 @@ For the parity-even [flavor-changing current](even.md) and the parity-odd
 [connected vector–axial current](odd.md), the first DIS moment gives all
 12 connected coefficients of the critical detector at fourth order.
 The [even](even.json) and [odd](odd.json) results give exact expressions.
-In four dimensions four individual coefficients and three additional
-linear combinations are known for each parity.
+The [timelike charge cuts](../../../n4lo_x31/charge/README.md) give
+[ten physical even coefficients](physical_even.json) and four physical
+odd coefficients. Three additional linear combinations per parity follow
+by setting $\beta_0=0$. These combinations overlap resolved individual
+even coefficients.
 
 Use $a=\alpha_s^{\overline{\rm MS}}(Q)/(4\pi)$, $d=4-2\epsilon$,
 $F=C_F$, $A=C_A$, $f=T_Fn_f$, $QFA=d_F^{abcd}d_A^{abcd}/N_F$ and
@@ -22,20 +25,20 @@ $QFF=n_f d_F^{abcd}d_F^{abcd}/N_F$. Both $X$ have tree value one.
   mixing and massive quarks require separate calculations.
 * The critical column is $[a^4]X(a,\epsilon_*)$ with
   $\epsilon_*=-\beta_0a-\beta_1a^2-\beta_2a^3+\cdots$. The physical column
-  is $[a^4]X(a,0)$. An open entry contains a known expression in five
-  unevaluated coefficients. The symbols differ between the two detectors.
+  is $[a^4]X(a,0)$. Each open entry depends on at least one
+  unresolved coefficient. The symbols differ between the two detectors.
 
 | Color | Even critical | Even physical | Odd critical | Odd physical |
 |---|---:|---:|---:|---:|
 | FFFF | 558.737830 | 558.737830 | 0.000000 | 0.000000 |
-| FFFA | -5014.976123 | open | 3617.425391 | open |
-| FFAA | 6692.010294 | open | -3813.966150 | open |
+| FFFA | -5014.976123 | -5616.842736 | 3617.425391 | open |
+| FFAA | 6692.010294 | 30895.681345 | -3813.966150 | open |
 | FAAA | -2508.748241 | open | 191.401055 | open |
-| FFFf | 2082.305603 | open | -1502.999132 | open |
-| FFAf | -4244.949927 | open | 1042.016188 | open |
+| FFFf | 2082.305603 | 1483.840665 | -1502.999132 | open |
+| FFAf | -4244.949927 | -18618.436186 | 1042.016188 | open |
 | FAAf | 2241.256512 | open | 863.068722 | open |
-| FFff | 190.120239 | open | 135.274746 | open |
-| FAff | -346.737297 | open | -233.864501 | open |
+| FFff | 190.120239 | 1993.341766 | 135.274746 | open |
+| FAff | -346.737297 | -28151.797233 | -233.864501 | open |
 | Ffff | -25.895545 | 2731.167356 | -16.981413 | 1261.786514 |
 | QFA | 800.223454 | 800.223454 | 0.000000 | 0.000000 |
 | QFF | -240.523244 | -240.523244 | 0.000000 | 0.000000 |
@@ -96,12 +99,13 @@ pilots. All sources, openings and projections are checked at assembly.
   and [odd NNLO cuts](../../../../../scripts/lean/n4lo_x40/dis/charge/odd_x22/x22.md)
   give all three $x_{22}$ for each detector.
 
-For each parity the missing inputs are $[a^3\epsilon]X$ in FFF, FFA, FAA,
-FFf and FAf. Each appears in `X_formula` with the color projection of
-$\beta_0 x_{31}$. The [even FFf two-loop three-parton term](vvr_FFf/README.md)
-is a bare contribution to the longitudinal numerator. The full FFf
-coefficient also needs the four- and five-parton cuts, coupling
-renormalization and inclusive normalization.
+The original matching files retain all five $[a^3\epsilon]X$ symbols for
+diagnostics. Each enters with the color projection of $\beta_0 x_{31}$.
+The [even assembly](../../../n4lo_x31/charge/even_x31.json) resolves
+FFF, FFA, FFf and FAf in addition to Fff. The remaining FAA slope
+enters FAAA and FAAf. In the [odd assembly](../../../n4lo_x31/charge/odd_x31.json)
+FFf and FAf each depend on one unevaluated transverse vertex constant.
+The three odd pure-glue slopes are still open.
 
 ## Replay
 

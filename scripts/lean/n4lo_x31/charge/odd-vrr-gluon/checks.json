@@ -1,0 +1,26 @@
+{
+  "colors": [
+    2,
+    3,
+    4
+  ],
+  "exact": {
+    "reflection_equal_per_orientation": 18,
+    "left_right_difference_generic_d": 14,
+    "left_right_difference_d4": 0,
+    "scalar_rows_match": true
+  },
+  "checks": [
+    {
+      "d": 4,
+      "max_scaled_deviation": 9.71445146547012e-17,
+      "different_orientation_terms": 0
+    },
+    {
+      "d": 6,
+      "max_scaled_deviation": 7.771561172376096e-16,
+      "different_orientation_terms": 58
+    }
+  ],
+  "hash": "41348cff691a03a1346a3e575f10673565762bb065b703095f1e56689d9b0f0f"
+}

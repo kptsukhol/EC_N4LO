@@ -36,26 +36,29 @@ def normalize(expr):
     return f
 
 
-def vvstar(color='FFF'):
+def vvstar(color='FFF',series=None):
     """Bare one-loop square, coefficients of eps^-4 through eps^1."""
-    rows = parse_mathematica((RESULTS/'vvstar/series.wl').read_text())
+    rows = parse_mathematica((series or RESULTS/'vvstar/series.wl').read_text())
     if len(rows)!=3 or any(len(row)!=6 for row in rows):
         raise ValueError('unexpected VV*R shape')
     row = rows[('FFF','FFA','FAA').index(color)]
     return {j:normalize(f) for j,f in enumerate(row,-4)}
 
 
-def vvr(color='FFF'):
+def vvr(color='FFF',series=None):
     """Bare two-loop/tree interference, eps^-6 through eps^1."""
     parts=['PA','NA','NB','PE']
-    if color=='FFF':
+    if series is not None:
+        text = series.read_text()
+    elif color=='FFF':
         path=RESULTS/'vvr_integration'
         parts.append('vertex')
     else:
         if color not in ('FFA','FAA','FFf','FAf','S'):
             raise ValueError(color)
         path=RESULTS/'vvr_color_integration'/color
-    text = (path/'series.wl').read_text()
+    if series is None:
+        text = (path/'series.wl').read_text()
     entries = re.findall(r'"(\w+)"\s*->\s*(\{[^{}]*\})', text)
     if [k for k,x in entries]!=parts+['VVR']:
         raise ValueError('unexpected VVR components')

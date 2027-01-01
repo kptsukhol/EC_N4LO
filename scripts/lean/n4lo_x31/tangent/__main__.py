@@ -42,9 +42,9 @@ def dx(weights, end):
 
 
 def integrate(data):
-    full71 = json.loads((ROOT/'rrr/tag71.json').read_text())
+    full71 = json.loads((ROOT/'charge/tag71.json').read_text())
     # Both sources sum with decreasing indices, using different symbol names.
-    mzv = {f"mz{w}": sp.Symbol("z" + "_".join(w)) for w in ("53", "73", "533")}
+    mzv = {f"mz{w}": sp.Symbol("z" + "_".join(w)) for w in ("53", "73", "533", "93", "733", "553")}
 
     def value(row, through):
         if row == 71:

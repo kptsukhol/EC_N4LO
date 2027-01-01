@@ -118,7 +118,7 @@ class Sectors:
             data=json.load(f)
         if self.n==5:
             assert all(group.startswith('x1,') for group in data)
-            data=[dict(den=[tuple(int(str(i+1) in key) for i in range(5))
+            data=[dict(den=[X if key=='x1' else tuple(int(str(i+1) in key) for i in range(5))
                             for key in group.split(',')[1:]],num=num,tag=1)
                   for group,num in data.items()]
         for i,row in enumerate(data):

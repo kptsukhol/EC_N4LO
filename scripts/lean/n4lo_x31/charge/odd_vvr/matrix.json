@@ -1,0 +1,14 @@
+[
+ {
+  "dimension": 4,
+  "rows": 136,
+  "max_scaled_error": 1.629606761587432e-13,
+  "max_VA_AV_gap": 1.7716827002111758e-14
+ },
+ {
+  "dimension": 6,
+  "rows": 136,
+  "max_scaled_error": 1.191170343443593e-11,
+  "max_VA_AV_gap": 2.8147067875285376
+ }
+]
