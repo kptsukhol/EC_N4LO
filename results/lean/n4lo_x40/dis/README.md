@@ -142,8 +142,7 @@ for \(x=C_F a\) is
 The [family records](families.json) cover all 3,530 quark words in 61
 families and 3,780 gluon insertion pairs in 38 families. Of the 99
 families, the initial assembly had 93 FORCER records and 10 [weighted reductions](weighted/README.md).
-The four overlaps agreed, including the poles. Subsequent independent
-FORCER results for 4g/Mj4, 4g/Mj11 and 4q/Mno1 also agree. Each family enters the
+The four initial overlaps agreed, including the poles. Each family enters the
 [raw sum](raw.json) once. The assembly cancelled every pole separately
 in the quark and gluon longitudinal coefficients. The independent
 forward substitution and unnormalized stress projection then reproduced
@@ -180,12 +179,16 @@ four-loop families. It gives \([C_F^3 C_A]X_{40}=-6954.86564845698728527\ldots\)
 The four-dimensional conversion uses the third-order cut slope. The
 [other three projections](colors/README.md#four-loop-inputs) have 184
 completed exchange sums. The [interaction calculation](colors/README.md#interaction-graphs)
-has passed the three-loop tests. Four-loop assembly awaits the full set
-of interaction reductions.
+passed the three-loop tests and enters the [four-loop assembly](X40.json).
 
 The original MIT FORCER array 8148656 covered [nine families](mit_8148656.json).
-These jobs retained their allocations of four CPUs and 8 GiB. They
-provide independent reduction checks as results become available.
+The eight completed tasks (indices 1–8) match the stored family
+coefficients exactly, including all poles. Their `forcer_raw` fields preserve
+the returned expressions for comparison. Seven overlap weighted
+reductions. Task 0 checks 4g/Mno2, graph IDs 30, 42 and 48. Its
+source digest and the weighted result already match the record in
+families.json. The FORCER return for this task is an additional check.
+The array uses four CPUs and 8 GiB per task.
 A local replay of 4q/Md348 took 4.58 and 4.56 s with three TFORM
 workers and 3.51 and 3.54 s with seven. All four outputs matched the
 original byte for byte.
