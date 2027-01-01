@@ -9,8 +9,35 @@ import time
 
 from source import prepare, jt
 from slope_long import depth
-from slope_columns import verify
+from slope_columns import verify as verify_columns
 from restore import restore, compare
+
+
+EXTRA_PRIME = 999994097
+
+
+def verify(name, folder, result, manifest):
+    primes = tuple(result['primes'])
+    assert primes in (jt.PRIMES, jt.PRIMES+(EXTRA_PRIME,))
+    verify_columns(name,folder,result,manifest,primes=primes)
+
+
+def resume(folder, dest, signature):
+    # The previous allocation used another scratch prefix. Require exact
+    # hashes of all binaries, input data, source metadata and routes.
+    original = jt.read(folder/'inputs.json')
+    def files(table):
+        return sorted((Path(k).name,v) for k,v in table.items())
+    assert files(original) == files(signature)
+    assert jt.sha(folder/'source.json') == jt.sha(dest/'source.json')
+    for p in (*jt.PRIMES,jt.CONTROL):
+        path, = folder.glob(f'{p}_*_*.json')
+        saved = jt.read(path)
+        assert saved['summary'] == jt.sha(dest/'source.json')
+        assert saved['p'] == p and path.name == f"{p}_{saved['d']}_{saved['N']}.json"
+        jt.seal(dest/path.name,saved)
+        assert jt.sha(dest/path.name) == jt.sha(path)
+    return original
 
 
 def reduce(root, key, top, color=None):
@@ -31,6 +58,8 @@ def reduce(root, key, top, color=None):
     signature = {str(f):jt.sha(f) for f in (four, three, Path(os.environ['CF4_SHIFT']),
                  Path(os.environ['CF4_PREPARE']), dest/'source.json', prefix.with_suffix('.route'),
                  folder/f'{gid}.cuts', folder/'registry.json', folder/'lower.route')}
+    if 'DIS_RESUME' in os.environ:
+        signature = resume(Path(os.environ['DIS_RESUME']), dest, signature)
     jt.seal(dest/'inputs.json', signature)
     family = (color+'/' if color else '')+key+'/'+top
     before = time.monotonic()
@@ -113,10 +142,19 @@ def reduce(root, key, top, color=None):
     # Enable the alternative numerator basis for large CRT coefficients. Keep
     # the independent scalar control and replay every term of every field.
     assert min(jt.read(f)['N'] for f in files[1:]) >= short
-    result = jt.record(files,control,reserve=1)
+    primes = jt.PRIMES
+    try:
+        result = jt.record(files,control,reserve=1)
+    except ArithmeticError as exc:
+        if not exc.args or not isinstance(exc.args[0],tuple) or exc.args[0][0]!='additional fields needed':
+            raise
+        print('extra field', exc, flush=True)
+        files.append(field(EXTRA_PRIME, short))
+        primes = (*primes, EXTRA_PRIME)
+        result = jt.record(files,control,reserve=1)
     hashes = dict(zip(result['primes'], result['inputs'], strict=True))
-    result['primes'] = list(jt.PRIMES)
-    result['inputs'] = [hashes[p] for p in jt.PRIMES]
+    result['primes'] = list(primes)
+    result['inputs'] = [hashes[p] for p in primes]
     assert result['shapes'] == [family]
     result['J_G'] = {str(int(k)+1):v for k,v in result['J_G'].items()}
     result['convention'] = 'DIS G4 after removing spectator B(1,1), master coefficients in d-4'

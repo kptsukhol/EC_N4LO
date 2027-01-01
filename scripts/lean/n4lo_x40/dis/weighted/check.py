@@ -7,7 +7,7 @@ import sys
 
 from source import jt, jobs, chart, graph, maps, projection, interaction, sea
 from restore import compare, restore
-from slope_columns import verify
+from reduce import verify
 
 
 def coverage(glue=None):

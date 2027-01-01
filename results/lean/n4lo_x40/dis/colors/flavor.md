@@ -61,6 +61,12 @@ cover 334 target, topology and color combinations.
 
 ## Finite results
 
+The 317 independent reductions are complete, covering all ten flavor
+channels after exact reconstruction of the other 17 projections.
+The [color table](../X40.json) gives all results in the generic basis.
+The [SU(3) table](../QCD.json) also includes both quartic invariants
+and the three separate-current terms.
+
 The [Ffff result](full/Ffff/coefficient.json) agrees with the
 [separate Mellin calculation](../../Ffff.json) through the physical
 finite term. Its quark bare Laurent series also agrees with a direct
@@ -122,7 +128,7 @@ cmp "$w/flavor.json" "$r/colors/lower/flavor.json"
 python3 -B "$s/weighted/check.py" --flavor
 python3 -B "$s/weighted/sea_tasks.py" "$w/relations.json" | cmp - "$r/weighted/sea.tsv"
 cmp "$w/relations.json" "$r/weighted/sea_relations.json"
-for c in Ffff FFff FAff fS QFF; do
+for c in Ffff FFff FAff fS FS AS QFF FFFf FFAf FAAf; do
     d="$r/colors/full/$c"
     mkdir -p "$w/full/$c"
     python3 -B "$s/weighted/check.py" "$d/weighted.json.gz" "$w/full/$c/checked.json"

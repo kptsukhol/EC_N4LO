@@ -63,6 +63,40 @@ and local runs.
 | 4q/Md411 | QFA exchange | 1 |
 | 4q/Md269 | QFA interaction, JJ 352 edge 8 | 2 |
 
+### Multi-trace controls
+
+The additional 15 entries in [controls.json](controls.json) cover all
+ten flavor colors. The three Ffff families were each evaluated separately
+and also checked as one sum. Three checks use gluon targets. All 15
+[FORCER replays](../../../../../scripts/lean/n4lo_x40/dis/colors/check_flavor.py)
+agree with the weighted solver through the finite term. They share the
+graph input and tensor contraction. To repeat in a fresh directory, run
+
+~~~bash
+set -euo pipefail
+s=scripts/lean/n4lo_x40/dis
+w=$(mktemp -d)
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export DIS_GLUE="$w/glue" DIS_PLAIN="$w/plain"
+g++ -std=c++17 -O3 "$s/colors/glue.cpp" -o "$DIS_GLUE"
+g++ -std=c++17 -O3 "$s/spin.cpp" -o "$DIS_PLAIN"
+python3 -B "$s/colors/check_flavor.py"
+~~~
+
+For a repeated Lorentz index in one trace, anticommuting the first
+gamma to the second reduces the length of the remaining Wick expansion.
+For \(Y=\Gamma_1\cdots\Gamma_k\) this uses
+\[
+ \gamma^\mu Y\gamma_\mu=(-1)^k dY+
+ 2\sum_{i=1}^k(-1)^{i-1}\Gamma_1\cdots\widehat{\Gamma_i}\cdots\Gamma_k\Gamma_i .
+\]
+The hat omits that factor. For seaFFFf 4g/Md268, trace CPU time on the
+same host fell from 303.69 to 7.45 seconds. This measures the trace only.
+The weighted input matched the original 6,182 scalar rows byte for byte.
+Five other families also reproduced their original scalar hashes. The
+faster contraction passed 2,640 direct Clifford tests and reproduced
+the complete two- and three-loop flavor sums.
+
 ## Four-loop color inputs
 
 The [dispatch table](tasks.tsv) uses zero-based row indices and pins
@@ -190,9 +224,8 @@ finite term. Index 66 uses this verified pilot.
 | 8153460 | 15–55 | 2 | 4 |
 | 8153461 | 56–65, 67–290 | 1 | 2 |
 
-All tasks have a six-hour limit. The collector in
-<code>/tmp/dis-weighted-xbrQOVV2/higher/watch.py</code> records progress
-in watch.log and writes checked data under full/. It checks each
+All tasks have a six-hour limit. The collectors in the original scratch
+directory and local/interaction record progress in watch.log. Each checks the
 source digest, replays the modular images and applies the
 [relations](relations.json) only after the required projections arrive.
 The files in colors/FFAA, colors/FAAA and colors/QFA remain exchange-only.
@@ -200,6 +233,25 @@ The files in colors/FFAA, colors/FAAA and colors/QFA remain exchange-only.
 The original 2 GiB allocations for intFAAA 4g/Md421 and 4g/Md417
 ran out of memory in the trace. MIT retries 8153923_234 and
 8153941_231 use four CPUs and 8 GiB each. Both retries passed the source checks. The [full sums](../colors/full) include exchange and interaction terms once each.
+
+The intQFA 4g/Mno2 reduction (8153459_1) produced three fields of
+96, 112 and 64 orders and the separate scalar control. The original
+reconstruction failed on the numerator of master 2. After removal of
+three rational factors the remaining degree was 48. Extending the
+[homogeneous interpolation](../../../../../scripts/lean/n4lo_cf4/dressed3/homogeneous.py)
+by directions \((2,3),(4,3)\) resolved the numerator with common
+denominator 9720, preserving 12 spare bits per interpolation step.
+All 16 reconstructed master coefficients passed every Taylor order
+and the held-out control. These three fields suffice for the [archived
+result](../colors/full/QFA/weighted.json.gz).
+
+A separate fourth field (8154563_1, four CPUs, 8 GiB, prime 999994097)
+was requested while recovering that coefficient. The driver can reuse
+completed fields via DIS_RESUME pointing at the previous family
+directory. It verifies the source, route and binary hashes before
+using any saved field. An extended pilot reproduced the exact answer.
+The offline [archive replay](../colors/README.md#combined-fourth-order-sums)
+works without MIT or the scratch directories.
 
 ### Collection and replay
 
@@ -257,9 +309,9 @@ Each task requests six hours. The [source calculation](../colors/flavor.md)
 reproduces the lower-order singlet and sea terms. All 97 momentum maps
 passed both the vertex and sector checks in an empty cache.
 
-The collector under local/sea tracks the immutable results and logs
-progress in watch.log. The following commands independently fetch and
-replay them after completion. The collection order supplies the
+The collector under local/sea verified all 317 immutable results, including
+the successful 8154405 retry. The last assembly passed at 09:26 CET.
+The following commands independently fetch and replay the results. The collection order supplies the
 [dependencies](sea_relations.json) of FAff, FFAf and FAAf.
 
 ~~~bash

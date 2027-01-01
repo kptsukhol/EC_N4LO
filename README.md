@@ -7,7 +7,7 @@ The expansion uses $a=\alpha_s^{\overline{\mathrm{MS}}}(Q)/(4\pi)$, $d=4-2\epsil
 ## Results
 
 The [third-order cut calculation](results/lean/n4lo_x31/README.md) gives [all seven projections of $X_{31}$](results/lean/n4lo_x31/X31.json).
-The [exact fourth-order results](results/lean/n4lo_x40/dis/X40.json) cover **8 of 15** independent colors. The table gives the critical coefficient $\rho_4$ and its physical value $X_{40}$ after matching, rounded to six decimals. Click a color for both longitudinal Wilson coefficients and the subtraction checks.
+The [exact fourth-order results](results/lean/n4lo_x40/dis/X40.json) cover **all 15 color channels**. The table gives the critical coefficient $\rho_4$ and its physical value $X_{40}$ after matching, rounded to six decimals. Click a color for both longitudinal Wilson coefficients and the subtraction checks.
 
 Use $F=C_F$, $A=C_A$, $f=T_F n_f$, $S=d^{abc}d^{abc}(\operatorname{tr}Q)^2/(N_F\operatorname{tr}Q^2)$, $QFA=d_F^{abcd}d_A^{abcd}/N_F$ and $QFF=n_f d_F^{abcd}d_F^{abcd}/N_F$.
 
@@ -16,13 +16,32 @@ Use $F=C_F$, $A=C_A$, $f=T_F n_f$, $S=d^{abc}d^{abc}(\operatorname{tr}Q)^2/(N_F\
 | [FFFF](results/lean/n4lo_x40/dis/coefficient.json) | 154.355322 | 154.355322 | -77.177661 |
 | [FFFA](results/lean/n4lo_x40/dis/colors/adjoint/coefficient.json) | -2638.397742 | -6954.865648 | 3477.432824 |
 | [FFAA](results/lean/n4lo_x40/dis/colors/full/FFAA/coefficient.json) | 3672.070680 | 45071.097337 | -22535.548669 |
+| [FAAA](results/lean/n4lo_x40/dis/colors/full/FAAA/coefficient.json) | -1121.992489 | -106649.373021 | 53324.686510 |
+| [FFFf](results/lean/n4lo_x40/dis/colors/full/FFFf/coefficient.json) | 2267.699742 | 2352.657999 | -1176.329000 |
+| [FFAf](results/lean/n4lo_x40/dis/colors/full/FFAf/coefficient.json) | -3816.307007 | -29117.462048 | 14558.731024 |
+| [FAAf](results/lean/n4lo_x40/dis/colors/full/FAAf/coefficient.json) | 1992.379342 | 138416.596497 | -69208.298249 |
 | [FFff](results/lean/n4lo_x40/dis/colors/full/FFff/coefficient.json) | 204.646150 | 3122.703716 | -1561.351858 |
 | [FAff](results/lean/n4lo_x40/dis/colors/full/FAff/coefficient.json) | -397.408782 | -53898.226298 | 26949.113149 |
 | [Ffff](results/lean/n4lo_x40/dis/colors/full/Ffff/coefficient.json) | -31.326933 | 6414.139250 | -3207.069625 |
+| [FS](results/lean/n4lo_x40/dis/colors/full/FS/coefficient.json) | -91.349787 | -91.349787 | 45.674894 |
+| [AS](results/lean/n4lo_x40/dis/colors/full/AS/coefficient.json) | 48.698843 | 299.143903 | -149.571952 |
 | [fS](results/lean/n4lo_x40/dis/colors/full/fS/coefficient.json) | 4.372328 | -86.698603 | 43.349302 |
+| [QFA](results/lean/n4lo_x40/dis/colors/full/QFA/coefficient.json) | 499.502957 | 499.502957 | -249.751479 |
 | [QFF](results/lean/n4lo_x40/dis/colors/full/QFF/coefficient.json) | -369.035345 | -369.035345 | 184.517672 |
 
-Awaiting complete reductions or assembly for FAAA, FFFf, FFAf, FAAf, FS, AS, QFA.
+### Massless SU(3) with electromagnetic charges
+
+The [exact SU(3) polynomials](results/lean/n4lo_x40/dis/QCD.json) keep $r_Q=(\operatorname{tr}Q)^2/\operatorname{tr}(Q^2)$ symbolic. Here the active flavors are $u,d,s$, then $c$ and $b$ in order. All entries multiply $(\alpha_s/(4\pi))^4$.
+
+| $n_f$ | $r_Q$ | $\rho_4$ | $X_{40}$ | $A_4$ |
+|---:|---:|---:|---:|---:|
+| 3 | 0 | 11678.532378 | -1342919.410445 | 671459.705222 |
+| 4 | 2/5 | 13812.752049 | -914277.323955 | 457138.661977 |
+| 5 | 1/11 | 15105.506723 | -566914.863351 | 283457.431675 |
+
+The two calculations of the SU(3) result agree coefficient by coefficient in $n_f$ and $r_Q$. One substitutes the invariants directly. The other forms the symmetrized generator traces, giving $d^{abc}d^{abc}/N_F=40/9$, $QFA=5/2$ and $QFF=5n_f/36$.
+
+### Checks and scope
 
 The [joint calculation](scripts/lean/n4lo_x40/dis/colors/mixing/full.py) checks both Wilson columns and the critical and physical coefficients against the separate color calculations. A [second assembly](scripts/lean/n4lo_x40/dis/review/full.wls) solves directly for the inverse mixing matrix and contracts with the unnormalized null vector. It shares the bare amplitudes and anomalous dimensions.
 
@@ -38,7 +57,8 @@ To regenerate the table's exact inputs with Wolfram 15, run
 set -eo pipefail
 s=scripts/lean/n4lo_x40/dis
 r=results/lean/n4lo_x40/dis
-python3 -B "$s/colors/mixing/full.py" FFFF FFFA FFAA FFff FAff Ffff fS QFF | cmp - "$r/X40.json"
+python3 -B "$s/colors/mixing/full.py" | cmp - "$r/X40.json"
+python3 -B "$s/../qcd.py" | cmp - "$r/QCD.json"
 "${WOLFRAM_KERNEL:-$HOME/programs/WolframEngine/15.0/Executables/WolframKernel}" -noprompt -script "$s/review/full.wls"
 ~~~
 

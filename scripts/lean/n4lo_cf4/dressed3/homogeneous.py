@@ -7,7 +7,7 @@ from math import comb, gcd, lcm
 # Primitive directions in x = d-4, including infinity. They are evaluated
 # algebraically on CRT residues. No additional integral data are used.
 POINTS = ((0, 1), (-1, 1), (1, 0), (-2, 1), (-2, 3), (1, 1), (-1, 2),
-          (-4, 1), (-1, 3), (2, 1), (-3, 1), (-3, 2), (-4, 3))
+          (-4, 1), (-1, 3), (2, 1), (-3, 1), (-3, 2), (-4, 3), (2, 3), (4, 3))
 MULTIPLIERS = tuple(i for i in range(1, 513) if (2*3*5*7)**9 % i == 0)
 
 

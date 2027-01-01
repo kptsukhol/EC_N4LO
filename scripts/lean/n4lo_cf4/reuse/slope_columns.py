@@ -15,12 +15,12 @@ COLORS=['CF^3','CF^2 CA','CF CA^2']
 F4=Path(__file__).resolve().parents[2]/'soft_nnnlo_v1_integration/assemble.py'
 
 
-def verify(name,folder,rec,manifest=None):
+def verify(name,folder,rec,manifest=None,*,primes=PRIMES):
     summary=sha(manifest or MANIFEST)
-    assert rec['primes']==list(PRIMES) and rec['shapes']==[name]
+    assert rec['primes']==list(primes) and rec['shapes']==[name]
     exact={label(m,k):polynomial(a)/polynomial(b) for m,k,(a,b) in rec['terms']}
     assert len(exact)==len(rec['terms'])
-    for p,digest in zip([*PRIMES,CONTROL],[*rec['inputs'],None],strict=True):
+    for p,digest in zip([*primes,CONTROL],[*rec['inputs'],None],strict=True):
         path,=[x for x in folder.glob(f'{p}_*_*.json') if not digest or sha(x)==digest]
         img=read(path)
         assert img['summary']==summary and list(img['sources'])==[name]

@@ -6,6 +6,11 @@ Scale the gluon column by \(C_F/f\) before extracting \(f^0\).
 This keeps the ordinary Casimirs \(x^4 y^2\) and \(x^4 y^3\) separate
 from the [quartic traces](quartic.md).
 
+The complete inputs are now available for [FFAA](../full/FFAA/coefficient.json)
+and [FAAA](../full/FAAA/coefficient.json). Both agree with the combined
+15-color calculation, including the two pole tests in each channel.
+The symbolic formulae below describe the earlier lower-order check.
+
 ## Inputs and mixing
 
 In the [spin-two conventions](../../mixing/README.md),

@@ -24,7 +24,7 @@ r=results/lean/n4lo_x40/dis
 w=$(mktemp -d)
 for c in QFA FFAA FAAA; do
     d="$r/colors/full/$c"
-    test -f "$d/coefficient.json" || continue
+    test -f "$d/coefficient.json"
     mkdir -p "$w/$c"
     python3 -B "$s/weighted/check.py" "$d/weighted.json.gz" "$w/$c/checked.json"
     cmp "$w/$c/checked.json" "$d/checked.json"

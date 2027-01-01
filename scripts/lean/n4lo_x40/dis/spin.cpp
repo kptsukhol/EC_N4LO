@@ -62,6 +62,29 @@ void wick(Word word,int n,int degree,int sign,U dots,Table& out){
         out[dots][degree]+=sign;
         return;
     }
+    // Commute a repeated Lorentz index through the intervening gammas.
+    // The final contraction gives (-1)^k d. Each anticommutator moves
+    // its gamma to the end of the intervening word with factor +/-2.
+    if(n>=10){
+        int last[7]={},a=-1,b=n;
+        for(int i=n-1;i>=0 && word[i]!=25;--i)if(word[i]>=16){
+            int& j=last[word[i]-16];
+            if(j && j-i<b-a){a=i;b=j;}
+            j=i;
+        }
+        if(a>=0){
+            Word r=word;
+            copy(word.begin()+a+1,word.begin()+b,r.begin()+a);
+            copy(word.begin()+b+1,word.begin()+n,r.begin()+b-1);
+            wick(r,n-2,degree+1,((b-a-1)&1)?-sign:sign,dots,out);
+            for(int i=a;i<b-1;i++,sign=-sign){
+                Word t=r;
+                rotate(t.begin()+i,t.begin()+i+1,t.begin()+b-1);
+                wick(t,n-2,degree,2*sign,dots,out);
+            }
+            return;
+        }
+    }
     for(int i=n-2;i>=0&&word[i]!=25;i--,sign=-sign){
         Word rest=word;
         int x=word[i],y=word[n-1],d=degree;

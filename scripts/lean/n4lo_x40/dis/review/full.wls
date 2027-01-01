@@ -68,4 +68,36 @@ check[part[finite[l,4],k]-(parse/@cl),{"CL",k}];
 check[part[r4,k]-parse[res[k]["rho4"]],{"crit",k}];
 check[part[r4+del,k]-parse[res[k]["X40"]],{"X",k}];
 check[part[r4+del,k]+2parse[res[k]["A4"]],{"energy",k}];
-Print[k," pass ",N[part[{r4,r4+del},k]/.Table[Symbol["z"<>ToString[i]]->Zeta[i],{i,2,7}],18]],{k,names}];Exit[0];
+Print[k," pass ",N[part[{r4,r4+del},k]/.Table[Symbol["z"<>ToString[i]]->Zeta[i],{i,2,7}],18]],{k,names}];
+If[Length[names]<15,Exit[0]];
+(* SU(3) Gell-Mann basis, normalized by 1/2. Symmetrized traces are read off
+   as the coefficients of the generating polynomial divided by multinomial. *)
+gell={{u3+u8/Sqrt[3],u1-I u2,u4-I u5},{u1+I u2,-u3+u8/Sqrt[3],u6-I u7},{u4+I u5,u6+I u7,-2u8/Sqrt[3]}}/2;
+vars={u1,u2,u3,u4,u5,u6,u7,u8};
+inv[n_]:=Expand[Tr[MatrixPower[gell,n]]];
+check[inv[2]-vars.vars/2,"trace"];
+(* On F x Fbar the eigenvalues are pairwise differences. The singlet contributes zero. *)
+adj4=Expand[6inv[4]+6inv[2]^2];
+contract[a_,b_]:=Sum[rule[[2]] Fold[Coefficient[#1,First[#2],Last[#2]]&,b,Transpose[{vars,First[rule]}]]/(Multinomial@@First[rule]),{rule,CoefficientRules[a,vars]}]/3;
+{sing,qfa,qff}=FullSimplify[{contract[4 inv[3],4 inv[3]],contract[inv[4],adj4],contract[inv[4],inv[4]]}];
+Print["dabc²/3, dFA/3, dFF/3 = ",{sing,qfa,qff}];check[{sing,qfa,qff}-{40/9,5/2,5/36},"SU3 color"];
+cf=4/3;
+
+(* Compare the full charge-dependent SU(3) polynomial, including both quartics. *)
+qcd=load[root<>"QCD"];
+fields={"rho4","X40","A4"};
+poly=cf^4 {r4,r4+del,-(r4+del)/2}/.
+ {y->3/cf,h->nf/(2cf),qa->qfa/cf^4,qf->nf qff/cf^4,sg->sing rq/cf^3};
+basis=<|"1"->1,"nf"->nf,"nf**2"->nf^2,"nf**3"->nf^3,"rQ"->rq,"nf*rQ"->nf rq|>;
+Do[row=qcd["SU3"][fields[[i]]];
+ If[Sort[Keys[row]]!=Sort[Keys[basis]],Exit[5]];
+ check[poly[[i]]-Total[Table[basis[k]parse[row[k]],{k,Keys[basis]}]],fields[[i]]],{i,3}];
+Do[charges=Take[{2,-1,-1,2,-1},n]; ratio=Total[charges]^2/(charges.charges);
+ row=qcd["electromagnetic"][ToString[n]];
+ check[ratio-parse[row["rQ"]],{"charges",n}];
+ val=N[poly/.{nf->n,rq->ratio}/.Table[Symbol["z"<>ToString[i]]->Zeta[i],{i,2,7}],30];
+ nums=Lookup[row,fields];
+ If[!AllTrue[nums,StringMatchQ[#,RegularExpression["-?[0-9]+[.][0-9]+"]]&],Exit[6]];
+ If[Max[Abs[1-(ToExpression/@nums)/val]]>10^-18,Exit[7]];
+ Print["SU(3) nf=",n," checked ",N[val,16]],{n,3,5}];
+Exit[0];

@@ -1,5 +1,13 @@
 # Spin-two projection of the quartic invariant
 
+The [complete calculation](../full/QFA/coefficient.json) combines the
+22 exchange and 56 interaction families. Both bare columns are finite
+separately and give
+\[
+ [QFA]X_{40}=[QFA]\rho_4=\frac{12848}{5}-\frac{276288}{5}\zeta_3+
+ \frac{54144}{5}\zeta_3^2+20832\zeta_5+26880\zeta_7 .
+\]
+
 Let \(Q=d_F^{abcd}d_A^{abcd}/N_F\), \(x=a C_F\),
 \(a=\alpha_s/(4\pi)\), \(u=Q/C_F^4\), and \(f=n_fT_F\).
 Use the [DIS operator conventions](../../mixing/README.md) and keep
@@ -71,5 +79,5 @@ The 22 exchange families alone retain nonzero simple poles in both columns.
 ~~~bash
 s=scripts/lean/n4lo_x40/dis/colors/mixing
 python3 -B "$s/quartic.py"
-python3 -B "$s/quartic.py" "$combined/raw.json"
+python3 -B "$s/quartic.py" results/lean/n4lo_x40/dis/colors/full/QFA/raw.json
 ~~~

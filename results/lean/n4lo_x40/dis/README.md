@@ -1,5 +1,10 @@
 # Independent spin-two DIS calculation of the vector energy detector
 
+The [four-loop results](X40.json) cover all 15 color channels. See
+[the summary](../../../../README.md) for conventions, checks and the
+[massless SU(3) values](QCD.json). The calculation below describes the
+projectors and the pure fundamental projection.
+
 For the pure powers of \(x=C_F\alpha_s(Q)/(4\pi)\), the four-dimensional beta
 function drops out. Keep the gluon Wilson coefficient to first order in
 \(f=T_F n_f\) since its overlap with the stress tensor is proportional to
