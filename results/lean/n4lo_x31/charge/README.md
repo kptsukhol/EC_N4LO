@@ -102,6 +102,32 @@ The calculation assumes the remaining nonzero-slope branches of those
 solutions are correct. The single-flavor FFf and FAf cuts use none of
 these six rows. See the individual depth records in each archive.
 
+### Color cancellation before integration
+
+For either parity and either multiplicity, let $W_{i,c}(d)$ denote
+the rational weight on the inverse moment of row $i$ in color $c$.
+For each of the six projected rows the archived weights obey
+$$
+ W_{i,FFF}(d)+2 W_{i,FFA}(d)+4 W_{i,FAA}(d)=0.
+$$
+The [cut replay](../../../../scripts/lean/n4lo_x31/charge/replay_cuts.py)
+adds the fractions over $\mathbb Q(d)$ and checks that every listed
+row disappears. It then integrates the remaining weights and compares
+each Laurent coefficient through $\epsilon^1$ with the corresponding
+sum of the original cuts. This is done separately for the two phase
+spaces, whose prefactors differ.
+
+| Parity | Five-particle weights left | Four-particle weights left |
+|---|---:|---:|
+| Even | 18 | 43 |
+| Odd | 23 | 49 |
+
+Consequently $P=x_{31,FFF}+2x_{31,FFA}+4x_{31,FAA}$ is independent of
+these six inputs. This cancellation does not require knowing any pole
+or finite coefficient of the detector. Its
+[fourth-order consequences](../../n4lo_x40/dis/charge/README.md#leading-color)
+follow from the coefficient of $x_{31}$ in the matching.
+
 ## Replay
 
 Run from the checkout root with Python 3.12, python-flint, SymPy, mpmath,

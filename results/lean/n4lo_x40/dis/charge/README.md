@@ -51,6 +51,35 @@ off the $F^3A,F^2A^2,FA^3$ coefficients. For example the first is
 $X_{FFFA}+(11/4)X_{FFFf}$. This projection retains the $\beta_1,\beta_2$
 shifts. It eliminates the unknown $\beta_0 x_{31}$ terms.
 
+## Leading color
+
+The [generic-dimensional cancellation](../../../n4lo_x31/charge/README.md#color-cancellation-before-integration)
+removes all six projected moments from
+$P=x_{31,FFF}+2x_{31,FFA}+4x_{31,FAA}$ for either parity. The only
+fourth-order term sensitive to those moments is $\beta_0 x_{31}$.
+In terms of the physical coefficients in the table, form
+$$
+ \begin{aligned}
+ H_0&=X_{FFFF}+2X_{FFFA}+4X_{FFAA}+8X_{FAAA}+X_{QFA}/3,\\
+ H_1&=X_{FFFf}+2X_{FFAf}+4X_{FAAf}+X_{QFF}/6,\\
+ H_2&=X_{FFff}+2X_{FAff},\qquad H_3=X_{Ffff}.
+ \end{aligned}
+$$
+The terms from the three pure-color slopes in $H_0$ and $H_1$ are
+$22P/3$ and $-4P/3$ respectively. Neither $H_2$ nor $H_3$ needs those
+slopes.
+
+For fundamental quarks in $SU(N_c)$ with $t=n_f/N_c$ fixed,
+$QFA\sim N_c^4/48$ and $QFF\sim tN_c^4/96$. Retaining both quartics,
+$$
+ \lim_{N_c\to\infty}\frac{X_{40}}{N_c^4}
+ =\frac{H_0+tH_1+t^2H_2+t^3H_3}{16}.
+$$
+For the even moment the right-hand side is
+$-27990.03729651 +18426.05306738 t-3394.39079378 t^2+170.69795972 t^3$
+in the $a=\alpha_s/(4\pi)$ convention. The cancellation applies at leading
+color. Subleading powers at finite $N_c$ still use the projected inputs.
+
 ## What was computed
 
 [The graph builder](../../../../../scripts/lean/n4lo_x40/dis/charge/graphs.py)
