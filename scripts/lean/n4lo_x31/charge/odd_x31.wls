@@ -69,6 +69,12 @@ If[pure=!={},
  vg=load[vp];check[ContainsAll[Keys[vg["VVV"]],pure],"pure vertices"];
  cr=load[FileNameJoin[{home,"scripts/lean/n4lo_x31/charge/odd-vertex/cross.json"}]]["B12_bare"];
  phase=Sum[(-54z2)^j e^(2j)/(2j)!,{j,0,3}]];
+(* Predict only the two leading poles from soft and collinear limits.
+   t stands for (y z)^(-e) with y,z the quark-gluon invariants. *)
+soft[p_]:=Expand[cf Sum[Coefficient[Expand[p],t,n](4/(n+1)^2+6e/(n+1)),{n,0,2}]];
+sq=soft[(2cf+ca t+3cf e)^2];
+interference=sq-soft[e beta0 (cf+ca t^2/2)];
+leading[x_]:=Coefficient[x,e,-6]+e Coefficient[x,e,-5];
 assembled=<||>;
 Do[
  If[MemberQ[pure,c],
@@ -87,6 +93,10 @@ Do[
    vvv=real[direct[c]["VVV"]];
    terms=Map[real,input[c]["real"]];
    check[Sort[Keys[terms]]===Sort[{"RRR","VRR","VVR"}],{"cut count",c}]]];
+ If[KeyExistsQ[terms,"VVR"],
+   check[Expand[leading[terms["VVR"]]-proj[cut[interference,1],c]]===0,{"VVR factorization",c}]];
+ If[KeyExistsQ[terms,"VVstarR"],
+   check[Expand[leading[terms["VVstarR"]]-proj[cut[sq,1],c]]===0,{"VVstarR factorization",c}]];
  bare=Expand[Total[Values[terms]]+vvv];
  total=Expand[bare+proj[ct3,c]];
  check[Exponent[total,e]<=1,{"upper depth",c}];

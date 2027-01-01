@@ -75,6 +75,47 @@ DIS-based values. Both comparisons run after the cut assembly.
 Changing the FFf VVR simple pole or constant by one triggers the
 corresponding pole or finite check.
 
+### Independent three-particle pole check
+
+Split the three-particle contribution into the two-loop interference
+(VVR) and the one-loop square (VVstarR). Let \(y,z\) be the quark–gluon
+and antiquark–gluon invariants divided by \(Q^2\), and set
+\(t=(yz)^{-\epsilon}\). The singular part of the Born three-particle
+integral weighted by \(t^n\) is
+\[
+ I_n=F\left[\frac{4}{(n+1)^2\epsilon^2}
+       +\frac{6}{(n+1)\epsilon}\right]+O(1).
+\]
+The soft term \(4/(yz)\) gives the double pole. On each collinear edge
+the remaining splitting function \(2(-2+x_g)\) integrates to \(-3\)
+in the gluon fraction. The charge of the collinear pair equals that of
+the parent quark.
+
+Through the first two poles, the one-loop amplitude multiplies the tree
+by \(-(2F+A t+3F\epsilon)/\epsilon^2\). For the bare logarithm of a
+factor with one-loop double pole \(-C/\epsilon^2\), the two-loop
+triple pole is \(-\beta_0 C/(4\epsilon^3)\). Indeed, cancellation of
+the scale-dependent \(L^2/\epsilon\) term after coupling renormalization
+gives \(2b+\beta_0 C/2=0\) for that coefficient \(b\). Apply this to
+the hard pair and the soft current separately. If \(I[t^n]=I_n\), then
+\[
+ B_{\rm VVstarR}=\epsilon^{-4} I[(2F+A t+3F\epsilon)^2]+O(\epsilon^{-4}),
+ \qquad
+ B_{\rm VVR}-B_{\rm VVstarR}=
+ -\beta_0\epsilon^{-3}I[F+A t^2/2]+O(\epsilon^{-4}).
+\]
+Timelike phase corrections enter two powers later. The predicted
+coefficients are checked against the integrated cuts before the sum over
+multiplicities. They are never used to supply missing terms.
+
+| Color | VVR ε⁻⁶ | VVR ε⁻⁵ | VVstarR ε⁻⁶ | VVstarR ε⁻⁵ |
+|---|---:|---:|---:|---:|
+| FFF | 16 | 72 | 16 | 72 |
+| FFA | 4 | 10/3 | 4 | 18 |
+| FAA | 4/9 | 32/27 | 4/9 | 2 |
+| FFf | 0 | 16/3 | 0 | 0 |
+| FAf | 0 | 8/27 | 0 | 0 |
+
 ## Replay
 
 Use Wolfram 15 with EC_HOME pointing to the checkout.

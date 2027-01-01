@@ -1,6 +1,6 @@
 # Bare pure-glue non-singlet three-loop vertex
 
-The graph sources and normalization are described in [README.md](README.md). The additional sectors use the same scalar basis and the same master maps as the fermionic reductions. Each row of the three `*.integrated.json` files is a separate generic-dimensional IBP result, with the source numerator signs and reflection multiplicities retained. A shared reduction covers both the detector and the vector numerator. `repair.py` increases the seed powers for unresolved cross-family right-hand sides and for any remaining dotted or tensor masters. Each final master must match a published undotted scalar integral by a determinant-one change of variables, allowing orientation reversals. The expansion depth follows from the valuation of the combined master weight.
+The graph sources and normalization are described in [README.md](README.md). The additional sectors use the same scalar basis and the same master maps as the fermionic reductions. Each row of the three `*.integrated.json` files is a separate generic-dimensional IBP result, with the source numerator signs and reflection multiplicities retained. A shared reduction covers both the detector and the vector numerator. `repair.py` separates unresolved cross-family right-hand sides from remaining dotted or tensor masters. Most closure sectors use raised seeds. The seven v036 sectors in `repair.jobs` use the actual target rank and dot count plus the low-rank dot window. Every resulting right-hand side is checked recursively. Each final master must match a published undotted scalar integral by a determinant-one change of variables, allowing orientation reversals. The expansion depth follows from the valuation of the combined master weight.
 
 The colors are labeled FFF, FFA and FAA, in order of increasing powers of the adjoint Casimir. All results are bare and normalized to their own full dimensional Born factors. The corresponding output files are cumulative. The final file includes the three spacelike pairs in `totals`, the timelike cut in `VVV` and a separate hard ratio check in `hard`. The crossed lower product in `odd-vertex/cross.json` enters once.
 
@@ -41,7 +41,7 @@ python3 -B "$lib/pure_sum.py" "$data" "$out/integrated.json" "$bare" \
    "$lib/../odd-vertex/cross.json" "$pure" --replay
 ~~~
 
-To repeat the Kira reductions for the additional 61 rows, run the following in fresh scratch. The driver uses up to three guarded workers of 4 GiB virtual memory each. Relaunching it after interruption reuses completed projects and Kira checkpoints. For an independent repetition of the first 23 rows use `resume.sh` and pass the resulting `integrated.json` explicitly as the third argument.
+To repeat the Kira reductions for the additional 61 rows, run the following in fresh scratch. The driver uses up to three guarded workers of 7 GiB virtual memory each. Relaunching it after interruption reuses completed projects and Kira checkpoints. For an independent repetition of the first 23 rows use `resume.sh` and pass the resulting `integrated.json` explicitly as the third argument.
 
 ~~~sh
 bash "$lib/resume_pure.sh" "$data" "$bare"

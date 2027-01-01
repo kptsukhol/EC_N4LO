@@ -30,9 +30,9 @@ def run(name,wait=False):
         reduce.args=reduce.argparse.Namespace(extra=0)
         reduce.graphs=gs
         assert reduce.worker((wd,keys))
-    reduce.args=reduce.argparse.Namespace(extra=1)
     for job in repair.plan(wd):
         assert repair.worker(job)
+    assert not list(repair.plan(wd)),wd
     group=collect(wd,gs)
     assert list(group['rows'])==keys
     tmp=wd/'reduced.tmp'
@@ -56,5 +56,5 @@ if __name__=='__main__':
     tasks=[s.split(',') for s in sys.argv[1:]]
     names=[x.lstrip(':') for t in tasks for x in t]
     assert len(set(names))==len(names) and 0<len(tasks)<=3
-    guard.WORKER=4*guard.GIB
+    guard.WORKER=7*guard.GIB
     sys.exit(0 if guard._run(process,tasks,len(tasks)) else 1)

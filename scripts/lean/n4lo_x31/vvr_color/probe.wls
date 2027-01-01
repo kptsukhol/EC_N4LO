@@ -13,11 +13,11 @@ exact=AssociationThread[colors,Get[#<>"/kira.wl"]&/@colors];
 expected=Keys[exact[First[colors]]];
 results=(ToExpression/@targets)//.tables;
 check[Union[results/.Dispatch@Thread[expected->0]]=={0},"incomplete direct substitution"];
-inputs=Map[Function[row,With[{den=ToExpression[row["den"]]},Map[ToExpression[#]/den&,row["num"]]]],rows];
+$HistoryLength=0;
 Do[
  {dim,f,g}=point;
  rules={d->dim,u->1-f-g,v->f,w->g,y->f,z->g};
- values=inputs/.rules;
+ values=Block[{d=dim,u=1-f-g,v=f,w=g},Map[Function[row,With[{den=ToExpression[row["den"]]},Map[ToExpression[#]/den&,row["num"]]]],rows]];
  raw=results/.rules;
  Do[
   weights=Merge[MapThread[Lookup[#1["colors"],col,0] #2/8&,{rows,values}],Total];
