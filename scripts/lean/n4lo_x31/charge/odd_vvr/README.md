@@ -90,3 +90,51 @@ FORM, Kira 3.1 and Fermat. The Linux launcher applies the repository's
 Each invocation creates a fresh subdirectory and compares the analytic
 rows to the stored files. The full replay also checks the source manifest
 and all projected master rows.
+
+## Connected FFF, FFA and FAA projection
+
+The pure-color source uses 60 double chords and 95 gluon or ghost
+graphs. The cut includes both tree orders, both primary tags and both
+placements of the three-form. The 1/4 factor described above is put
+into each spin polynomial, preserving the integer color units. The
+quartic contraction uses the three pair orderings (a,b,c,d), (a,c,b,d)
+and (a,d,b,c). There are 1,240 numerators. Direct gamma matrices with
+explicit metric contractions at d = 4 and 6 agree with the FORM
+expressions within 7.6 × 10⁻¹² scaled by max(1, |reference|). Interchanging
+VA and AV has a maximum scaled residual of 1.1 × 10⁻¹³ at d = 4. The two
+placements differ at d = 6, so keep both in dimensional regularization.
+
+The corrected source and the Kira inputs have identical scalar support.
+The master projection starts with 5,638 distinct targets in FFF, 6,423
+in FFA and 5,927 in FAA. Across the three colors there are 6,978 targets.
+The energy tables supply 4,013 and the new selection contains 2,965.
+Each momentum routing and both numerator hashes are in pure.routes.json.gz.
+
+The compact projection groups repeated denominators and uses python-flint
+over Q(d,y,z) after setting u = 1−y−z, v = y and w = z. It combines
+coefficients before and after each round of IBP substitutions. The
+original Wolfram code performs the change of basis and checks its inverse.
+As a control on the implementation, applying both reductions to FFf and
+FAf gave equal rational functions for all 55 coefficients and for the
+transformed PA, NA, NB and PE rows. The probe compares the ungrouped
+sources and Kira rules to the reduced coefficients at two rational points.
+
+Use a new directory as the argument to the following commands. The
+input tables and environment are as above. The source generator uses
+four FORM workers. The remaining stages are serial apart from Kira's
+two workers.
+
+~~~bash
+cd "$EC_HOME/scripts/lean/n4lo_x31/charge/odd_vvr"
+w=$(mktemp -d)
+export COLORS="FFF FFA FAA"
+python3 -B pure.py "$w"
+python3 -B guard.py python3 -B pure_check.py "$w"
+bash map.sh "$w"
+python3 -B guard.py python3 -B pure_manifest.py "$w"
+cmp "$w/routes.json.gz" pure.routes.json.gz
+bash reduce.sh "$w"
+bash compact.sh "$w"
+bash probe.sh "$w"
+bash integrate.sh "$w"
+~~~

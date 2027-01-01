@@ -47,11 +47,24 @@ $$
 At fourth order the $F^4,QFA,QFF$ shifts vanish. For $Ff^3$ we use
 $x_{13}[F],x_{22}[Ff],x_{31}[Fff]$ from the independent timelike chain.
 The [NNLO charge cuts](../../../../../scripts/lean/n4lo_x40/dis/charge/even_x22/even_x22.md)
-give $x_{22}$ for all three colors. The eight remaining physical rows
-contain five explicit $x_{31}$ symbols in X_formula and aQ_formula.
+give $x_{22}$ for all three colors. The intermediate file retains five explicit $x_{31}$ symbols
+in X_formula and aQ_formula. [Timelike integration](../../../n4lo_x31/charge/even_x31.json)
+fixes them all. For SU(3), set $F=4/3$, $A=3$, $f=n_f/2$,
+$QFA=5/2$ and $QFF=5n_f/36$. The [physical coefficients](physical_even.json)
+then give
+
+$$
+[({\alpha_s}/{\pi})^4] X =
+ -8071.92447469 + 1749.96487810 n_f -106.50729515 n_f^2 + 1.77810374713 n_f^3 .
+$$
+
+This polynomial divides $X_{40}$ by $4^4$. At $n_f=5$ the result is
+$-1762.51949467$. Multiply by $-3/2$ for the angular coefficient $a_Q$.
+
+
 The coefficients of FFFA, FFAA, FAAA under physical_beta0_zero use the
 formal substitution $f=11 A/4$ after matching, with both quartic tensors
-left separate. The unknowns cancel in these three combinations. The
+left separate. The $x_{31}$ terms cancel in these three combinations. The
 epsilon coefficients of DIS and the timelike cut slopes differ.
 
 ## Replay and checks

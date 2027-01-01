@@ -10,8 +10,12 @@ The [spin-one DIS calculation](results/lean/n4lo_x40/dis/charge/README.md)
 gives all 12 connected fourth-order critical color coefficients for each
 of the [parity-even charged current](results/lean/n4lo_x40/dis/charge/even.json)
 and [parity-odd vector–axial dipole](results/lean/n4lo_x40/dis/charge/odd.json).
-Each has four individual four-dimensional coefficients and three additional
-physical linear combinations. Five timelike slopes per parity remain open.
+The [timelike cuts](results/lean/n4lo_x31/charge/README.md) give
+[all 12 physical even coefficients](results/lean/n4lo_x40/dis/charge/physical_even.json)
+and [six physical odd coefficients](results/lean/n4lo_x40/dis/charge/physical_odd.json).
+The latter also admit three further linear combinations at $\beta_0=0$.
+See the [phase check](results/lean/n4lo_x40/dis/charge/phase.md) for the
+Hermitian dipole and the cut notes for the endpoint assumptions.
 
 ## Results
 

@@ -2,7 +2,7 @@
 from integrate import *
 from catalog import signature,apply,UNIT
 
-def verify(graphs_file, result):
+def verify(graphs_file, result, *, reduced_only=False):
     graphs=json.loads(graphs_file.read_bytes())
     assert result['source']==digest(graphs_file)
     rows={}
@@ -23,7 +23,8 @@ def verify(graphs_file, result):
         for row in group['rows'].values():
             assert (row['D'].keys()|row['V'].keys()) <= ids
     assert rows.keys()==graphs.keys()
-    assert json.loads(json.dumps(sum_rows(rows,graphs)))==result['totals']
+    if not reduced_only:
+        assert json.loads(json.dumps(sum_rows(rows,graphs)))==result['totals']
     print(len(rows),'rows and',sum(r['count'] for r in rows.values()),'targets verified')
 
 

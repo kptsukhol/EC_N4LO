@@ -66,7 +66,7 @@ def project(wd,graphs,more=0):
             seeds+=f'        - {{topologies: [{f}], sectors: [{sector}], r: {r}, s: {max(rank,1)+more}, d: {dots}}}\n'
         selection+=f'          - [{f},{f}]\n'
     (cfg/'integralfamilies.yaml').write_text(fam)
-    if all(gid.startswith(('chord_','gluon_')) for gid,g in graphs.values()) and not more:
+    if all(gid.startswith(('chord_','gluon_','four','vtriangle','quartic')) for gid,g in graphs.values()) and not more:
         truncation=1+min(sum(n>0 for n in indices(t))-sum(max(0,-n) for n in indices(t))
                          for gid,g in graphs.values() for t in targets(g))
         assert truncation in (4,5)
@@ -96,7 +96,8 @@ def worker(task):
             return True
         if shutil.disk_usage(wd).free < 14*guard.GIB:
             raise OSError('low scratch')
-        resource.setrlimit(resource.RLIMIT_STACK,(2**21,2**21))
+        stack=int(os.getenv('VERTEX_STACK_KB',2048))*1024
+        resource.setrlimit(resource.RLIMIT_STACK,(stack,stack))
         resource.setrlimit(resource.RLIMIT_CORE,(0,0))
         programs=Path.home()/'programs'
         kira=programs/'kira-3.1/bin/kira'

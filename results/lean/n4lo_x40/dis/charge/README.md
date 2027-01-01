@@ -21,7 +21,10 @@ $QFF=n_f d_F^{abcd}d_F^{abcd}/N_F$. Both $X$ have tree value one.
 * The odd dipole is $X=F_A/F_{A,\mathrm{Born}}$ for the single trace
   $\operatorname{tr}(Q\{R,T\})$ in the three-form prescription, without
   inclusive rate division. Disconnected flavor traces, singlet axial
-  mixing and massive quarks require separate calculations.
+  mixing and massive quarks require separate calculations. The
+  [ordered continuation](phase.md) fixes the real interference phase.
+  The maximal-flavor absorptive test checks its linear term through
+  fourth order. The quadratic term follows from Hermitian averaging.
 * The critical column is $[a^4]X(a,\epsilon_*)$ with
   $\epsilon_*=-\beta_0a-\beta_1a^2-\beta_2a^3+\cdots$. The physical column
   is $[a^4]X(a,0)$. Each open entry depends on at least one

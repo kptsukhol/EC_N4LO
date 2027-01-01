@@ -37,7 +37,7 @@ mode imports a DIS result. In the default mode with bare fourth-order rows
 program checks all required lower rows, axial RG, Laurent poles and the
 previous charge coefficients after assembly.
 
-The fourth-order physical results currently available are
+The four physical coefficients fixed by the spin-one and leading-flavor inputs alone are
 \[
  X_{FFFF}=X_{QFA}=X_{QFF}=0,\qquad
  X_{Ffff}=\frac{25984}{27}\zeta_3-\frac{512}{3}\zeta_2\zeta_3
@@ -59,10 +59,11 @@ unknown the physical output is named X_formula. Writing
  -\beta_0^2 x_{22}-2\beta_0\beta_1 x_{12}+\beta_0^3 x_{13}.
 \]
 The extra NNLO slopes FF and FA come from the [direct cuts](../../../../../scripts/lean/n4lo_x40/dis/charge/odd_x22/x22.md).
-The placeholders x31FFF, x31FFA, x31FAA, x31FFf, x31FAf
-are the remaining cut inputs. To supply one, add its color key and a
-coefficient string without ep to additional_slopes in odd_inputs.json.
-All lower slopes and postchecks have separate provenance there.
+The intermediate DIS file retains x31FFF, x31FFA, x31FAA, x31FFf and
+x31FAf as separate variables. The [timelike assembly](../../../n4lo_x31/charge/odd_x31.json)
+supplies each completed coefficient to match_cuts.py. The
+[physical dipole](physical_odd.json) records the exact matching results.
+The [ordered phase check](phase.md) explains the real projection.
 
 With all fourth-order rows present, physical_beta0_zero reports three more
 independent four-dimensional combinations. Set \(r=11/4\) and formally

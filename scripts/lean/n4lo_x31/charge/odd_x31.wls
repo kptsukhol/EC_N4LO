@@ -10,9 +10,9 @@ fmt[x_]:=StringReplace[ToString[Expand[x],InputForm],"^"->"**"];
 norm[x_]:=Expand[x/.{z4->2z2^2/5,z6->8z2^3/35}];
 read[x_String]:=Module[{s,v},
  s=StringReplace[x,{"**"->"^","Pi^6"->"(216*z2^3)","Pi^4"->"(36*z2^2)","Pi^2"->"(6*z2)",
- "Zeta[3]"->"z3","Zeta[5]"->"z5",WhitespaceCharacter->""}];
- check[StringMatchQ[s,RegularExpression["(?:[0-9+*/^()e-]|z[2-6]|hFFf|hFAf)+"]],{"input",x}];
- v=ToExpression[s];check[FreeQ[v,$Failed|_Real|Indeterminate|_DirectedInfinity]&&Complement[Variables[Expand[e^6 v]],{e,z2,z3,z4,z5,z6,hFFf,hFAf}]==={},x];norm[v]];
+ "Zeta[3]"->"z3","Zeta[5]"->"z5","Zeta[7]"->"z7",WhitespaceCharacter->""}];
+ check[StringMatchQ[s,RegularExpression["(?:[0-9+*/^()e-]|z[2-7]|hFFf|hFAf|ln2|h[1357]+|g[a-e]+)+"]],{"input",x}];
+ v=ToExpression[s];check[FreeQ[v,$Failed|_Real|Indeterminate|_DirectedInfinity]&&AllTrue[Variables[Expand[e^6 v]],StringMatchQ[ToString[#,InputForm],RegularExpression["e|z[2-7]|hFFf|hFAf|ln2|h[1357]+|g[a-e]+"]]&],x];norm[v]];
 read[x_Integer]:=x;
 unpack[a_,lo_,hi_]:=Module[{},
  check[AssociationQ[a]&&Sort[Keys[a]]===Sort[ToString/@Range[lo,hi]],{"powers",a}];
@@ -44,7 +44,8 @@ fin2=22cf^2-107cf ca/9+4cf tf/9;
 a2=ms2+fin2;
 ms3=cf^2 tf 64/(9e)+cf ca tf (352/(27e^2)-1664/(81e))+cf tf^2(32/(81e)-64/(27e^2));
 fin3=cf^2 tf(-124/27-64 z3/3)+cf ca tf(712/81+64 z3/3)+cf tf^2 208/81;
-(* Only flavors with at least one power of tf are extracted at a^3. *)
+ms3+=cf ca^2(3578/(81e)-484/(27e^2))-308 cf^2 ca/(9e);
+fin3+=cf ca^2(56z3-2147/27)+cf^2 ca(5834/27-160z3)+cf^3(96z3-370/3);
 a3=ms3+fin3+a1 ms2;
 check[Expand[b1+a1-cf ch["X 1"]]===0,"X1"];
 ct2=cut[-beta0 b1/e+a1 b1+a2,2];
@@ -60,9 +61,22 @@ vertex=load[FileNameJoin[{home,"scripts/lean/n4lo_x31/charge/odd-vertex/q31.json
 direct=load[FileNameJoin[{home,"results/lean/n4lo_x31/charge/vertex/vertex.json"}]];
 check[Sort[Keys[direct]]===Sort[{"FFf","FAf"}],"direct vertex colors"];
 path=Environment["Q31_ODD_CUTS"];input=load[path];
-check[Sort[Keys[input]]===Sort[{"FFf","FAf"}],"cut colors"];
+pure=Complement[Keys[input],{"FFf","FAf"}];
+check[ContainsAll[Keys[input],{"FFf","FAf"}]&&SubsetQ[{"FFF","FFA","FAA"},pure],"cut colors"];
+If[pure=!={},
+ vp=Environment["Q31_ODD_VERTEX"];
+ If[!StringQ[vp],vp=FileNameJoin[{home,"results/lean/n4lo_x31/charge/vertex/pure/FAA.json"}]];
+ vg=load[vp];check[ContainsAll[Keys[vg["VVV"]],pure],"pure vertices"];
+ cr=load[FileNameJoin[{home,"scripts/lean/n4lo_x31/charge/odd-vertex/cross.json"}]]["B12_bare"];
+ phase=Sum[(-54z2)^j e^(2j)/(2j)!,{j,0,3}]];
 assembled=<||>;
 Do[
+ If[MemberQ[pure,c],
+   vvv=real[vg["VVV"][c]];
+   eu=Total@Table[real[vg["totals"][c<>k]["coeff"]],{k,{"_V","_D"}}];
+   check[cut[phase eu+read[cr[c]],1]===vvv,{"timelike vertex",c}];
+   terms=Map[real,input[c]["real"]];
+   check[Sort[Keys[terms]]===Sort[{"RRR","VRR","VVR","VVstarR"}],{"cut count",c}],
  vvv=read[vertex["B_bare"][c]];
  check[Expand[vvv-read[vertex["B12_bare"][c]]-read[vertex["B30_bare"][c]]]===0,{"VVV",c}];
  If[c==="Fff",check[vvv===ch["V 2"],"Fff VVV"];terms=<|"VRR"->ch["R 2"]|>,
@@ -72,24 +86,24 @@ Do[
    check[Expand[vvv/.h->hval]===real[direct[c]["VVV"]],{"direct fermionic form factors",c}];
    vvv=real[direct[c]["VVV"]];
    terms=Map[real,input[c]["real"]];
-   check[Sort[Keys[terms]]===Sort[{"RRR","VRR","VVR"}],{"cut count",c}]];
+   check[Sort[Keys[terms]]===Sort[{"RRR","VRR","VVR"}],{"cut count",c}]]];
  bare=Expand[Total[Values[terms]]+vvv];
  total=Expand[bare+proj[ct3,c]];
  check[Exponent[total,e]<=1,{"upper depth",c}];
  check[PolynomialQ[total,e],{"uncancelled poles",c,col[total,-6,-1]}];
  x30=Coefficient[total,e,0];x31=Coefficient[total,e,1];
- check[Complement[Variables[{x30,x31}],{z2,z3,z5}]==={},{"transverse input or basis",c}];
+ check[Complement[Variables[{x30,x31}],{z2,z3,z5,z7}]==={},{"transverse input or basis",c,Complement[Variables[{x30,x31}],{z2,z3,z5,z7}]}];
  If[c==="Fff",check[total===ch["X 3"],"independent Fff assembly"]];
  assembled[c]=<|"VVV"->col[vvv,-6,1],"bare"->col[bare,-6,1],"coupling_CT"->col[proj[coupling,c],-2,1],
  "axial_CT"->col[proj[axial,c],-2,1],"pole_residual"->col[total,-6,-1],"X30"->fmt[x30],"X31"->fmt[x31]|>,
- {c,{"Fff","FFf","FAf"}}];
+ {c,Join[{"Fff","FFf","FAf"},Sort[pure]]}];
 (* A posteriori comparisons. *)
 prior=load[FileNameJoin[{src,"odd_inputs.json"}]]["postcheck"];
 dis=load[FileNameJoin[{res,"odd.json"}]]["detector"];
 Do[
  val=read[assembled[c]["X30"]];
  check[val===read[prior[c]]&&val===read[dis[c]["X"]],{"X30",c,val}],{c,Keys[assembled]}];
-out=<|"scope"->"Born-normalized VA, a=alpha_s/(4 pi), f=TF nf. Three-loop fermionic vertices evaluated directly in d dimensions.",
+out=<|"scope"->"Born-normalized VA, a=alpha_s/(4 pi), f=TF nf. Three-loop vertices in the supplied color channels evaluated directly in d dimensions.",
  "assembled"->assembled,"pending_VRR"->{},"all_poles_checked"->Keys[assembled],
  "X30_checked"->Keys[assembled]|>;
 WriteString["stdout",ExportString[out,"RawJSON"],"\n"];

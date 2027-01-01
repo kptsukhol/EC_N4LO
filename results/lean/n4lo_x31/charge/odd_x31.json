@@ -1,5 +1,5 @@
 {
-	"scope":"Born-normalized VA, a=alpha_s\/(4 pi), f=TF nf. Three-loop fermionic vertices evaluated directly in d dimensions.",
+	"scope":"Born-normalized VA, a=alpha_s\/(4 pi), f=TF nf. Three-loop vertices in the supplied color channels evaluated directly in d dimensions.",
 	"assembled":{
 		"Fff":{
 			"VVV":{

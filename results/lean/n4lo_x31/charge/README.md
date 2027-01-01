@@ -63,6 +63,12 @@ remote pilot and the remaining MIT arrays 8156357, 8156362–64, 8156522–24,
 8156828–29 and 8156920–22. The plans retain retries separately. No solver
 databases are included.
 
+The odd pure-color extension adds 3,187 quark-exchange targets and
+1,367 gluon targets after sharing existing reductions. All 424 and 290
+projects exported from MIT arrays 8157209–11 and 8157688–90. Residual
+masters in their original propagator families require a separate IBP
+step before evaluation.
+
 A new exact identity from the five-propagator family removes spurious
 depth requirements. For stripped tagged moments $M_i$ it reads
 
@@ -78,6 +84,16 @@ and against the independently integrated moments through $\epsilon^5$.
 After substitution the first four rows on the right need only order four
 and row 50 needs order six. The [RRR](rrr) and [VRR](vrr) archives give
 the actual required orders and rational weights per color.
+
+### Endpoint dependence
+
+The FFF, FFA and FAA slopes use the
+[small-x projection](../tagged/README.md#small-x-projection-and-its-checks)
+on the tagged scalar solutions. The five-parton cuts use rows 462 and
+653 and the even four-parton cuts use rows 383, 386, 398 and 408.
+The calculation assumes the remaining nonzero-slope branches of those
+solutions are correct. The single-flavor FFf and FAf cuts use none of
+these six rows. See the individual depth records in each archive.
 
 ## Replay
 
@@ -121,9 +137,17 @@ are optional when using the compact results above.
 ~~~bash
 python3 -B "$s/charge/five.py" "$w/rrr" FFf FAf FFF FFA FAA --workers 5
 python3 -B "$s/charge/five.py" "$w/rrr" OFFf OFAf
+export VA_FIVE="$w"
+mkdir -p "$w/odd-exchange" "$w/odd-gluon"
+cp "$s/charge/odd-rrr/color.json" "$w/odd-exchange/"
+for step in source check collect; do
+  python3 -B "$s/charge/odd-rrr/$step.py" "$w/odd-exchange" exchange
+  python3 -B "$s/charge/odd-gluon/$step.py" "$w/odd-gluon"
+done
+python3 -B "$s/charge/five.py" "$w/rrr" OFFF OFFA OFAA --workers 3
 python3 -B "$s/charge/dot356.py" "$w/p356"
 echo '[]' > "$w/omit.json"
-for b in first other odd; do
+for b in first other odd ex gg; do
   xz -dc "$r/plans/$b.json.xz" > "$w/$b.json"
   python3 -B "$s/batch.py" "$w/$b.json" "$w/omit.json" "$w/$b/vrun" "$cpus" 16
 done

@@ -57,7 +57,7 @@ runs assembly and verification serially.
 
     OUT=$(mktemp -d)
     python3 -B guard.py "$OUT"
-    for c in FFF FFA FAA; do cmp "$OUT/O$c.json" "O$c.json"; done
+    for c in FFF FFA FAA; do xz -dc "$EC_HOME/results/lean/n4lo_x31/charge/vrr_sources/O$c.json.xz" | cmp "$OUT/O$c.json" -; done
 
 FORM sorts after each vector substitution, shortest linear combinations
 first. Each of the six pilot topologies gave identical results with
@@ -83,7 +83,8 @@ post-collection color identity holds separately for every one
 of the 53,992 powers of d across those targets. Recheck the stored
 sector tables with standard Python using
 
-    python3 -B check_sectors.py . | cmp - sector_checks.json
+    cp report.json "$OUT/"
+    python3 -B check_sectors.py "$OUT" | cmp - sector_checks.json
 
 The measured maximum errors scaled by max(1, |reference|) were below
 3.2 × 10⁻¹⁵ for individual traces, 4.3 × 10⁻¹⁵ for grouped polynomials

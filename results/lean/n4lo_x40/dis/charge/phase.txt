@@ -1,0 +1,6 @@
+Im 1 4*e*Pi + 10*e^2*Pi + 22*e^3*Pi - e^3*Pi^3
+Im 2 (-128*e*Pi)/9 - (2116*e^2*Pi)/27 + (4*e^2*Pi^3)/3
+Im 3 (4672*e*Pi)/81
+Im 4 0
+Im critical (16*a^2*Pi)/3 - (32*a^3*Pi)/27 - (832*a^4*Pi)/81
+Hermitian t^2 11/4 - (5*Pi^2)/6

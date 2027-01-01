@@ -18,7 +18,7 @@ def sources(c):
     if c.startswith('O'):
         files = [HERE/'vrr_sources'/f'{c}.json.xz']
         if c!='OFFf':
-            files.append(HERE/'vrr_sources/OGFAf.json.xz')
+            files.append(HERE/f'vrr_sources/OG{c[1:]}.json.xz')
         return files
     return [HERE/'vrr_sources'/f'{prefix}{c}.json.xz'
             for prefix in ('P' if c=='FFf' else 'PG')]
@@ -35,7 +35,12 @@ def integrate(c,cache,known,dotted):
     primary,requests = apply(rows,cache)
     if requests:
         return None
-    weights = dots.substitute(extra.substitute(primary,known=known),dotted)
+    if c.startswith("O") and "f" not in c:
+        from odd_native import substitute as signed_native
+        reduced = signed_native(primary,known=known)
+    else:
+        reduced = extra.substitute(primary,known=known)
+    weights = dots.substitute(reduced,dotted)
     substitute(weights)
     result = evaluate(weights,'VRR')
     if result['unresolved'] or 1 not in result['evaluated_part']:

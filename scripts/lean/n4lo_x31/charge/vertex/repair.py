@@ -10,17 +10,32 @@ from integrate import HEAD,decode,parse
 def plan(path):
     graphs=json.loads((path/'graphs.json').read_text())
     known=set()
+    unresolved=set()
+    reduced=set()
     required=set()
     for file in [*(path/'results').glob('*/kira_*.m'),*(path/'close').glob('*/results/*/kira_*.m')]:
-        known.update(l.split()[0] for l in (file.parent/'masters.final').read_text().splitlines() if l)
+        for line in (file.parent/'masters.final').read_text().splitlines():
+            if not line.strip():
+                continue
+            name=line.split()[0]
+            known.add(name)
+            if not set(decode(name)[1]) <= {0,1}:
+                unresolved.add(name)
         for k,row in parse(file):
             known.add(k)
+            if row.keys()!={k}:
+                reduced.add(k)
             required.update(row)
+    extra=(required-known)|((required&unresolved)-reduced)
+    yield from jobs(path,graphs,extra)
+
+
+def jobs(path,graphs,extra):
     groups=defaultdict(list)
-    for key in sorted(required-known):
+    for key in sorted(extra):
         fam,ns=decode(key)
         groups[fam,sum(1<<i for i,v in enumerate(ns) if v>0)].append(ns)
-    print('extra targets',len(required-known),'groups',len(groups),flush=True)
+    print('extra targets',len(extra),'groups',len(groups),flush=True)
     for (fam,sector),ns in groups.items():
         gid,g=graphs[fam]
         data=dict(g,D={','.join(map(str,a)):'1' for a in ns},V={},base=[max(0,*a) for a in zip(*ns)])
