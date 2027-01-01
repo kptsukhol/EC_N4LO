@@ -17,7 +17,8 @@ def combine(pairs):
         g=bot.gcd(q)
         top=top*(q/g)+p*(bot/g)
         bot=bot*(q/g)
-    g=top.gcd(bot)
+    # FLINT returns a monic gcd over Q. Cancel the common scalar as well.
+    g=top.gcd(bot)*bot.leading_coefficient()
     return top/g,bot/g
 
 def collect(rows,colors):

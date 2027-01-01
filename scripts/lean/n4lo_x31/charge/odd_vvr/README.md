@@ -1,4 +1,4 @@
-# Connected parity-odd three-particle cut with a fermion loop
+# Connected parity-odd two-loop interference with the three-particle tree
 
 The file VVR.json contains the bare two-loop times tree VA charge
 dipole in the FFf and FAf channels at a³. Use a = αs/(4π), F = CF,
@@ -110,6 +110,16 @@ in FFA and 5,927 in FAA. Across the three colors there are 6,978 targets.
 The energy tables supply 4,013 and the new selection contains 2,965.
 Each momentum routing and both numerator hashes are in pure.routes.json.gz.
 
+After two rounds of follow-up reductions (26 targets and one target),
+Kira left four rank-four integrals in NA sector 62 as local masters.
+The rank-three window did not cover them. The final pass checks all
+right-hand sides against the original 55 masters, and seeds sector 62
+at $(r,s,d_{\rm dots})=(6,4,1)$ and $(7,2,2)$. Its four rules leave
+no additional masters. Both the projection and the rational probes
+include these rules. The Kira process group peaked at 2,518 MiB in the
+main reduction. Its local limit is 4 GiB with the 20/5 GiB account
+guard unchanged.
+
 The compact projection groups repeated denominators and uses python-flint
 over Q(d,y,z) after setting u = 1−y−z, v = y and w = z. It combines
 coefficients before and after each round of IBP substitutions. The
@@ -119,7 +129,29 @@ FAf gave equal rational functions for all 55 coefficients and for the
 transformed PA, NA, NB and PE rows. The probe compares the ungrouped
 sources and Kira rules to the reduced coefficients at two rational points.
 
-Use a new directory as the argument to the following commands. The
+The three color directories store the transformed coefficients of
+the PA, NA, NB and PE integrals. They precede phase-space integration.
+The two probes checked all 55 coefficients for each color at each point.
+The replay makes the denominators monic in the multivariate polynomial
+ring to remove large common scalar factors. Exact cross multiplication
+verified all 165 results against the original fractions.
+
+To start from the archived basis coefficients, use the same EC_COLOR
+environment as above and a fresh scratch directory. This step needs no
+solver databases.
+
+~~~bash
+cd "$EC_HOME/scripts/lean/n4lo_x31/charge/odd_vvr"
+w=$(mktemp -d)
+export COLORS="FFF FFA FAA"
+for c in $COLORS; do
+  mkdir "$w/$c"
+  cp "$c"/{pa_total.wl.gz,na_total.wl.gz,nb_total.wl.gz,pe_extra.wl} "$w/$c/"
+done
+bash integrate.sh "$w"
+~~~
+
+For the full reduction use a new directory as follows. The
 input tables and environment are as above. The source generator uses
 four FORM workers. The remaining stages are serial apart from Kira's
 two workers.
