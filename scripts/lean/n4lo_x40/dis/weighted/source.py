@@ -119,6 +119,9 @@ def graph(rows):
 
 
 def projection(rows,key,top,color):
+    if color and color.startswith(("cB","cV")):
+        from charge import graphs
+        return graphs.projection(key,top,color)
     if color and color.startswith('sea'):
         return sea.projection(key,top,color)
     if color in ('intFFAA','intFAAA','intQFA'):
@@ -136,7 +139,7 @@ def prepare(root, key, top, color=None):
     assert __debug__ and key in ('4q','4g')
     dest = (root/color if color else root)/key/top
     dest.mkdir(parents=True, exist_ok=True)
-    glue = color in ('intFFAA','intFAAA','intQFA') or bool(color and color.startswith('sea'))
+    glue = color in ('intFFAA','intFAAA','intQFA') or bool(color and color.startswith(('sea','cB','cV')))
     rows = [] if glue else jobs(key).get(top,[])
     vx, meta, weights = projection(rows,key,top,color)
     folder, gid, item, r, entry = chart(top, vx, dest/'routes')
@@ -161,7 +164,7 @@ def prepare(root, key, top, color=None):
         with (dest/'words').open() as inp:
             if glue:
                 # Stream the expanded words. Some gluon families exceed 6 million terms.
-                with subprocess.Popen([kernel],stdin=inp,stdout=subprocess.PIPE) as pipe:
+                with subprocess.Popen([kernel,meta['mode']] if 'mode' in meta else [kernel],stdin=inp,stdout=subprocess.PIPE) as pipe:
                     with pipe.stdout:
                         count=int(subprocess.check_output(cmd,stdin=pipe.stdout))
                     if pipe.wait():

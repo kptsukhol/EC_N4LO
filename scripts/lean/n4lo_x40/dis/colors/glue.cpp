@@ -111,6 +111,10 @@ struct Links {
     }
 };
 
+// Spin-one forward moments with an open quark on the current trace.
+enum Mode { energy, bjorken, axial, ward };
+Mode mode=energy;
+
 struct Graph {
     int order,m,j,L,cut,nv;
     int cycles=1;
@@ -123,7 +127,7 @@ struct Graph {
 
     void read(){
         cin>>m>>j>>L>>cut>>nv;
-        assert(cin && order>=-4 && order<=4 && abs(order)>=2 && 4<=m && m<=10 && j>0 && j<m);
+        assert(cin && order>=-4 && order<=4 && abs(order)>=(mode==energy?2:1) && 4<=m && m<=10 && j>0 && j<m);
         assert(L>=m && L<=14 && cut>=0 && cut<L && 0<=nv && nv<=6);
         // A negative order prefixes the edge table with the cycle count
         // and lengths. Vertex and edge numbers remain global, including j.
@@ -311,6 +315,10 @@ struct Graph {
             trace[n++]=k[i];trace[n++]=a.slash[i];
             if(k[i]>=16 && k[i]<21)dummy=max(dummy,k[i]+1);
         }
+        if(mode!=energy){
+            assert(cut<=m && a.slash[cut-1]==P && nd==k[10]);
+            assert(count(trace,trace+n,P)==1 && !count(k.begin(),k.begin()+m+k[10],P));
+        }
         // A closed metric loop can multiply any trace, once per loop.
         assert(n+2*k[11]<=int(sizeof(trace)));
         for(int i=0;i<k[11];i++){
@@ -323,6 +331,35 @@ struct Graph {
             {1,0,0,21,22,21,22},{1,0,0,21,22,22,21},{1,0,0,21,21,22,22},
             {-2,-1,0,21,21,0,0},{-1,0,1,21,21,22,22},{0,1,1,21,21,0,0}
         };
+        if(mode!=energy){
+            // Rows: coefficient, mu, target slash index, gamma(s) at nu.
+            // B uses QQ-g. The 3-form is Q/ gamma_mu gamma_al
+            // - Q_mu gamma_al + Q_al gamma_mu - g_mu,al Q/.
+            static constexpr int rows[][6]={
+                {1,0,0,0}, {-1,21,0,21},
+                {1,22,21,0,22,21}, {-1,0,21,21}, {1,22,0,22}, {-1,21,21,0}
+            };
+            for(int t=mode==axial?2:0;t<(mode==axial?6:mode==ward?1:2);t++){
+                const int* p=rows[t];
+                Word w{};
+                w[1]=a.size;
+                copy_n(a.den,a.size,w.begin()+2);
+                w[2+a.size]=nd/2;
+                copy_n(&k[m],nd,w.begin()+3+a.size);
+                int l=3+a.size+nd;
+                w[l]=n+(t==2?2:0);
+                assert(l+1+w[l]<=int(w.size()));
+                auto out=w.begin()+l+1;
+                for(int i=0;i<n;i++){
+                    int x=trace[i];
+                    if(x==NU)out=copy_n(p+3,t==2?3:1,out);
+                    else *out++=x==MU?p[1]:x==P?p[2]:x;
+                }
+                auto& coeff=output[w][0];
+                coeff=add(coeff,mul(weight,p[0]));
+            }
+            return;
+        }
         for(int t=0;t<(order==4?4:6);t++){
             const int* p=labels[t];
             B spin[32]; int h=5;
@@ -363,13 +400,21 @@ struct Graph {
         insertions();
         for(const auto& [k,c]:polynomial)if(c){
             int degree=count(k.begin(),k.begin()+m+k[10],P);
-            for(auto& a:inserts[2-degree])project(k,a,mul(c,a.weight));
+            if(mode!=energy && degree)continue;
+            for(auto& a:inserts[mode==energy?2-degree:1])project(k,a,mul(c,a.weight));
             if(output.size()>1000000)flush_words();
         }
     }
 };
 
-int main(){
+int main(int argc,char** argv){
+    if(argc==2){
+        string option=argv[1];
+        if(option=="B")mode=bjorken;
+        else if(option=="V")mode=axial;
+        else if(option=="W")mode=ward;
+        else return 2;
+    }else if(argc!=1)return 2;
     ios::sync_with_stdio(false);cin.tie(nullptr);
     while(cin>>ws && !cin.eof()){
         Graph g;cin>>g.order;g.run();

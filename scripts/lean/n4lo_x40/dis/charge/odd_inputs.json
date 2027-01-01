@@ -1,0 +1,56 @@
+{
+ "scope": "Massless connected V O[3] charge dipole. a=alpha_s/(4*pi), f=TF nf, full dimensional Born division at mu=Q. No positive-epsilon finite axial counterterms.",
+ "current_source": "soft_nnnlo_other_colors/analytic_inputs.json v1_star, v2_star and v3_star_by_color",
+ "current": {
+  "F": "3",
+  "FF": "-3/2",
+  "FA": "44*z3-21",
+  "Ff": "8-16*z3",
+  "FFF": "-69/2",
+  "FFA": "242*z3-440*z5+126",
+  "FAA": "4304*z3/9-242*z4+220*z5/3-13729/108",
+  "FFf": "-88*z3+160*z5-31",
+  "FAf": "-3152*z3/9+176*z4-80*z5/3+1696/27",
+  "Fff": "320*z3/9-32*z4-76/27"
+ },
+ "cut_source": "Conformal bridge results/lean/charge_bridge/pilot/bridge.json x11 and x12, charge_detector_independent/final_assembly/forward_frozen.json charge_detector FF and FA, charge_flow_detector_nf/result.json x21_Ff, leading-flavor direct cut odd.txt X1 through X3 for terms of total degree four, x22.json FF and FA X[2] direct odd NNLO cuts",
+ "cut_slopes": {
+  "F": "(21-24*z3)*ep+(157/2-14*z2-36*z3-36*z4)*ep**2+ep**3*(1055/4-147*z2/2-54*z4-316*z3/3+84*z2*z3-168*z5)",
+  "FF": "(88*z2-142*z3-220*z4+360*z5-763/6)*ep",
+  "FA": "(-188*z2/3-512*z3+22*z4-60*z5+19103/54)*ep",
+  "Ff": "(16*z2/3+176*z3+24*z4-2438/27)*ep+ep**2*(-61099/81+158*z2+264*z4+776*z3-320*z2*z3+592*z5)",
+  "Fff": "ep*(379088/729-2080*z2/27-608*z4/3-42688*z3/27+1216*z2*z3/3-2560*z5/3)"
+ },
+ "postcheck_source": "Conformal bridge results/lean/charge_detector_independent/final_assembly/comparison.json c3 and earlier direct charge cuts, used after assembly, leading-flavor independent direct cut odd.txt X4",
+ "postcheck": {
+  "F": "0",
+  "FF": "0",
+  "FA": "-44*z3",
+  "Ff": "16*z3",
+  "FFF": "0",
+  "FFA": "968*z2/3-396*z3-2420*z4/3+880*z5",
+  "FAA": "-176*z2-10684*z3/9+968*z4/3",
+  "FFf": "-352*z2/3+192*z3+880*z4/3-320*z5",
+  "FAf": "64*z2+7504*z3/9-352*z4/3",
+  "Fff": "-1216*z3/9",
+  "Ffff": "25984*z3/27-512*z2*z3/3+1280*z5/3"
+ },
+ "additional_slopes": {
+  "FF": "-6151/12 + (343*(6*z2))/3 - (199*(90*z4))/30 + (20*(945*z6))/21 - 810*z3 - (328*(6*z2)*z3)/3 + 360*z3**2 + 640*z5",
+  "FA": "891839/324 - (1685*(6*z2))/12 - (118*(90*z4))/15 - (10*(945*z6))/63 - 2576*z3 + 192*(6*z2)*z3 + 372*z3**2 - 1692*z5"
+ },
+ "fourth": [
+  "FFFF",
+  "FFFA",
+  "FFAA",
+  "FAAA",
+  "FFFf",
+  "FFAf",
+  "FAAf",
+  "FFff",
+  "FAff",
+  "Ffff",
+  "QFA",
+  "QFF"
+ ]
+}

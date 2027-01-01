@@ -4,6 +4,15 @@ This repository contains the one-point energy detector calculation for a massles
 
 The expansion uses $a=\alpha_s^{\overline{\mathrm{MS}}}(Q)/(4\pi)$, $d=4-2\epsilon$ and $f=T_F n_f$. The coefficient $X_{ij}$ multiplies $a^i\epsilon^j$ in $X=1-(3-2\epsilon)L/R$. The fourth-order energy coefficient is $A_4=-X_{40}/2$.
 
+## Charge flow
+
+The [spin-one DIS calculation](results/lean/n4lo_x40/dis/charge/README.md)
+gives all 12 connected fourth-order critical color coefficients for each
+of the [parity-even charged current](results/lean/n4lo_x40/dis/charge/even.json)
+and [parity-odd vector–axial dipole](results/lean/n4lo_x40/dis/charge/odd.json).
+Each has four individual four-dimensional coefficients and three additional
+physical linear combinations. Five timelike slopes per parity remain open.
+
 ## Results
 
 The [third-order cut calculation](results/lean/n4lo_x31/README.md) gives [all seven projections of $X_{31}$](results/lean/n4lo_x31/X31.json).

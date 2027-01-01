@@ -246,7 +246,8 @@ and the held-out control. These three fields suffice for the [archived
 result](../colors/full/QFA/weighted.json.gz).
 
 A separate fourth field (8154563_1, four CPUs, 8 GiB, prime 999994097)
-was requested while recovering that coefficient. The driver can reuse
+confirmed all 16 coefficients and the QFA and FAAA detector results.
+The driver can reuse
 completed fields via DIS_RESUME pointing at the previous family
 directory. It verifies the source, route and binary hashes before
 using any saved field. An extended pilot reproduced the exact answer.
