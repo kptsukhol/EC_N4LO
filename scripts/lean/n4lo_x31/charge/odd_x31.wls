@@ -57,6 +57,8 @@ ct3=Expand[coupling+axial];
 bareA=a-beta0 a^2/e+(beta0^2/e^2-beta1/(2e))a^3;
 check[Expand[ct3-cut[Coefficient[Expand[(1+a1 a+a2 a^2+a3 a^3)(1+bareA b1+bareA^2 b2)],a,3],1]]===0,"CT3 substitution"];
 vertex=load[FileNameJoin[{home,"scripts/lean/n4lo_x31/charge/odd-vertex/q31.json"}]]["columns"];
+direct=load[FileNameJoin[{home,"results/lean/n4lo_x31/charge/vertex/vertex.json"}]];
+check[Sort[Keys[direct]]===Sort[{"FFf","FAf"}],"direct vertex colors"];
 path=Environment["Q31_ODD_CUTS"];input=load[path];
 check[Sort[Keys[input]]===Sort[{"FFf","FAf"}],"cut colors"];
 assembled=<||>;
@@ -64,6 +66,11 @@ Do[
  vvv=read[vertex["B_bare"][c]];
  check[Expand[vvv-read[vertex["B12_bare"][c]]-read[vertex["B30_bare"][c]]]===0,{"VVV",c}];
  If[c==="Fff",check[vvv===ch["V 2"],"Fff VVV"];terms=<|"VRR"->ch["R 2"]|>,
+   h=Switch[c,"FFf",hFFf,"FAf",hFAf];
+   hval=read[direct[c]["h"]];
+   check[Complement[Variables[hval],{z2,z3,z5}]==={},"hard basis"];
+   check[Expand[vvv/.h->hval]===real[direct[c]["VVV"]],{"direct fermionic form factors",c}];
+   vvv=real[direct[c]["VVV"]];
    terms=Map[real,input[c]["real"]];
    check[Sort[Keys[terms]]===Sort[{"RRR","VRR","VVR"}],{"cut count",c}]];
  bare=Expand[Total[Values[terms]]+vvv];
@@ -71,8 +78,7 @@ Do[
  check[Exponent[total,e]<=1,{"upper depth",c}];
  check[PolynomialQ[total,e],{"uncancelled poles",c,col[total,-6,-1]}];
  x30=Coefficient[total,e,0];x31=Coefficient[total,e,1];
- h=Switch[c,"FFf",hFFf,"FAf",hFAf,_,0];
- check[FreeQ[x30,hFFf|hFAf]&&FreeQ[Expand[x31+h/3],hFFf|hFAf],{"hard dependence",c}];
+ check[Complement[Variables[{x30,x31}],{z2,z3,z5}]==={},{"transverse input or basis",c}];
  If[c==="Fff",check[total===ch["X 3"],"independent Fff assembly"]];
  assembled[c]=<|"VVV"->col[vvv,-6,1],"bare"->col[bare,-6,1],"coupling_CT"->col[proj[coupling,c],-2,1],
  "axial_CT"->col[proj[axial,c],-2,1],"pole_residual"->col[total,-6,-1],"X30"->fmt[x30],"X31"->fmt[x31]|>,
@@ -83,7 +89,7 @@ dis=load[FileNameJoin[{res,"odd.json"}]]["detector"];
 Do[
  val=read[assembled[c]["X30"]];
  check[val===read[prior[c]]&&val===read[dis[c]["X"]],{"X30",c,val}],{c,Keys[assembled]}];
-out=<|"scope"->"Born-normalized VA, a=alpha_s/(4 pi), f=TF nf. X31 depends on unevaluated hFFf and hFAf from odd-vertex/q31.md.",
+out=<|"scope"->"Born-normalized VA, a=alpha_s/(4 pi), f=TF nf. Three-loop fermionic vertices evaluated directly in d dimensions.",
  "assembled"->assembled,"pending_VRR"->{},"all_poles_checked"->Keys[assembled],
  "X30_checked"->Keys[assembled]|>;
 WriteString["stdout",ExportString[out,"RawJSON"],"\n"];

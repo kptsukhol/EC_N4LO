@@ -3,6 +3,7 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor
 import json
 import lzma
+import os
 from pathlib import Path
 import resource
 
@@ -16,6 +17,9 @@ FLAVOR = ('FFf','FAf')
 
 
 def source(label):
+    if label.startswith('O') and label[1:] in PURE:
+        return assemble(label,[Path(os.environ['VA_FIVE'])/folder/f'{label[1:]}.json.gz'
+                               for folder in ('odd-exchange','odd-gluon')])
     if label.startswith('O'):
         return assemble(label,[HERE/'odd-rrr'/f'{label[1:]}.json.gz'])
     paths = [HERE/'rrr'/f'{label}.json.gz']
@@ -65,7 +69,7 @@ if __name__ == '__main__':
         raise RuntimeError('assertions required')
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('out',type=Path)
-    p.add_argument('labels',nargs='+',choices=(*PURE,*FLAVOR,'OFFf','OFAf'))
+    p.add_argument('labels',nargs='+',choices=(*PURE,*FLAVOR,'OFFf','OFAf','OFFF','OFFA','OFAA'))
     p.add_argument('--workers',type=int,default=3)
     p.add_argument('--reuse',action='store_true')
     a = p.parse_args()

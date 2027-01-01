@@ -16,7 +16,7 @@ read -r name id < <(python3 - "$1" "$SLURM_ARRAY_TASK_ID" "$work/p" <<'PY'
 from pathlib import Path
 import sys,json,batch,os
 name,ids,cpus=json.loads(Path(sys.argv[1]).read_bytes())[int(sys.argv[2])]
-assert name in ('first','other','odd') and cpus<=int(os.environ['SLURM_CPUS_PER_TASK'])
+assert name in ('first','other','odd','ex','gg') and cpus<=int(os.environ['SLURM_CPUS_PER_TASK'])
 data=json.loads(Path(name+'.json').read_bytes())
 assert ids in batch.jobs(data,[])
 batch.execute=lambda *a:None

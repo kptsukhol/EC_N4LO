@@ -1,13 +1,34 @@
 """Compare with physical gluons, six-term antisymmetrization and direct SU(N) color matrices."""
 from source import *
 from rrr.check import point, spinors, scalar, dot, gammas, slash, transverse
-from rrr_pairs.check import gram
 from hashlib import sha256
 from itertools import permutations
 import gzip
 import numpy as np
 
-def numeric(ps):
+def gram(n):
+    # Hermitian generators with tr(Ta Tb) = delta_ab/2.
+    g=[]
+    for i in range(n):
+        for j in range(i):
+            t=np.zeros((n,n),complex)
+            t[i,j]=.5
+            g.extend([t+t.T,1j*(t-t.T)])
+        if i:
+            g.append(np.diag([1]*i+[-i]+[0]*(n-1-i))/np.sqrt(2*i*(i+1)))
+    g=np.array(g)
+    ab=g[:,None]@g[None,:]
+    a=np.einsum('abij,bkl->aijkl',ab,g)
+    b=np.einsum('baij,bkl->aijkl',ab,g)
+    c=np.einsum('bij,abkl->aijkl',g,ab)
+    d=np.einsum('bij,bakl->aijkl',g,ab)
+    t=np.array([a,b,c,d,a-b])
+    assert np.max(abs(t[-1]-d+c))<1e-12
+    return [t.reshape(5,-1)@v.reshape(5,-1).conj().T/n for v in
+            [t,t.swapaxes(2,4),t.swapaxes(3,5)]]
+
+
+def numeric(ps,exchange):
     dim=ps.shape[1]
     gs=gammas(dim)
     spin=[spinors(p,gs) for p in ps]
@@ -36,7 +57,9 @@ def numeric(ps):
         R=P+gluon
         s=dot(P,P)
         t=dot(R,R)
-        current=(-q,np.array([*gs,*ax[i],*ax[j]])[:,None])
+        primary=[*gs,*ax[i],*ax[j]]
+        if exchange:primary.extend([*ax[k],*ax[l]])
+        current=(-q,np.array(primary)[:,None])
         real=(gluon,np.array([slash(e,gs) for e in eps]))
         out=[0]*4
         J=[]
@@ -63,29 +86,46 @@ def numeric(ps):
 
     sums=np.zeros((2,5,5),complex)
     ward=0.
-    for i,j,k,l,a in permutations(range(5)):
-        full=amplitudes(i,j,k,l,a)
-        A,B,C,D,X=full
-        for partial in (A+D+X,B-D-X,C+D):
-            ward=max(ward,np.linalg.norm(partial[:,-1]))
-        vector,qtag,btag=np.split(full[:,:,:-1],3,axis=1)
-        lhs=(vector*metric[None,:,None,None,None,None,None]).reshape(5,-1)
-        for index,tag,weight in [(0,qtag,1/(2*x[i])),(1,btag,-1/(2*x[j]))]:
-            sums[index]+=weight*(lhs @ tag.reshape(5,-1).conj().T)
-    return sums*(4/len(gs[0]))**2/120,float(ward)
+    for gluon in (range(5) if exchange else [None]):
+        amps={}
+        for i,j,k,l,a in permutations(range(5)):
+            if exchange and a!=gluon:continue
+            full=amplitudes(i,j,k,l,a)
+            A,B,C,D,X=full
+            for partial in (A+D+X,B-D-X,C+D):
+                ward=max(ward,np.linalg.norm(partial[:,-1]))
+            vector,*tags=np.split(full[:,:,:-1],5 if exchange else 3,axis=1)
+            lhs=(vector*metric[None,:,None,None,None,None,None]).reshape(5,-1)
+            if not exchange:
+                for index,tag,weight in [(0,tags[0],1/(2*x[i])),(1,tags[1],-1/(2*x[j]))]:
+                    sums[index]+=weight*(lhs @ tag.reshape(5,-1).conj().T)
+            else:
+                terms=[sign*tag/(2*x[leg]) for leg,sign,tag in zip((i,j,k,l),(1,-1,1,-1),tags,strict=True)]
+                amps[i,j,k,l]=(lhs,sum(terms))
+        for (i,j,k,l),(lhs,_) in amps.items():
+            # Interchange identical quarks and antiquarks separately.
+            for index,right in enumerate((amps[k,j,i,l][1].swapaxes(3,5),amps[i,l,k,j][1].swapaxes(4,6))):
+                sums[index]-=lhs @ right.reshape(5,-1).conj().T
+    f=4/len(gs[0])
+    return sums*(f if exchange else f**2)/120,float(ward)
 
-def verify(out):
-    raw={c:gzip.decompress((out/(c+'.json.gz')).read_bytes()) for c in ('FFf','FAf')}
+def verify(out,mode):
+    exchange=mode=='exchange'
+    raw={c:gzip.decompress((out/(c+'.json.gz')).read_bytes()) for c in CHANNELS[mode]}
     report={'sha256':{c:sha256(f).hexdigest() for c,f in raw.items()},'checks':[]}
     for d in (4,6):
         ps=point(d)
-        spin,ward=numeric(ps)
+        spin,ward=numeric(ps,exchange)
         vals={c:scalar(json.loads(f),ps) for c,f in raw.items()}
         assert ward<1e-8,ward
         for n in (2,3,4):
             cf=(n*n-1)/(2*n)
-            scalar_value=(vals['FFf']*cf**2+vals['FAf']*cf*n)/2
-            tags=np.sum(spin*gram(n)[0],axis=(1,2)).real
+            if exchange:
+                scalar_value=vals['FFF']*cf**3+vals['FFA']*cf**2*n+vals['FAA']*cf*n**2
+                tags=np.sum(spin*np.array(gram(n)[1:]),axis=(1,2)).real
+            else:
+                scalar_value=(vals['FFf']*cf**2+vals['FAf']*cf*n)/2
+                tags=np.sum(spin*gram(n)[0],axis=(1,2)).real
             err=max(abs(tags[0]-tags[1]),abs(sum(tags)-scalar_value))/max(1,abs(scalar_value))
             print(d,n,scalar_value,tags,err,ward,flush=True)
             assert err<1e-9
@@ -94,4 +134,4 @@ def verify(out):
     (out/'checks.json').write_text(json.dumps(report,indent=1)+'\n')
 
 if __name__=='__main__':
-    verify(Path(sys.argv[1]))
+    verify(Path(sys.argv[1]),sys.argv[2] if len(sys.argv)>2 else 'direct')

@@ -1,0 +1,28 @@
+{
+  "FFF": {
+    "groups": 138,
+    "different_orientations": 256,
+    "d4_gram_terms": 78,
+    "reflection_symmetries": 68,
+    "sectors": 632,
+    "terms": 11359,
+    "checksum": "095911cce148cf44ef7b9d5c260e54f0c6a3b07a33df823eae015d11d39aa978"
+  },
+  "FFA": {
+    "groups": 188,
+    "different_orientations": 358,
+    "d4_gram_terms": 122,
+    "reflection_symmetries": 66,
+    "sectors": 770,
+    "terms": 14560,
+    "checksum": "acfbd5ebba1f0146f0a20478d5171cebf21a7eaca2024a71d42ab9ddfea73f72"
+  },
+  "FAA": {
+    "groups": 153,
+    "different_orientations": 278,
+    "d4_gram_terms": 84,
+    "sectors": 762,
+    "terms": 13256,
+    "checksum": "c41bd5523522b04d180b9d20c6e9d0db102a7508983f9815f88b2548b4aca3f0"
+  }
+}

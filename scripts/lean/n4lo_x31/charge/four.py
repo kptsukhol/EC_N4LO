@@ -15,9 +15,9 @@ COLORS = ('FFf','FAf','FFF','FFA','FAA')
 
 
 def sources(c):
-    if c in ('OFFf','OFAf'):
+    if c.startswith('O'):
         files = [HERE/'vrr_sources'/f'{c}.json.xz']
-        if c=='OFAf':
+        if c!='OFFf':
             files.append(HERE/'vrr_sources/OGFAf.json.xz')
         return files
     return [HERE/'vrr_sources'/f'{prefix}{c}.json.xz'
@@ -44,15 +44,23 @@ def integrate(c,cache,known,dotted):
     return result
 
 
-def run(work,energy,dotted,partial,odd):
+def run(work,energy,dotted,partial,odd,pure):
     files = [energy/f'{name}.xz' for name in ('FFF','first','second')]
-    for name in (('first','other','odd') if odd else ('first','other')):
+    stages = ['first','other']
+    colors = COLORS
+    if odd or pure:
+        stages.append('odd')
+        colors = ('OFFf','OFAf')
+    if pure:
+        stages.extend(('ex','gg'))
+        colors = ('OFFF','OFFA','OFAA')
+    for name in stages:
         path = work/f'{name}.xz'
         archive(work/name,path,partial=partial)
         files.append(path)
     cache = load(files)
     known = extra.load(extra.EXTRA)
-    for c in (('OFFf','OFAf') if odd else COLORS):
+    for c in colors:
         print(c,flush=True)
         result = integrate(c,cache,known,dotted)
         if result is None:
@@ -72,6 +80,8 @@ if __name__=='__main__':
     p.add_argument('energy',type=Path)
     p.add_argument('dotted',type=Path)
     p.add_argument('--partial',action='store_true')
-    p.add_argument('--odd',action='store_true')
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument('--odd',action='store_true')
+    mode.add_argument('--pure',action='store_true',help='odd FFF, FFA and FAA')
     a = p.parse_args()
-    run(a.work,a.energy,a.dotted,a.partial,a.odd)
+    run(a.work,a.energy,a.dotted,a.partial,a.odd,a.pure)

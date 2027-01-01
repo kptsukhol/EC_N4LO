@@ -1,0 +1,20 @@
+(* Optional post-check. Supply the arXiv 1010.4478 directory with bareFq{1,2}loop.out and the Zenodo 15079434 directory with values-3l.m. *)
+SetDirectory[DirectoryName[$InputFileName]];
+If[Floor[$VersionNumber]!=15,Exit[2]];
+{vecdir,tagdir}=Take[$CommandLine,-2];
+hashes={"f1ee714e80904bdeb722a003fdb758f856aadd00bb78fb01017f6cada24e2728","fdd8844cc7102110844b6c47657a40c40e88c3d3ecb9abba0d8c356a7578782b","83d70d3388232c66e367b81b8344a5f88bf94da836f49319b4e515f07221c281"};
+cert[file_,i_]:=If[FileHash[file,"SHA256","HexString"]==hashes[[i]],file,Exit[1]];
+check[x_]:=If[Expand[x]=!=0,Print["Failed ",InputForm[x]];Exit[1]];
+ser[x_,h_]:=Expand[Normal[Series[x,{e,0,h}]]];
+cross=Import["cross.json","RawJSON"];
+Do[fq=Get[cert[FileNameJoin[{vecdir,"bareFq"<>ToString[n]<>"loop.out"}],n]]/.{ep->e,NF->2f};
+ check[ser[fq,7-2n]-ToExpression[cross["V"<>ToString[n]]]],{n,2}];
+f6=cert[FileNameJoin[{tagdir,"values-3l.m"}],3];
+parts=ReadList[f6,Record,8];
+rows=ToExpression[StringDrop[StringJoin[parts],-1]<>"}"];
+If[rows[[4,1]]=!=den[l1]den[l3]den[l1-q]den[l1+l3-q]den[l2+l3-q]den[l1+l2+l3-q]cut[l2]cut[l2-q],Exit[3]];
+g[n_]:=Exp[Sum[Zeta[k](-n e)^k/k,{k,2,7}]];
+g11=g[1]g[-1]^2/(e(1-2e)g[-2]);
+a6=Normal[rows[[4,2]]]/.{ep->e,Mzv[i_]:>Zeta[i]};
+check[ser[g11^2 a6,3]-ToExpression[cross["A6_spacelike"]]];
+Print["V1 through e^5 and V2 through e^3 agree with arXiv:1010.4478. A6 agrees with Zenodo row 4."];

@@ -5,10 +5,9 @@ For the parity-even [flavor-changing current](even.md) and the parity-odd
 12 connected coefficients of the critical detector at fourth order.
 The [even](even.json) and [odd](odd.json) results give exact expressions.
 The [timelike charge cuts](../../../n4lo_x31/charge/README.md) give
-[ten physical even coefficients](physical_even.json) and four physical
-odd coefficients. Three additional linear combinations per parity follow
-by setting $\beta_0=0$. These combinations overlap resolved individual
-even coefficients.
+[all twelve physical even coefficients](physical_even.json) and
+[six physical odd coefficients](physical_odd.json). The projection
+at $\beta_0=0$ gives three additional odd combinations.
 
 Use $a=\alpha_s^{\overline{\rm MS}}(Q)/(4\pi)$, $d=4-2\epsilon$,
 $F=C_F$, $A=C_A$, $f=T_Fn_f$, $QFA=d_F^{abcd}d_A^{abcd}/N_F$ and
@@ -33,12 +32,12 @@ $QFF=n_f d_F^{abcd}d_F^{abcd}/N_F$. Both $X$ have tree value one.
 | FFFF | 558.737830 | 558.737830 | 0.000000 | 0.000000 |
 | FFFA | -5014.976123 | -5616.842736 | 3617.425391 | open |
 | FFAA | 6692.010294 | 30895.681345 | -3813.966150 | open |
-| FAAA | -2508.748241 | open | 191.401055 | open |
+| FAAA | -2508.748241 | -70126.889454 | 191.401055 | open |
 | FFFf | 2082.305603 | 1483.840665 | -1502.999132 | open |
 | FFAf | -4244.949927 | -18618.436186 | 1042.016188 | open |
-| FAAf | 2241.256512 | open | 863.068722 | open |
-| FFff | 190.120239 | 1993.341766 | 135.274746 | open |
-| FAff | -346.737297 | -28151.797233 | -233.864501 | open |
+| FAAf | 2241.256512 | 82652.491998 | 863.068722 | open |
+| FFff | 190.120239 | 1993.341766 | 135.274746 | -759.532304 |
+| FAff | -346.737297 | -28151.797233 | -233.864501 | -12898.386355 |
 | Ffff | -25.895545 | 2731.167356 | -16.981413 | 1261.786514 |
 | QFA | 800.223454 | 800.223454 | 0.000000 | 0.000000 |
 | QFF | -240.523244 | -240.523244 | 0.000000 | 0.000000 |
@@ -101,11 +100,10 @@ pilots. All sources, openings and projections are checked at assembly.
 
 The original matching files retain all five $[a^3\epsilon]X$ symbols for
 diagnostics. Each enters with the color projection of $\beta_0 x_{31}$.
-The [even assembly](../../../n4lo_x31/charge/even_x31.json) resolves
-FFF, FFA, FFf and FAf in addition to Fff. The remaining FAA slope
-enters FAAA and FAAf. In the [odd assembly](../../../n4lo_x31/charge/odd_x31.json)
-FFf and FAf each depend on one unevaluated transverse vertex constant.
-The three odd pure-glue slopes are still open.
+The [even assembly](../../../n4lo_x31/charge/even_x31.json) fixes all
+six slopes. The [odd assembly](../../../n4lo_x31/charge/odd_x31.json)
+fixes Fff, FFf and FAf using the direct three-loop detector form
+factors. The odd FFF, FFA and FAA slopes remain open.
 
 ## Replay
 

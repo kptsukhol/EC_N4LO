@@ -19,9 +19,10 @@ observable was used to fix any of the master integrals.
   placements of the antisymmetrized three-form where the orientations are
   inequivalent. [Subtraction](odd_x31.json) includes the bare two-particle
   terms and axial factors, with no division by the inclusive rate.
-  $h_{FFf}$ and $h_{FAf}$ are unresolved as defined in the
-  [vertex derivation](../../../../scripts/lean/n4lo_x31/charge/odd-vertex/q31.md).
-  They enter only at order $\epsilon$.
+  [Direct form factors](vertex/README.md) fix both transverse constants
+  in the [vertex conversion](../../../../scripts/lean/n4lo_x31/charge/odd-vertex/q31.md).
+  An extra power in the lower two-loop conversion contributes to the
+  finite FFf hard ratio. The direct cut is independent of that conversion.
 
 ## Reductions
 
@@ -95,7 +96,7 @@ r=results/lean/n4lo_x31/charge
 v=results/lean/n4lo_x40/dis/charge
 w=$(mktemp -d)
 export PYTHONPATH=$PWD/$s:$PWD/$d
-python3 -B "$s/charge/bare.py" "$r/rrr" "$r/vrr" FFf FAf FFF FFA > "$w/bare.json"
+python3 -B "$s/charge/bare.py" "$r/rrr" "$r/vrr" FFf FAf FFF FFA FAA > "$w/bare.json"
 cmp "$w/bare.json" "$r/bare.json"
 Q31_CUTS="$w/bare.json" WolframKernel -noprompt -script "$s/charge/even_x31.wls" > "$w/even.json"
 cmp "$w/even.json" "$r/even_x31.json"
@@ -105,6 +106,10 @@ python3 -B "$s/charge/stage_odd.py" "$s/charge/odd_vvr/VVR.json" "$r/vrr" > "$w/
 cmp "$w/odd_real.json" "$r/odd_real.json"
 Q31_ODD_CUTS="$w/odd_real.json" WolframKernel -noprompt -script "$s/charge/odd_x31.wls" > "$w/odd.json"
 cmp "$w/odd.json" "$r/odd_x31.json"
+PYTHONPATH= python3 -B "$d/charge/match_cuts.py" --parity odd "$w/odd.json" > "$w/physical_odd.json"
+cmp "$w/physical_odd.json" "$v/physical_odd.json"
+WolframKernel -noprompt -script "$s/charge/check_even.wls"
+WolframKernel -noprompt -script "$s/charge/check_odd.wls"
 ~~~
 
 For a fresh reduction set energy to the energy VRR working directory with

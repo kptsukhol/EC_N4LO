@@ -7,19 +7,18 @@ inclusive rate division. The three-form current receives the local
 nonsinglet axial factor once. All four particle multiplicities are
 included where applicable.
 
-## Result and remaining input
+## Fermionic results
 
-The coefficients of \(a^3\epsilon\) for the two colors with one flavor
-factor each still contain an **unevaluated finite form factor**.
-With \(h_c\) defined below, the forward assembly gives
+Direct integration of the vector and transverse detector vertices gives
+[the exact coefficients](odd_x31.json). With \(z_j=\zeta(j)\), they are
 \[
 \begin{aligned}
- X_{31,FFf}={}&\frac{178349}{243}-\frac{h_{FFf}}3-
- \frac{53704} {27}z_2+\frac{19472}{15}z_2^2-\frac{1280}{7}z_2^3
- +\frac{82072}{27}z_3+\frac{4160}3 z_2 z_3-1088z_3^2-4000z_5,\\
- X_{31,FAf}={}&-\frac{3346610}{729}-\frac{h_{FAf}}3+
- \frac{50464}{27}z_2-\frac{944}5z_2^2-\frac{7712}{315}z_2^3
- +\frac{299512}{27}z_3-2784z_2 z_3-304z_3^2+4992z_5,\\
+ X_{31,FFf}={}&\frac{51275}{81}-
+ 2048 z_2+\frac{19472}{15}z_2^2-\frac{1280}{7}z_2^3
+ +\frac{27496}{9}z_3+\frac{4160}3 z_2 z_3-1088z_3^2-4000z_5,\\
+ X_{31,FAf}={}&-\frac{3258602}{729}+
+ \frac{51424}{27}z_2-\frac{944}5z_2^2-\frac{7712}{315}z_2^3
+ +\frac{299608}{27}z_3-2784z_2 z_3-304z_3^2+4992z_5,\\
  X_{31,Fff}={}&\frac{379088}{729}-\frac{2080}{27}z_2
  -\frac{1216}{15}z_2^2-\frac{42688}{27}z_3
  +\frac{1216}3 z_2z_3-\frac{2560}3z_5.

@@ -49,6 +49,10 @@ combined[side_,num_]:=CF^2 vertex[side<>"_FF"]+CF CA (vertex[side<>"_FA"]+ser[bg
 check[combined["V",vec]-v[2],"full V2"];
 det[1]=direct[1];det[2]=Expand[combined["O",ax]];
 delta[1]=Expand[det[1]-l[1]]; delta[2]=Expand[det[2]-l[2]];
+(* The 1/e^2 term in V1 multiplies the CF f term of delta2 at e^3.
+   The bubble gives delta2 = w (T2-L2), so T2 and L2 through e^2 suffice. *)
+check[ser[w transverse[2]]-Coefficient[delta[2],f] f,"two-loop projected bubble"];
+delta[2]=Expand[delta[2]+e^3 Coefficient[Expand[w transverse[2]],e,3]];
 check[Coefficient[delta[1],e,1]+2 CF/3,"one-loop evanescent mismatch"];
 WriteString[$Output,"delta1 ",ToString[InputForm[delta[1]]],"\n"];
 (* Hard ratio H = Zns (D(a0)-L(a0))/(w V(a0)) = Zns (T(a0)-L(a0))/V(a0)
