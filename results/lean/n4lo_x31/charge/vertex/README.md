@@ -1,4 +1,4 @@
-# Three-loop quark vertex with a fermion loop
+# Connected three-loop quark vertex
 
 The columns V and D are the vector and detector three-form projections divided by their own full dimensional Born traces. These bare coefficients multiply $a_0^3$ with $\mu=Q$ in the MS-bar measure at spacelike momentum. The two-particle timelike cut uses $\cos(3\pi\epsilon)(V+D)$ plus the crossed lower product. No inclusive rate denominator is present.
 
@@ -16,7 +16,7 @@ The common timelike phase has been stripped. For a combined coefficient of valua
 
 `compare.py` cross-checks the spacelike vector result through $\epsilon^1$ against the auxiliary form factor in `odd-vertex`. The detector projection through the finite term is a separate check. The symbol $h$ in that directory's notation is reported from the difference of the direct detector result and the known terms at $\epsilon^1$. All comparisons happen after the individual form factors have been evaluated. The serial and proper polarization terms also agree with direct products of gamma functions.
 
-## Replay
+## Fermion-loop replay
 
 Use Kira 3.1, Fermat, Python with SymPy, NumPy and python-flint, and the checked `/tmp/x31-tagged/values-4l.m` input described in the tagged replay. Set EC_HOME to the checkout and work in an empty directory. Set `source` to the absolute path of the uncompressed v001–v023 source JSON.
 
@@ -56,3 +56,39 @@ python3 -B "$lib/compare.py" serial sample.out.json
 python3 -B "$lib/integrate.py" proper.json polar/6 polar/7 >proper.out.json
 python3 -B "$lib/selfenergy.py" proper.json proper.out.json
 ~~~
+
+## Pure quadratic Casimirs
+
+The [vertex replay](../../../../../scripts/lean/n4lo_x31/charge/vertex/PURE.md)
+combines 21 reweighted sources from the fermion-loop calculation with 61
+further graphs. The three new archives store the individual reductions
+for [chords](pure/chords.integrated.json), [cubic graphs](pure/cubic.integrated.json)
+and [the other gluon and ghost graphs](pure/gluons.integrated.json).
+The results in [FFF](pure/FFF.json), [FFA](pure/FFA.json) and
+[FAA](pure/FAA.json) are cumulative. FAA includes all three colors.
+Their timelike VVV columns include the two crossed lower-order products
+once, with phase $\cos(\pi\epsilon)$.
+
+The 15 batches contain 38,729 chord targets, 25,006 cubic targets and
+15,409 further targets. The 92 follow-up reductions close all remaining
+right-hand sides. These counts pool the vector and detector projections.
+
+The finite hard coefficient $h$ is defined by
+$Z_{\rm ns}(D-L)/V=-\epsilon h/3+O(\epsilon^2)$ at order three,
+after coupling replacement. Only the direct detector projection $D$
+enters VVV. The Larin projection $L$ is used afterwards for a check
+and to quote $h$.
+
+A second calculation first combined the graph weights as
+$P=FFF+2FFA+4FAA$ at generic $d$. Only 44 sources survive, so the
+calculation could be completed before the last four chord reductions.
+It gives
+$$
+ h_P=\frac{189641}{81}+\frac{1144}{9}\zeta_2-\frac{896}{3}\zeta_3,
+ \qquad B_{\rm VVV,P}=-\frac{32}{3\epsilon^6}
+                        -\frac{56}{3\epsilon^5}+O(\epsilon^{-4}).
+$$
+The replay compares this early projection with the full sum for both
+spacelike amplitudes through $\epsilon^1$. It shares the scalar reductions.
+These are two-particle results. The [physical matching](../../../n4lo_x40/dis/charge/README.md)
+requires all cut multiplicities.

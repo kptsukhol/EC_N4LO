@@ -74,7 +74,11 @@ resolve 130 signed orbits. Four further terms vanish as massless
 on-shell bubbles on simple cuts. Rows 26, 27 and 334 required deeper
 expansions. The [direct decay integrals](decay.md) test all new orders.
 The five- and four-particle results now include every color for both
-moments. Separate virtual cuts are still required in the odd assembly.
+moments. For FFF, FFA and FAA the [two-particle cut](vertex/README.md#pure-quadratic-casimirs)
+and [one-loop square](../../../../scripts/lean/n4lo_x31/charge/odd-vvstar/README.md)
+are complete. The remaining odd contribution is the
+[two-loop interference](../../../../scripts/lean/n4lo_x31/charge/odd_vvr/README.md#connected-fff-ffa-and-faa-projection)
+with a three-particle tree amplitude.
 
 A new exact identity from the five-propagator family removes spurious
 depth requirements. For stripped tagged moments $M_i$ it reads

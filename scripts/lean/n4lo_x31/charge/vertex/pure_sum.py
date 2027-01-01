@@ -28,6 +28,25 @@ def published(path):
                         for j in range(-6,2))) for c in ('FFF','FFA','FAA')}
 
 
+def check_planar(rows,graphs,totals,colors):
+    # Project before any master evaluation. Only 44 of the 82 sources survive.
+    keep={}
+    for k,(name,g) in graphs.items():
+        weights={}
+        for c,n in zip(colors,(1,2,4),strict=True):
+            a,b=fraction(str(g['colors'].get(c,'0')).replace('(+','(').lstrip('+'))
+            add(weights,'P',n*a,b)
+        if weights:
+            a,b=weights['P']
+            coeff=f"({a.str(var='d')})/({b.str(var='d')})"
+            keep[k]=(name,dict(g,colors={'P':coeff}))
+    assert len(keep)==44 and len(graphs)==82
+    direct=sum_rows({k:rows[k] for k in keep},keep)
+    for tag,row in direct.items():
+        original=sum(n*polynomial(totals[c+tag[1:]]) for c,n in zip(colors,(1,2,4),strict=True))
+        assert (polynomial(row)-original).expand()==0,tag
+
+
 def combine(src,prior,groups,colors):
     old=load(prior)
     verify(src/'vertices.json',old)
@@ -57,6 +76,8 @@ def combine(src,prior,groups,colors):
         g['colors']={c:v for c,v in g['colors'].items() if c in colors}
     totals=sum_rows(rows,graphs)
     assert set(totals)=={c+'_'+k for c in colors for k in ('V','D')}
+    if len(colors)==3:
+        check_planar(rows,graphs,totals,colors)
     return dict(sha256=inputs,totals=totals)
 
 

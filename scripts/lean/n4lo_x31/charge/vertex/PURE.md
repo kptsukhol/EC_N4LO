@@ -41,6 +41,17 @@ python3 -B "$lib/pure_sum.py" "$data" "$out/integrated.json" "$bare" \
    "$lib/../odd-vertex/cross.json" "$pure" --replay
 ~~~
 
+To check the six spacelike series with Wolfram 15, use the archived
+rational IBP weights and the original master table. This check expands
+the scalar series and the common normalization independently of the
+Python integration. It then tests the three finite hard coefficients,
+the leading-color combination and both timelike phases using the
+lower amplitudes. It shares the underlying IBP weights.
+
+~~~sh
+WolframKernel -noprompt -script "$lib/check_vertex.wls" "$bare" /tmp/x31-tagged/values-4l.m
+~~~
+
 To repeat the Kira reductions for the additional 61 rows, run the following in fresh scratch. The driver uses up to three guarded workers of 7 GiB virtual memory each. Relaunching it after interruption reuses completed projects and Kira checkpoints. For an independent repetition of the first 23 rows use `resume.sh` and pass the resulting `integrated.json` explicitly as the third argument.
 
 ~~~sh

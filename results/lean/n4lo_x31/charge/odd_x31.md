@@ -37,6 +37,23 @@ the pole checks nor the finite \(X_{30}\) comparisons determine \(h_c\).
 The two-particle derivation and published amplitude inputs are detailed
 in `scripts/lean/n4lo_x31/charge/odd-vertex/q31.md`.
 
+## Two-particle results without a fermion loop
+
+The [direct vertex calculation](vertex/README.md#pure-quadratic-casimirs)
+gives all three pure-color VVV series through $\epsilon^1$. Its finite
+transverse hard coefficients in the convention above are
+$$
+\begin{aligned}
+ h_{FFF}&=131/3+16z_2+80z_2^2+128z_3-96z_2z_3-960z_5,\\
+ h_{FFA}&=-2092/9-4556z_2/9-96z_2^2/5+264z_3+96z_2z_3+960z_5,\\
+ h_{FAA}&=55940/81+2528z_2/9-52z_2^2/5-716z_3/3-24z_2z_3-240z_5.
+\end{aligned}
+$$
+The coefficients of the first two poles of the bare VVV cuts, in
+the order $\epsilon^{-6},\epsilon^{-5}$, are $(-32/3,-48)$,
+$(0,44/3)$ and $(0,0)$ respectively. The one-loop square and the
+two-loop interference in the three-body cut enter separately.
+
 ## Assembly
 
 Let \(B_n\) be the bare dimensional cuts with MS-bar measure, and
