@@ -42,6 +42,9 @@ applied by weight.evaluate. O prefixes on filenames denote the VA dipole.
 | FAA | 6467 | 108 | 12085 | 110 |
 | OFFf | 2290 | 11 | 3885 | 20 |
 | OFAf | 3815 | 14 | 6064 | 29 |
+| OFFF | 12873 | 119 | 22623 | 153 |
+| OFFA | 13970 | 119 | 27141 | 154 |
+| OFAA | 13433 | 119 | 24656 | 146 |
 
 The five-particle reducer shares tangent IBP pivots across colors. A
 120-permutation rational point test compares every grouped source to its
@@ -65,9 +68,13 @@ databases are included.
 
 The odd pure-color extension adds 3,187 quark-exchange targets and
 1,367 gluon targets after sharing existing reductions. All 424 and 290
-projects exported from MIT arrays 8157209–11 and 8157688–90. Residual
-masters in their original propagator families require a separate IBP
-step before evaluation.
+projects exported from MIT arrays 8157209–11 and 8157688–90. A further
+[34 Kira jobs](../../../../scripts/lean/n4lo_x31/charge/odd_native.md)
+resolve 130 signed orbits. Four further terms vanish as massless
+on-shell bubbles on simple cuts. Rows 26, 27 and 334 required deeper
+expansions. The [direct decay integrals](decay.md) test all new orders.
+The five- and four-particle results now include every color for both
+moments. Separate virtual cuts are still required in the odd assembly.
 
 A new exact identity from the five-propagator family removes spurious
 depth requirements. For stripped tagged moments $M_i$ it reads
@@ -90,7 +97,7 @@ the actual required orders and rational weights per color.
 The FFF, FFA and FAA slopes use the
 [small-x projection](../tagged/README.md#small-x-projection-and-its-checks)
 on the tagged scalar solutions. The five-parton cuts use rows 462 and
-653 and the even four-parton cuts use rows 383, 386, 398 and 408.
+653 and the four-parton cuts use rows 383, 386, 398 and 408.
 The calculation assumes the remaining nonzero-slope branches of those
 solutions are correct. The single-flavor FFf and FAf cuts use none of
 these six rows. See the individual depth records in each archive.
@@ -112,6 +119,9 @@ r=results/lean/n4lo_x31/charge
 v=results/lean/n4lo_x40/dis/charge
 w=$(mktemp -d)
 export PYTHONPATH=$PWD/$s:$PWD/$d
+python3 -B "$s/charge/charge_decay.py"
+python3 -B "$s/charge/odd_native.py"
+python3 -B "$s/charge/replay_cuts.py" "$r/vrr" FFF FFA FAA FFf FAf OFFF OFFA OFAA OFFf OFAf
 python3 -B "$s/charge/bare.py" "$r/rrr" "$r/vrr" FFf FAf FFF FFA FAA > "$w/bare.json"
 cmp "$w/bare.json" "$r/bare.json"
 Q31_CUTS="$w/bare.json" WolframKernel -noprompt -script "$s/charge/even_x31.wls" > "$w/even.json"
@@ -153,4 +163,5 @@ for b in first other odd ex gg; do
 done
 python3 -B "$s/charge/four.py" "$w" "$energy" "$dots"
 python3 -B "$s/charge/four.py" "$w" "$energy" "$dots" --odd
+python3 -B "$s/charge/four.py" "$w" "$energy" "$dots" --pure
 ~~~

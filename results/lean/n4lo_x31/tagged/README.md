@@ -20,7 +20,9 @@ projection below. The nominal stripped depth is \(6-n\), including one
 extra order per virtual bubble. [Specific depths](../../../../scripts/lean/n4lo_x31/tagged/depths.txt)
 override this for individual reductions. In particular 636 and 639 are
 available through the finite term only. Their zero-exponent issue starts at
-the next order. Row 71 reaches ε⁴. Requests above the stored depth fail.
+the next order. The [VA cut check](../charge/decay.md) covers
+the ordinary moment of row 26 through ε³ and inverse moments of
+27 and 334 through ε³ and ε⁵ respectively. Row 71 reaches ε⁴. Requests above the stored depth fail.
 
 ## Using the data
 

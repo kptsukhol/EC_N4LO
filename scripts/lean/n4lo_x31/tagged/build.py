@@ -58,6 +58,12 @@ def extend_dx(i,ordinary):
     return via,y
 
 
+def ordinary_depth(i,n,end):
+    if i==26:
+        return 3  # VA four-particle cut after the signed basis change
+    return end if i in (54,425) else min(6-n,end)
+
+
 def run(work):
     rows={i:(cut,den,tag) for i,cut,den,tag in catalog.tagged_rows()}
     depth={i:6-len(cut) for i,(cut,_,_) in rows.items()}
@@ -107,7 +113,7 @@ def run(work):
         else:
             tagged[i]=moment(b,f,end,-1,k,i in PROJECT)
         if not k:
-            dx[i]=moment(b,f,end if i in (54,425) else min(6-n,end),0)
+            dx[i]=moment(b,f,ordinary_depth(i,n,end),0)
         entries[i]={'n':n,'depth':end,'shift':k,'via':None}
         if i in PROJECT:
             entries[i]['projected']=True
@@ -120,7 +126,7 @@ def run(work):
         ds=catalog.signature(den,inv)
         ids=catalog.inclusive(n,ds)
         via=None
-        dx_end=depth[i] if i in (54,425) else min(depth[i],6-n)
+        dx_end=ordinary_depth(i,n,depth[i])
         if i==398:
             via='dx398.json'
             ref=json.loads((RESULTS.parent/'catalog'/via).read_text())

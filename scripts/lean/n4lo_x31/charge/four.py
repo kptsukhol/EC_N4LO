@@ -24,7 +24,7 @@ def sources(c):
             for prefix in ('P' if c=='FFf' else 'PG')]
 
 
-def integrate(c,cache,known,dotted):
+def grouped(c):
     coverage,rows = {},[]
     for path in sources(c):
         raw = lzma.decompress(path.read_bytes())
@@ -32,6 +32,11 @@ def integrate(c,cache,known,dotted):
         coverage[path.name] = dict(sha256=sha256(raw).hexdigest(),groups=len(groups),
                                    terms=sum(len(g['terms']) for g in groups))
         rows.extend(groups)
+    return coverage,rows
+
+
+def integrate(c,cache,known,dotted):
+    coverage,rows = grouped(c)
     primary,requests = apply(rows,cache)
     if requests:
         return None
