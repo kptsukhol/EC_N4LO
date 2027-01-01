@@ -1,4 +1,4 @@
-"""Assemble the signed odd real cuts from their evaluated records, without changing their coefficients."""
+"""Assemble the signed odd real cuts from their evaluated records, using the common Euler-sum basis."""
 import argparse, hashlib, json, lzma, os
 from pathlib import Path
 
@@ -6,7 +6,7 @@ def collect(vvr_path, vrr_dir, rrr_dir, sectors, pure=None, square=None):
     vvr=json.loads(vvr_path.read_bytes())
     colors=['FFf','FAf']
     if pure:
-        from constants import vvr as integrate
+        from constants import normalize, vvr as integrate
         square_terms=json.loads(square.read_bytes())
         for c in ('FFF','FFA','FAA'):
             path=pure/c/'series.wl'
@@ -44,6 +44,9 @@ def collect(vvr_path, vrr_dir, rrr_dir, sectors, pure=None, square=None):
                 if int(j)<-6:
                     assert rows[k][j] in ("0",0),(c,k,j,rows[k][j])
                     del rows[k][j]
+            if 'f' not in c:
+                # The inclusive VRR masters use z5_3. Match the tagged Euler basis before assembly.
+                rows[k]={j:str(normalize(v)) for j,v in rows[k].items()}
         for k,row in rows.items():
             powers=sorted(map(int,row))
             assert powers[0]>=-6 and powers==list(range(powers[0],2)),(c,k,powers)

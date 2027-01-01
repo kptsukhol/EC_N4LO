@@ -129,6 +129,12 @@ FAf gave equal rational functions for all 55 coefficients and for the
 transformed PA, NA, NB and PE rows. The probe compares the ungrouped
 sources and Kira rules to the reduced coefficients at two rational points.
 
+Each of FFF, FFA and FAA contains the integrated bare contributions
+in series.wl, with numeric.wl giving the corresponding numerical values.
+The VVR row is the sum of PA, NA, NB and PE through $\epsilon^1$.
+The [assembly](../../../../../results/lean/n4lo_x31/charge/odd_x31.md)
+adds the one-loop square, the other cut multiplicities and counterterms.
+
 The three color directories store the transformed coefficients of
 the PA, NA, NB and PE integrals. They precede phase-space integration.
 The two probes checked all 55 coefficients for each color at each point.
@@ -149,6 +155,7 @@ for c in $COLORS; do
   cp "$c"/{pa_total.wl.gz,na_total.wl.gz,nb_total.wl.gz,pe_extra.wl} "$w/$c/"
 done
 bash integrate.sh "$w"
+for c in $COLORS; do cmp "$w/$c/series.wl" "$c/series.wl"; done
 ~~~
 
 For the full reduction use a new directory as follows. The

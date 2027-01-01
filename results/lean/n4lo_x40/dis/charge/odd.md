@@ -51,8 +51,8 @@ including its critical value
  \rho_{Ffff}=-\frac{49120}{2187}+\frac{320}{81}\zeta_2+
  \frac{256}{9}\zeta_2^2-\frac{1280}{81}\zeta_3-\frac{512}{9}\zeta_5 .
 \]
-Other critical rows are returned explicitly. Where dimensional cuts remain
-unknown the physical output is named X_formula. Writing
+The intermediate DIS calculation uses X_formula for rows that need
+additional timelike slopes. Writing
 \(X(a,\epsilon)=1+\sum x_{ij}a^i\epsilon^j\), we use
 \[
  x_{40}=\rho_4+\beta_0 x_{31}+\beta_1 x_{21}+\beta_2 x_{11}
@@ -61,12 +61,23 @@ unknown the physical output is named X_formula. Writing
 The extra NNLO slopes FF and FA come from the [direct cuts](../../../../../scripts/lean/n4lo_x40/dis/charge/odd_x22/x22.md).
 The intermediate DIS file retains x31FFF, x31FFA, x31FAA, x31FFf and
 x31FAf as separate variables. The [timelike assembly](../../../n4lo_x31/charge/odd_x31.json)
-supplies each completed coefficient to match_cuts.py. The
+supplies all five to match_cuts.py. The
 [physical dipole](physical_odd.json) records the exact matching results.
 The [ordered phase check](phase.md) explains the real projection.
 
-With all fourth-order rows present, physical_beta0_zero reports three more
-independent four-dimensional combinations. Set \(r=11/4\) and formally
+For fundamental quarks in $SU(3)$ use $F=4/3$, $A=3$, $f=n_f/2$,
+$QFA=5/2$ and $QFF=5n_f/36$. After dividing $X_{40}$ by $4^4$,
+the fourth-order term of the connected Born-normalized dipole is
+$$
+ [ (\alpha_s/\pi)^4 ] X =
+ -4385.08265255 +900.423795993 n_f -51.7029541726 n_f^2 +0.821475594733 n_f^3.
+$$
+At $n_f=5$ the coefficient is $-1072.85307756$. Individual colors retain
+the [endpoint assumption](../../../n4lo_x31/charge/README.md#endpoint-dependence).
+The leading-color combination cancels the corresponding weights.
+
+The intermediate check physical_beta0_zero gives three four-dimensional
+combinations independent of all third-order slopes. Set \(r=11/4\) and formally
 substitute \(f=r C_A\) in the quadratic Casimir sector. Then the three entries
 FFFA, FFAA and FAAA are respectively
 \[
@@ -74,7 +85,7 @@ FFFA, FFAA and FAAA are respectively
  X_{FFAA}+r X_{FFAf}+r^2 X_{FFff},\qquad
  X_{FAAA}+r X_{FAAf}+r^2 X_{FAff}+r^3 X_{Ffff}.
 \]
-All unknown slopes drop out because their coefficient is \(\beta_0\).
+All third-order slopes drop out because their coefficient is \(\beta_0\).
 The \(\beta_1\) and \(\beta_2\) shifts remain.
 
 ## Critical matching

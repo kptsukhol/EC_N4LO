@@ -74,11 +74,11 @@ resolve 130 signed orbits. Four further terms vanish as massless
 on-shell bubbles on simple cuts. Rows 26, 27 and 334 required deeper
 expansions. The [direct decay integrals](decay.md) test all new orders.
 The five- and four-particle results now include every color for both
-moments. For FFF, FFA and FAA the [two-particle cut](vertex/README.md#pure-quadratic-casimirs)
-and [one-loop square](../../../../scripts/lean/n4lo_x31/charge/odd-vvstar/README.md)
-are complete. The remaining odd contribution is the
+moments. For FFF, FFA and FAA the [two-particle cut](vertex/README.md#pure-quadratic-casimirs),
+[one-loop square](../../../../scripts/lean/n4lo_x31/charge/odd-vvstar/README.md)
+and
 [two-loop interference](../../../../scripts/lean/n4lo_x31/charge/odd_vvr/README.md#connected-fff-ffa-and-faa-projection)
-with a three-particle tree amplitude.
+with a three-particle tree amplitude complete the odd assembly.
 
 A new exact identity from the five-propagator family removes spurious
 depth requirements. For stripped tagged moments $M_i$ it reads
@@ -158,7 +158,7 @@ Q31_CUTS="$w/bare.json" WolframKernel -noprompt -script "$s/charge/even_x31.wls"
 cmp "$w/even.json" "$r/even_x31.json"
 PYTHONPATH= python3 -B "$d/charge/match_cuts.py" "$w/even.json" > "$w/physical.json"
 cmp "$w/physical.json" "$v/physical_even.json"
-python3 -B "$s/charge/stage_odd.py" "$s/charge/odd_vvr/VVR.json" "$r/vrr" > "$w/odd_real.json"
+python3 -B "$s/charge/stage_odd.py" "$s/charge/odd_vvr/VVR.json" "$r/vrr" --pure "$s/charge/odd_vvr" > "$w/odd_real.json"
 cmp "$w/odd_real.json" "$r/odd_real.json"
 Q31_ODD_CUTS="$w/odd_real.json" WolframKernel -noprompt -script "$s/charge/odd_x31.wls" > "$w/odd.json"
 cmp "$w/odd.json" "$r/odd_x31.json"

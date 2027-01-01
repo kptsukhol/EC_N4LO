@@ -133,6 +133,26 @@ multiplicities. They are never used to supply missing terms.
 | FFf | 0 | 16/3 | 0 | 0 |
 | FAf | 0 | 8/27 | 0 | 0 |
 
+## Pure-color slopes
+
+The four-particle terms use the [tagged basis identity](../tagged/README.md)
+for $\zeta(5,3)$ before combination with the other cuts.
+The two-loop interference and one-loop square separately pass the
+leading-pole tests above. After summing all multiplicities and adding
+the coupling and axial counterterms, every pole from $\epsilon^{-6}$ to
+$\epsilon^{-1}$ vanishes in each color. The finite terms reproduce the
+independent DIS values. The [exact slopes](odd_x31.json) include
+the following coefficients in $a=\alpha_s/(4\pi)$ units.
+
+| Color | $X_{30}$ | $X_{31}$ |
+|---|---:|---:|
+| FFF | 0.000000000 | -368.693907470 |
+| FFA | 94.173207918 | -462.172876793 |
+| FAA | -1367.253871616 | -12707.414852152 |
+
+The [endpoint assumption](README.md#endpoint-dependence) affects individual
+coefficients. It cancels for the leading-color combination.
+
 ## Replay
 
 Use Wolfram 15 with EC_HOME pointing to the checkout.
@@ -146,11 +166,12 @@ cmp replay.json "$r/odd_x31.json"
 ~~~
 
 To regenerate the real-cut interface, supply the VVR.json path and the
-directory containing OFFf.json.xz and OFAf.json.xz as positional arguments.
+directory containing the five odd VRR archives as positional arguments.
+Set PYTHONPATH to include the n4lo_x31 scripts for the scalar reader.
 The staging script checks the RRR and VRR scalar completeness and verifies
 VRR group and term counts and hashes against the signed source sectors.
 It uses the stored three-particle VVR results without changing any coefficients.
 
 ~~~sh
-python3 -B "$s/stage_odd.py" "$VVR_FILE" "$VRR_DIR" > real.json
+PYTHONPATH="$s/..:${PYTHONPATH:-}" python3 -B "$s/stage_odd.py" "$VVR_FILE" "$VRR_DIR" --pure "$s/odd_vvr" > real.json
 ~~~
